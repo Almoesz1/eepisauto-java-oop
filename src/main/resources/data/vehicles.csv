@@ -1,0 +1,39 @@
+# EEPIS Auto VIP Dealership - Curated Vehicle Dataset (Indonesia OTR 2025-2026 & FCEV Specs)
+# Format: category,brand,model,price_idr,stock,color,spec1,spec2,spec3,spec4
+# ELECTRIC : spec1=battery_kwh, spec2=range_km
+# GASOLINE : spec1=engine_cc,   spec2=transmission
+# HYBRID   : spec1=battery_kwh, spec2=ev_range_km, spec3=engine_cc,    spec4=transmission
+# DIESEL   : spec1=engine_cc,   spec2=torque_nm,   spec3=transmission, spec4=drivetrain
+# HYDROGEN : spec1=tank_kg,     spec2=range_km,    spec3=refuel_min
+# SUPERCAR : spec1=engine_cc,   spec2=transmission,spec3=top_speed_kmh,spec4=zero_to_hundred_sec
+category,brand,model,price_idr,stock,color,spec1,spec2,spec3,spec4
+ELECTRIC,BYD,Dolphin Premium,429000000,6,Atlantis Grey,60,490,,
+ELECTRIC,BYD,Seal Performance AWD,750000000,5,Aurora White,83,580,,
+ELECTRIC,Hyundai,Ioniq 5 N,1300000000,5,Performance Blue,84,450,,
+ELECTRIC,BMW,iX xDrive50,2540000000,3,Sophisto Grey,111,630,,
+ELECTRIC,Porsche,Taycan Turbo S,3500000000,3,Carrera White,93,500,,
+ELECTRIC,Tesla,Model S Plaid,3000000000,2,Solid Black,100,600,,
+ELECTRIC,Mercedes-Benz,EQS 450+,3450000000,2,Obsidian Black,108,770,,
+ELECTRIC,BMW,i7 xDrive60,3650000000,2,Mineral White,102,625,,
+GASOLINE,Toyota,GR Yaris,850000000,4,Emotional Red,1600,6-Speed MT,,
+GASOLINE,Honda,Civic Type R,1400000000,2,Championship White,2000,6-Speed MT,,
+GASOLINE,BMW,M3 Competition,2300000000,2,Isle of Man Green,3000,8-Speed Auto,,
+GASOLINE,Porsche,911 Carrera S,4600000000,2,GT Silver Metallic,3000,8-Speed PDK,,
+GASOLINE,Mercedes-AMG,G63,6500000000,1,Obsidian Black,4000,9-Speed AT,,
+HYBRID,Toyota,Innova Zenix Q Hybrid,625000000,7,Platinum White,2,45,2000,e-CVT
+HYBRID,Toyota,Alphard 2.5 HEV,1730000000,4,Precious Metal,2,50,2500,e-CVT
+HYBRID,Lexus,RX 450h+ PHEV,2250000000,3,Sonic Titanium,18,65,2500,e-CVT AWD
+HYBRID,Porsche,Panamera E-Hybrid,3400000000,2,Emerald Metallic,26,90,2900,8-Speed PDK
+HYBRID,Lamborghini,Urus SE PHEV,9200000000,1,Verde Mantis,26,60,4000,8-Speed AT
+HYBRID,Ferrari,296 GTB PHEV,12500000000,1,Rosso Corsa,8,25,3000,8-Speed F1 DCT
+DIESEL,Mitsubishi,Pajero Sport Dakar 4x4,745000000,5,Graphite Grey,2442,430,8-Speed AT,Super Select 4WD
+DIESEL,Toyota,Fortuner 2.8 GR Sport,760000000,5,Attitude Black,2755,500,6-Speed AT,4x4
+DIESEL,Land Rover,Defender 110 D300,2450000000,2,Pangea Green,2996,650,8-Speed AT,AWD
+DIESEL,Toyota,Land Cruiser 300 GR-S,2680000000,2,Precious White,3346,700,10-Speed AT,Full-Time 4WD
+HYDROGEN,Toyota,Mirai FCEV,1150000000,3,Hydro Blue,5.6,647,5,
+HYDROGEN,Hyundai,NEXO FCEV,1280000000,2,Titanium Grey,6.3,611,5,
+HYDROGEN,BMW,iX5 Hydrogen,2650000000,2,Alpine White,7.0,750,4,
+SUPERCAR,Porsche,911 GT3 RS,8200000000,1,Ice Grey Metallic,3996,7-Speed PDK,296,3.2
+SUPERCAR,Ferrari,Roma Spider,10800000000,1,Blu Roma,3855,8-Speed F1 DCT,320,3.4
+SUPERCAR,McLaren,750S Coupe,11500000000,1,Papaya Spark,3994,7-Speed SSG,332,2.8
+SUPERCAR,Lamborghini,Huracan Tecnica,13200000000,1,Arancio Borealis,5204,7-Speed LDF,325,3.2

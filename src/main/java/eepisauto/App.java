@@ -2,8 +2,10 @@ package eepisauto;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 
 /**
@@ -26,11 +28,16 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         Parent root = FXMLLoader.load(getClass().getResource("primary.fxml"));
-        Scene scene = new Scene(root, 1280, 800);
+        Rectangle2D visual = Screen.getPrimary().getVisualBounds();
+        double width = Math.max(920, Math.min(1160, Math.round(visual.getWidth() * 0.76)));
+        double height = Math.max(600, Math.min(720, Math.round(visual.getHeight() * 0.80)));
+
+        Scene scene = new Scene(root, width, height);
         stage.setScene(scene);
-        stage.setMinWidth(1100);
-        stage.setMinHeight(720);
-        stage.setTitle("EEPIS AUTO VIP - Sistem Dealer Terpadu");
+        stage.setMinWidth(840);
+        stage.setMinHeight(540);
+        stage.setTitle("EEPIS AUTO VIP v3.0 - Sistem Dealer Terpadu");
+        stage.centerOnScreen();
         stage.show();
     }
 

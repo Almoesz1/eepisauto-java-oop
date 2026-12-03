@@ -19,22 +19,22 @@
 
     -fx-background-color: -c-bg;
     -fx-font-family: "Inter", "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
-    -fx-font-size: 14px;
+    -fx-font-size: 13px;
     -fx-text-fill: -c-text;
 }
 
 /* ---------- Typography ---------- */
 .label { -fx-text-fill: -c-text; }
-.text-title { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: -c-text; }
-.text-h2 { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -c-text; }
-.text-subtitle { -fx-font-size: 14px; -fx-text-fill: -c-muted; }
+.text-title { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: -c-text; }
+.text-h2 { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -c-text; }
+.text-subtitle { -fx-font-size: 13px; -fx-text-fill: -c-muted; }
 .text-caption { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: -c-muted; }
 .text-accent { -fx-text-fill: -c-accent; -fx-font-weight: bold; }
 .text-gold { -fx-text-fill: -c-warning; -fx-font-weight: bold; }
 .text-success { -fx-text-fill: -c-success; }
 .text-danger { -fx-text-fill: -c-danger; }
-.stat-value { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: -c-text; }
-.big-value { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: -c-text; }
+.stat-value { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: -c-text; }
+.big-value { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: -c-text; }
 .mono, .mono .text, .mono .list-cell { -fx-font-family: "Monospaced"; }
 
 /* ---------- Login ---------- */
@@ -44,8 +44,8 @@
     -fx-background-radius: 20;
     -fx-border-color: -c-border;
     -fx-border-radius: 20;
-    -fx-padding: 44;
-    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.08), 40, 0, 0, 16);
+    -fx-padding: 36;
+    -fx-effect: dropshadow(two-pass-box, rgba(15, 23, 42, 0.10), 16, 0, 0, 6);
 }
 .brand-mark {
     -fx-background-color: -c-accent;
@@ -102,7 +102,25 @@
 }
 .pill-ev { -fx-background-color: #eef2ff; -fx-text-fill: #4f46e5; }
 .pill-gas { -fx-background-color: #fff7ed; -fx-text-fill: #c2410c; }
+.pill-hybrid { -fx-background-color: #ecfdf5; -fx-text-fill: #047857; }
+.pill-diesel { -fx-background-color: #f1f5f9; -fx-text-fill: #334155; }
+.pill-hydrogen { -fx-background-color: #e0f2fe; -fx-text-fill: #0369a1; }
+.pill-supercar { -fx-background-color: #ffe4e6; -fx-text-fill: #be123c; }
 .pill-success { -fx-background-color: #dcfce7; -fx-text-fill: #15803d; }
+
+.role-toggle {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: -c-muted;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 9 14;
+}
+.role-toggle.active {
+    -fx-background-color: -c-accent-soft;
+    -fx-text-fill: -c-accent;
+    -fx-border-color: -c-accent;
+    -fx-border-radius: 10;
+}
 
 /* ---------- Inputs ---------- */
 .text-field, .combo-box {
@@ -118,7 +136,6 @@
 .combo-box { -fx-padding: 4 6; }
 .text-field:focused, .combo-box:focused, .combo-box:showing {
     -fx-border-color: -c-accent;
-    -fx-effect: dropshadow(gaussian, rgba(79, 70, 229, 0.18), 8, 0.3, 0, 0);
 }
 .combo-box .list-cell { -fx-background-color: transparent; -fx-text-fill: -c-text; -fx-padding: 6 8; -fx-border-width: 0; }
 .combo-box .arrow-button { -fx-background-color: transparent; }
@@ -128,7 +145,7 @@
     -fx-border-color: -c-border;
     -fx-border-radius: 10;
     -fx-background-radius: 10;
-    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.10), 16, 0, 0, 6);
+    -fx-effect: dropshadow(two-pass-box, rgba(15, 23, 42, 0.10), 10, 0, 0, 4);
 }
 .combo-box-popup .list-view .list-cell { -fx-padding: 8 12; -fx-background-color: transparent; -fx-border-width: 0; }
 .combo-box-popup .list-view .list-cell:hover { -fx-background-color: #f1f5f9; }
@@ -189,21 +206,28 @@
     -fx-background-radius: 16;
     -fx-border-color: -c-border;
     -fx-border-radius: 16;
-    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.04), 12, 0, 0, 4);
 }
 .car-card:hover {
-    -fx-border-color: #c7d2fe;
-    -fx-effect: dropshadow(gaussian, rgba(79, 70, 229, 0.14), 24, 0, 0, 10);
+    -fx-border-color: #818cf8;
+    -fx-background-color: #fafbff;
 }
-.car-img-ev, .car-img-gas {
+.car-img-ev, .car-img-gas, .car-img-hybrid, .car-img-diesel, .car-img-hydrogen, .car-img-supercar {
     -fx-background-radius: 12;
-    -fx-min-height: 130;
+    -fx-min-height: 112;
     -fx-alignment: center;
 }
 .car-img-ev { -fx-background-color: linear-gradient(to bottom right, #eef2ff, #e0e7ff); }
 .car-img-gas { -fx-background-color: linear-gradient(to bottom right, #fff7ed, #ffedd5); }
+.car-img-hybrid { -fx-background-color: linear-gradient(to bottom right, #ecfdf5, #d1fae5); }
+.car-img-diesel { -fx-background-color: linear-gradient(to bottom right, #f1f5f9, #e2e8f0); }
+.car-img-hydrogen { -fx-background-color: linear-gradient(to bottom right, #e0f2fe, #bae6fd); }
+.car-img-supercar { -fx-background-color: linear-gradient(to bottom right, #ffe4e6, #fecdd3); }
 .car-brand-ev { -fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: rgba(79, 70, 229, 0.22); }
 .car-brand-gas { -fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: rgba(234, 88, 12, 0.22); }
+.car-brand-hybrid { -fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: rgba(5, 150, 105, 0.22); }
+.car-brand-diesel { -fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: rgba(51, 65, 85, 0.22); }
+.car-brand-hydrogen { -fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: rgba(2, 132, 199, 0.22); }
+.car-brand-supercar { -fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: rgba(225, 29, 72, 0.22); }
 .car-title { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: -c-text; }
 .car-price { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -c-text; }
 .car-stock { -fx-font-size: 12px; -fx-text-fill: -c-muted; }
@@ -252,12 +276,14 @@
 .list-view .placeholder .label { -fx-text-fill: #94a3b8; }
 
 /* ---------- Modal / overlays ---------- */
-.overlay-blur { -fx-background-color: rgba(15, 23, 42, 0.45); }
+.overlay-blur { -fx-background-color: rgba(15, 23, 42, 0.52); }
 .modal-box {
     -fx-background-color: -c-surface;
-    -fx-padding: 32;
+    -fx-padding: 28;
     -fx-background-radius: 20;
-    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.25), 50, 0, 0, 20);
+    -fx-border-color: -c-border;
+    -fx-border-radius: 20;
+    -fx-effect: dropshadow(two-pass-box, rgba(15, 23, 42, 0.18), 18, 0, 0, 8);
 }
 .text-area { -fx-background-color: transparent; -fx-background-radius: 12; }
 .text-area .content {
@@ -272,7 +298,7 @@
 .progress-bar > .bar { -fx-background-color: -c-accent; -fx-background-radius: 10; -fx-background-insets: 0; -fx-padding: 3; }
 
 /* Game */
-.game-box { -fx-padding: 22; -fx-spacing: 16; }
+.game-box { -fx-padding: 20; -fx-spacing: 14; -fx-effect: null; }
 .game-hint { -fx-text-fill: -c-muted; -fx-font-size: 12px; }
 .kbd {
     -fx-background-color: #f1f5f9;
@@ -291,8 +317,8 @@
     -fx-background-radius: 16;
     -fx-border-color: -c-border;
     -fx-border-radius: 16;
-    -fx-padding: 26;
-    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.12), 30, 0, 0, 10);
+    -fx-padding: 24;
+    -fx-effect: dropshadow(two-pass-box, rgba(15, 23, 42, 0.12), 14, 0, 0, 6);
 }
 .result-stat { -fx-background-color: #f8fafc; -fx-background-radius: 12; -fx-padding: 10 14; }
 .result-stat-value { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -c-text; }
@@ -303,7 +329,7 @@
     -fx-background-color: -c-text;
     -fx-background-radius: 12;
     -fx-padding: 12 20;
-    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.25), 20, 0, 0, 8);
+    -fx-effect: dropshadow(two-pass-box, rgba(15, 23, 42, 0.18), 12, 0, 0, 4);
 }
 
 /* ---------- Bar chart ---------- */

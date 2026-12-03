@@ -4,21 +4,20 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.chart.*?>
 
-<!-- PERHATIKAN BARIS INI: fx:controller ada di ROOT component (StackPane) -->
-<StackPane fx:controller="eepisauto.PrimaryController" stylesheets="@../styles/main.css" prefHeight="768.0" prefWidth="1366.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1">
+<StackPane fx:controller="eepisauto.controller.PrimaryController" stylesheets="@../styles/main.css" prefHeight="680.0" prefWidth="1120.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1">
 
     <BorderPane fx:id="mainAppPane" opacity="0">
         <!-- SIDEBAR -->
         <left>
-            <VBox prefWidth="250.0" spacing="4.0" styleClass="sidebar">
-                <padding><Insets bottom="20" left="16" right="16" top="24"/></padding>
+            <VBox prefWidth="224.0" spacing="4.0" styleClass="sidebar">
+                <padding><Insets bottom="16" left="14" right="14" top="18"/></padding>
 
-                <HBox alignment="CENTER_LEFT" spacing="12">
-                    <VBox.margin><Insets bottom="28" left="6"/></VBox.margin>
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <VBox.margin><Insets bottom="18" left="4"/></VBox.margin>
                     <Label styleClass="brand-mark" text="E"/>
                     <VBox>
                         <Label styleClass="text-h2" text="EEPIS Motors"/>
-                        <Label styleClass="text-subtitle" style="-fx-font-size: 12px;" text="Dealer Terpadu"/>
+                        <Label styleClass="text-subtitle" style="-fx-font-size: 12px;" text="Dealer Terpadu v3"/>
                     </VBox>
                 </HBox>
 
@@ -30,6 +29,7 @@
                 <Button fx:id="btnNavTradeIn" onAction="#navToTradeIn" maxWidth="Infinity" styleClass="nav-btn" text="Trade-In"/>
                 <Button fx:id="btnNavRiwayat" onAction="#navToRiwayat" maxWidth="Infinity" styleClass="nav-btn" text="Riwayat"/>
                 <Button fx:id="btnNavRewards" onAction="#navToRewards" maxWidth="Infinity" styleClass="nav-btn" text="VIP Lounge"/>
+                <Button fx:id="btnNavAdmin" onAction="#navToAdmin" maxWidth="Infinity" styleClass="nav-btn" text="Manajemen Dealer" visible="false" managed="false"/>
 
                 <Region VBox.vgrow="ALWAYS"/>
 
@@ -42,30 +42,32 @@
                         </VBox>
                     </HBox>
                     <VBox spacing="2">
-                        <Label styleClass="text-caption" text="SALDO"/>
+                        <Label fx:id="lblSidebarBalanceCaption" styleClass="text-caption" text="SALDO"/>
                         <Label fx:id="lblSidebarSaldo" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Rp 0"/>
                     </VBox>
+                    <Button onAction="#handleSwitchAccount" maxWidth="Infinity" styleClass="btn-ghost" text="Ganti Akun"/>
                 </VBox>
             </VBox>
         </left>
 
         <center>
             <StackPane>
-                <padding><Insets top="32" right="36" bottom="28" left="36"/></padding>
+                <padding><Insets top="22" right="26" bottom="20" left="26"/></padding>
 
                 <!-- PAGE 1: SHOWROOM -->
-                <VBox fx:id="pageShowroom" spacing="22.0">
-                    <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox fx:id="pageShowroom" spacing="16.0">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
                         <VBox HBox.hgrow="ALWAYS" spacing="4">
                             <Label styleClass="text-title" text="Showroom"/>
-                            <Label styleClass="text-subtitle" text="Pilih kendaraan, coba test drive, lalu beli."/>
+                            <Label styleClass="text-subtitle" text="30+ unit dari dataset CSV (EV, Bensin, Hybrid, Diesel, Hidrogen, Supercar)."/>
                         </VBox>
-                        <TextField fx:id="txtSearch" prefWidth="260" promptText="Cari merek atau model"/>
-                        <ComboBox fx:id="comboFilter" prefWidth="200"/>
+                        <TextField fx:id="txtSearch" prefWidth="180" promptText="Cari merek / model"/>
+                        <ComboBox fx:id="comboFilter" prefWidth="165"/>
+                        <ComboBox fx:id="comboSort" prefWidth="155"/>
                     </HBox>
                     <ScrollPane VBox.vgrow="ALWAYS" fitToWidth="true" styleClass="scroll-pane">
-                        <FlowPane fx:id="showroomContainer" hgap="20" vgap="20">
-                            <padding><Insets bottom="20" left="2" right="2" top="2"/></padding>
+                        <FlowPane fx:id="showroomContainer" hgap="16" vgap="16">
+                            <padding><Insets bottom="16" left="2" right="2" top="2"/></padding>
                         </FlowPane>
                     </ScrollPane>
                 </VBox>
@@ -74,7 +76,7 @@
                 <VBox fx:id="pageGarasi" opacity="0" spacing="22.0" visible="false">
                     <VBox spacing="4">
                         <Label styleClass="text-title" text="Portofolio"/>
-                        <Label styleClass="text-subtitle" text="Ringkasan aset kendaraan yang Anda miliki."/>
+                        <Label styleClass="text-subtitle" text="Ringkasan aset kendaraan yang Anda miliki di garasi terenkapsulasi."/>
                     </VBox>
 
                     <HBox spacing="16">
@@ -87,7 +89,7 @@
                             <Label fx:id="lblTotalAset" styleClass="stat-value, text-success" text="Rp 0"/>
                         </VBox>
                         <VBox HBox.hgrow="ALWAYS" spacing="6" styleClass="card">
-                            <Label styleClass="text-caption" text="BEBAN PPN (11%)"/>
+                            <Label styleClass="text-caption" text="BEBAN PAJAK (POLIMORFIS)"/>
                             <Label fx:id="lblSummaryPajak" styleClass="stat-value, text-danger" text="Rp 0"/>
                         </VBox>
                     </HBox>
@@ -111,18 +113,21 @@
                     </HBox>
                 </VBox>
 
-                <!-- PAGE 3: SERVIS -->
+                <!-- PAGE 3: SERVIS (POLIMORFIS + OVERLOADING PAKET) -->
                 <VBox fx:id="pageServis" opacity="0" spacing="22.0" visible="false">
                     <VBox spacing="4">
                         <Label styleClass="text-title" text="Servis Berkala"/>
-                        <Label styleClass="text-subtitle" text="Pilih kendaraan dari garasi untuk diservis. Biaya dipotong langsung dari saldo."/>
+                        <Label styleClass="text-subtitle" text="Biaya dan checklist servis menyesuaikan tipe kendaraan (IServiceable) &amp; paket layanan."/>
                     </VBox>
                     <HBox VBox.vgrow="ALWAYS" spacing="20">
                         <ListView HBox.hgrow="ALWAYS" fx:id="listServis"/>
-                        <VBox prefWidth="340" spacing="14" styleClass="card" maxHeight="-Infinity">
-                            <Label styleClass="text-caption" text="BIAYA SERVIS RESMI"/>
-                            <Label styleClass="big-value" text="Rp 2.500.000"/>
-                            <Label styleClass="text-subtitle" wrapText="true" text="Termasuk ganti oli, inspeksi 40 titik, dan cuci kendaraan."/>
+                        <VBox prefWidth="360" spacing="12" styleClass="card" maxHeight="-Infinity">
+                            <Label styleClass="text-caption" text="PAKET LAYANAN SERVIS"/>
+                            <ComboBox fx:id="comboServicePackage" maxWidth="Infinity"/>
+                            <Label fx:id="lblServisPackageBenefit" styleClass="text-subtitle" style="-fx-font-size: 12px;" wrapText="true" text=""/>
+                            <Label styleClass="text-caption" text="ESTIMASI BIAYA SERVIS"/>
+                            <Label fx:id="lblBiayaServis" styleClass="big-value" text="Rp 0"/>
+                            <Label fx:id="lblServisChecklist" styleClass="text-subtitle" wrapText="true" text="Pilih kendaraan di sebelah kiri untuk melihat rincian inspeksi sesuai tipe penggeraknya."/>
                             <Button onAction="#prosesServis" maxWidth="Infinity" prefHeight="44" styleClass="btn-primary" text="Bayar &amp; Servis"/>
                         </VBox>
                     </HBox>
@@ -132,14 +137,14 @@
                 <VBox fx:id="pagePajak" opacity="0" spacing="22.0" visible="false">
                     <VBox spacing="4">
                         <Label styleClass="text-title" text="Pajak &amp; Asuransi"/>
-                        <Label styleClass="text-subtitle" text="PPN 11% per kendaraan, dihitung melalui interface ITaxable."/>
+                        <Label styleClass="text-subtitle" text="Tarif pajak polimorfis via ITaxable: FCEV 3%, EV 5%, Hybrid 8%, Bensin/Diesel 11%, Supercar 15%."/>
                     </VBox>
                     <HBox VBox.vgrow="ALWAYS" spacing="20">
                         <ListView HBox.hgrow="ALWAYS" fx:id="listPajak" styleClass="mono"/>
                         <VBox prefWidth="340" spacing="14" styleClass="card" maxHeight="-Infinity">
                             <Label styleClass="text-caption" text="TOTAL BEBAN PAJAK"/>
                             <Label fx:id="lblTotalPajak" styleClass="big-value, text-danger" text="Rp 0"/>
-                            <Label styleClass="text-subtitle" wrapText="true" text="Estimasi pajak yang dibayarkan ke negara berdasarkan aset di garasi."/>
+                            <Label styleClass="text-subtitle" wrapText="true" text="Dihitung secara polimorfis melalui kontrak interface ITaxable sesuai kategori masing-masing kendaraan."/>
                         </VBox>
                     </HBox>
                 </VBox>
@@ -148,24 +153,24 @@
                 <VBox fx:id="pageTradeIn" opacity="0" spacing="22.0" visible="false">
                     <VBox spacing="4">
                         <Label styleClass="text-title" text="Trade-In"/>
-                        <Label styleClass="text-subtitle" text="Jual kembali kendaraan (depresiasi 30%). Dana langsung masuk ke saldo."/>
+                        <Label styleClass="text-subtitle" text="Valuasi jual kembali polimorfis via ITradeable (Supercar 18%, Hybrid 22%, FCEV 24%, EV 25%, Diesel 26%, Bensin 30%)."/>
                     </VBox>
                     <HBox VBox.vgrow="ALWAYS" spacing="20">
                         <ListView HBox.hgrow="ALWAYS" fx:id="listTradeIn"/>
                         <VBox prefWidth="340" spacing="14" styleClass="card" maxHeight="-Infinity">
                             <Label styleClass="text-caption" text="ESTIMASI NILAI JUAL"/>
                             <Label fx:id="lblHargaJual" styleClass="big-value" text="Rp 0"/>
-                            <Label styleClass="text-subtitle" wrapText="true" text="Pilih kendaraan di sebelah kiri untuk melihat estimasi."/>
+                            <Label fx:id="lblTradeInInfo" styleClass="text-subtitle" wrapText="true" text="Pilih kendaraan di sebelah kiri untuk melihat estimasi nilai jual kembali."/>
                             <Button onAction="#prosesTradeIn" maxWidth="Infinity" prefHeight="44" styleClass="btn-danger" text="Jual Kendaraan"/>
                         </VBox>
                     </HBox>
                 </VBox>
 
-                <!-- PAGE 6: RIWAYAT -->
+                <!-- PAGE 6: RIWAYAT (OBSERVER AUDIT LOG) -->
                 <VBox fx:id="pageRiwayat" opacity="0" spacing="22.0" visible="false">
                     <VBox spacing="4">
                         <Label styleClass="text-title" text="Riwayat Transaksi"/>
-                        <Label styleClass="text-subtitle" text="Semua aktivitas akun Anda pada sesi ini."/>
+                        <Label styleClass="text-subtitle" text="Audit trail otomatis berbasis Observer Pattern (AuditLogService) dengan nomor faktur unik."/>
                     </VBox>
                     <ListView VBox.vgrow="ALWAYS" fx:id="listRiwayat" styleClass="mono"/>
                 </VBox>
@@ -175,12 +180,66 @@
                     <VBox alignment="CENTER" maxWidth="480" spacing="18" styleClass="card" style="-fx-padding: 40;">
                         <Label styleClass="brand-mark" style="-fx-background-color: #f59e0b;" text="★"/>
                         <Label styleClass="text-title" text="VIP Lounge"/>
-                        <Label styleClass="text-subtitle" wrapText="true" style="-fx-text-alignment: center;" text="Klaim bonus harian sesuai tier Anda. Hanya bisa diklaim sekali."/>
+                        <Label styleClass="text-subtitle" wrapText="true" style="-fx-text-alignment: center;" text="Klaim bonus harian polimorfis sesuai tier Anda (Regular 1 Jt · Silver 10 Jt · Gold 50 Jt)."/>
                         <Label fx:id="lblTierReward" styleClass="pill" text="Status: Belum Diklaim"/>
                         <Button fx:id="btnKlaimReward" onAction="#klaimReward" maxWidth="Infinity" prefHeight="48" styleClass="btn-primary" text="Klaim Bonus">
                             <VBox.margin><Insets top="8"/></VBox.margin>
                         </Button>
                     </VBox>
+                </VBox>
+
+                <!-- PAGE 8: MANAJEMEN DEALER (DEALER ADMIN - USER SUBCLASS) -->
+                <VBox fx:id="pageAdmin" opacity="0" spacing="20.0" visible="false">
+                    <VBox spacing="4">
+                        <Label styleClass="text-title" text="Manajemen Dealer"/>
+                        <Label styleClass="text-subtitle" text="Panel operasional khusus DealerAdmin (turunan kedua User) untuk restock dan tambah unit via VehicleFactory."/>
+                    </VBox>
+
+                    <HBox spacing="16">
+                        <VBox HBox.hgrow="ALWAYS" spacing="4" styleClass="card">
+                            <Label styleClass="text-caption" text="MODEL TERDAFTAR"/>
+                            <Label fx:id="lblAdminTotalModels" styleClass="stat-value" text="0 Model"/>
+                        </VBox>
+                        <VBox HBox.hgrow="ALWAYS" spacing="4" styleClass="card">
+                            <Label styleClass="text-caption" text="TOTAL STOK FISIK"/>
+                            <Label fx:id="lblAdminTotalStock" styleClass="stat-value" text="0 Unit"/>
+                        </VBox>
+                        <VBox HBox.hgrow="ALWAYS" spacing="4" styleClass="card">
+                            <Label styleClass="text-caption" text="OMZET DEALER (AUDIT LOG)"/>
+                            <Label fx:id="lblAdminTotalRevenue" styleClass="stat-value, text-success" text="Rp 0"/>
+                        </VBox>
+                    </HBox>
+
+                    <HBox VBox.vgrow="ALWAYS" spacing="18">
+                        <VBox HBox.hgrow="ALWAYS" spacing="12" styleClass="card">
+                            <Label styleClass="text-h2" text="Inventaris &amp; Restock Unit"/>
+                            <ListView VBox.vgrow="ALWAYS" fx:id="listAdminInventory"/>
+                            <HBox spacing="10">
+                                <Button onAction="#adminRestockOne" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="btn-secondary" text="+1 Unit Stok"/>
+                                <Button onAction="#adminRestockFive" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="btn-primary" text="+5 Unit Stok"/>
+                            </HBox>
+                        </VBox>
+
+                        <VBox prefWidth="380" spacing="10" styleClass="card">
+                            <Label styleClass="text-h2" text="Tambah Kendaraan Baru"/>
+                            <ComboBox fx:id="comboAdminCategory" maxWidth="Infinity"/>
+                            <HBox spacing="8">
+                                <TextField fx:id="txtAdminBrand" HBox.hgrow="ALWAYS" promptText="Merek (cth: Lexus)"/>
+                                <TextField fx:id="txtAdminModel" HBox.hgrow="ALWAYS" promptText="Model (cth: RX 500h)"/>
+                            </HBox>
+                            <HBox spacing="8">
+                                <TextField fx:id="txtAdminPrice" HBox.hgrow="ALWAYS" promptText="Harga OTR (Rp)"/>
+                                <TextField fx:id="txtAdminStock" prefWidth="90" promptText="Stok"/>
+                            </HBox>
+                            <TextField fx:id="txtAdminColor" promptText="Warna (cth: Sonic Titanium)"/>
+                            <HBox spacing="8">
+                                <TextField fx:id="txtAdminPrimarySpec" HBox.hgrow="ALWAYS" promptText="kWh / cc / kg H2"/>
+                                <TextField fx:id="txtAdminSecondarySpec" HBox.hgrow="ALWAYS" promptText="km / Nm / Top kmh"/>
+                            </HBox>
+                            <TextField fx:id="txtAdminTransmission" promptText="Transmisi (Gas/Hybrid/Diesel/Supercar)"/>
+                            <Button onAction="#adminAddVehicle" maxWidth="Infinity" prefHeight="42" styleClass="btn-primary" text="Tambahkan ke Showroom"/>
+                        </VBox>
+                    </HBox>
                 </VBox>
 
             </StackPane>
@@ -189,38 +248,77 @@
 
     <!-- LAYER LOGIN -->
     <StackPane fx:id="loginOverlay" styleClass="login-bg">
-        <VBox maxWidth="420.0" maxHeight="-Infinity" spacing="18.0" styleClass="login-box">
+        <VBox maxWidth="430.0" maxHeight="-Infinity" spacing="16.0" styleClass="login-box">
             <Label styleClass="brand-mark" text="E"/>
             <VBox spacing="4">
                 <Label styleClass="text-title" text="Selamat datang"/>
-                <Label styleClass="text-subtitle" text="Masuk ke EEPIS Motors untuk mulai berbelanja."/>
+                <Label styleClass="text-subtitle" text="Masuk sebagai Pelanggan atau Staff Admin EEPIS Motors."/>
             </VBox>
+
+            <HBox spacing="8">
+                <Button fx:id="btnRoleCustomer" onAction="#selectCustomerRole" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="role-toggle, active" text="Pelanggan VIP"/>
+                <Button fx:id="btnRoleAdmin" onAction="#selectAdminRole" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="role-toggle" text="Staff / Admin"/>
+            </HBox>
+
             <VBox spacing="6">
-                <VBox.margin><Insets top="8"/></VBox.margin>
                 <Label styleClass="text-caption" text="NAMA LENGKAP"/>
-                <TextField fx:id="txtNama" promptText="Nama sesuai KTP"/>
+                <TextField fx:id="txtNama" promptText="Nama sesuai KTP / NIP"/>
             </VBox>
-            <VBox spacing="6">
+
+            <VBox fx:id="saldoInputBox" spacing="6">
                 <Label styleClass="text-caption" text="SALDO REKENING (RP)"/>
                 <TextField fx:id="txtSaldo" promptText="Contoh: 3000000000" onAction="#handleVerifikasi"/>
-                <Label styleClass="text-subtitle" style="-fx-font-size: 12px;" text="≥ 1 M = Silver · ≥ 3 M = Gold"/>
+                <Label styleClass="text-subtitle" style="-fx-font-size: 12px;" text="≥ 1 M = Silver · ≥ 3 M = Gold (CustomerFactory)"/>
             </VBox>
+
+            <VBox fx:id="adminDeptBox" spacing="6" visible="false" managed="false">
+                <Label styleClass="text-caption" text="DEPARTEMEN"/>
+                <TextField fx:id="txtAdminDept" promptText="Showroom Operations" text="Showroom Operations" onAction="#handleVerifikasi"/>
+            </VBox>
+
             <Button onAction="#handleVerifikasi" maxWidth="Infinity" prefHeight="46" styleClass="btn-primary" text="Masuk">
-                <VBox.margin><Insets top="10"/></VBox.margin>
+                <VBox.margin><Insets top="6"/></VBox.margin>
             </Button>
         </VBox>
     </StackPane>
 
-    <!-- LAYER MODAL, FAKTUR & GAME -->
+    <!-- LAYER MODAL, CHECKOUT, FAKTUR & GAME -->
     <StackPane fx:id="modalOverlay" styleClass="overlay-blur" visible="false">
-        <VBox alignment="CENTER" fx:id="modalBox" maxWidth="420" maxHeight="-Infinity" spacing="18" styleClass="modal-box">
+        <VBox alignment="CENTER" fx:id="modalBox" maxWidth="420" maxHeight="-Infinity" spacing="18" styleClass="modal-box" visible="false">
             <Label fx:id="lblModalTitle" styleClass="text-h2" style="-fx-font-size: 18px;" text="Processing..."/>
             <ProgressBar fx:id="progressBar" prefWidth="340" progress="0.0"/>
             <Label fx:id="lblModalDesc" styleClass="text-subtitle" wrapText="true" text="Mohon tunggu..."/>
             <Button fx:id="btnCloseTestDrive" onAction="#closeModal" styleClass="btn-secondary" text="Tutup" visible="false" managed="false"/>
         </VBox>
 
-        <VBox fx:id="receiptBox" maxHeight="560" maxWidth="500" spacing="16" styleClass="modal-box" visible="false">
+        <!-- CHECKOUT CONFIRMATION + PROMO CODE (METHOD OVERLOADING) -->
+        <VBox fx:id="checkoutBox" maxWidth="480" maxHeight="-Infinity" spacing="14" styleClass="modal-box" visible="false">
+            <VBox spacing="3">
+                <Label styleClass="text-caption" text="KONFIRMASI PEMBELIAN"/>
+                <Label fx:id="lblCheckoutCar" styleClass="text-h2" style="-fx-font-size: 19px;" text="Kendaraan"/>
+            </VBox>
+            <VBox spacing="6" style="-fx-background-color: #f8fafc; -fx-background-radius: 12; -fx-padding: 14;">
+                <HBox><Label styleClass="text-subtitle" text="Harga OTR" HBox.hgrow="ALWAYS" maxWidth="Infinity"/><Label fx:id="lblCheckoutOtr" style="-fx-font-weight: bold;" text="Rp 0"/></HBox>
+                <HBox><Label styleClass="text-subtitle" text="Diskon Tier" HBox.hgrow="ALWAYS" maxWidth="Infinity"/><Label fx:id="lblCheckoutTierDisc" styleClass="text-success" text="-Rp 0"/></HBox>
+                <HBox><Label fx:id="lblCheckoutTaxLabel" styleClass="text-subtitle" text="Pajak" HBox.hgrow="ALWAYS" maxWidth="Infinity"/><Label fx:id="lblCheckoutTax" styleClass="text-danger" text="+Rp 0"/></HBox>
+                <Separator/>
+                <HBox><Label styleClass="text-h2" text="Total Bayar" HBox.hgrow="ALWAYS" maxWidth="Infinity"/><Label fx:id="lblCheckoutTotal" styleClass="text-h2, text-accent" text="Rp 0"/></HBox>
+            </VBox>
+            <VBox spacing="6">
+                <Label styleClass="text-caption" text="KODE PROMO OPSIONAL (EEPIS10 / GREENEV / VIP50JT)"/>
+                <HBox spacing="8">
+                    <TextField fx:id="txtPromoCode" HBox.hgrow="ALWAYS" promptText="Kosongkan jika tanpa promo" onAction="#applyPromoPreview"/>
+                    <Button onAction="#applyPromoPreview" styleClass="btn-secondary" text="Terapkan"/>
+                </HBox>
+                <Label fx:id="lblCheckoutPromoStatus" styleClass="text-subtitle" style="-fx-font-size: 12px;" wrapText="true" text="Kosong = buyVehicle(car) · Isi promo = buyVehicle(car, promoCode)"/>
+            </VBox>
+            <HBox spacing="10">
+                <Button onAction="#closeModal" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="btn-secondary" text="Batal"/>
+                <Button onAction="#confirmCheckout" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="btn-primary" text="Bayar Sekarang"/>
+            </HBox>
+        </VBox>
+
+        <VBox fx:id="receiptBox" maxHeight="560" maxWidth="520" spacing="16" styleClass="modal-box" visible="false">
             <HBox alignment="CENTER_LEFT" spacing="10">
                 <Label styleClass="text-h2" style="-fx-font-size: 18px;" text="Faktur Transaksi"/>
                 <Region HBox.hgrow="ALWAYS"/>
@@ -240,7 +338,6 @@
                 <Button onAction="#closeGame" styleClass="btn-ghost" text="Keluar  ✕"/>
             </HBox>
             <StackPane fx:id="gameHost">
-                <!-- Kartu hasil (ditampilkan setelah game selesai) -->
                 <StackPane fx:id="resultOverlay" styleClass="result-overlay" visible="false">
                     <VBox fx:id="resultCard" alignment="CENTER" maxWidth="380" maxHeight="-Infinity" spacing="14" styleClass="result-card">
                         <Label fx:id="lblResultTitle" styleClass="text-title" style="-fx-font-size: 22px;" text="Test Drive Selesai"/>
