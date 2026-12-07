@@ -26,9 +26,12 @@ import java.lang.reflect.Modifier;
 import org.junit.jupiter.api.Test;
 
 /**
- * Unit test yang memverifikasi hierarki {@code User}/{@code Customer}/{@code DealerAdmin},
- * Strict Encapsulation, Template Method, Method Overloading, PromoCode, BankAccount,
- * dan Custom Exception Hierarchy.
+ * Suite uji otomatis JUnit 5 yang memverifikasi hierarki {@code User}/{@code Customer}/{@code DealerAdmin},
+ * Strict Encapsulation, Template Method, Method Overloading, {@link PromoCode}, {@link BankAccount},
+ * serta Custom Exception Hierarchy.
+ *
+ * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
+ * @version 3.1
  */
 class CustomerAndTransactionTest {
 

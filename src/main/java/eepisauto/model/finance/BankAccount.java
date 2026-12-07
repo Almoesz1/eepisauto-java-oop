@@ -11,7 +11,7 @@ import eepisauto.exception.InvalidTransactionException;
  * Konsep OOP: <b>Encapsulation (Strict Data Hiding)</b> &amp; <b>Composition</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public class BankAccount {
 

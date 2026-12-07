@@ -12,7 +12,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * <b>Constructor Overloading</b>, serta {@code equals/hashCode/toString}.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public final class Transaction {
 

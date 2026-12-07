@@ -9,7 +9,7 @@ import eepisauto.model.finance.ServicePackage;
  * Konsep OOP: <b>Interface Segregation Principle</b> &amp; <b>Polymorphism</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public interface IServiceable {
 

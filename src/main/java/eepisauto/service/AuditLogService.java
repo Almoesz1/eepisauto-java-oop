@@ -13,7 +13,7 @@ import java.util.List;
  * Konsep OOP: <b>Observer Pattern</b>, <b>Encapsulation</b>, &amp; <b>Single Responsibility Principle</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public class AuditLogService implements DealershipEventListener {
 
@@ -28,6 +28,8 @@ public class AuditLogService implements DealershipEventListener {
 
     /**
      * Mengembalikan seluruh log transaksi secara read-only.
+     *
+     * @return daftar transaksi yang tidak dapat dimodifikasi
      */
     public List<Transaction> getHistory() {
         return Collections.unmodifiableList(history);
@@ -35,6 +37,8 @@ public class AuditLogService implements DealershipEventListener {
 
     /**
      * Mengembalikan log transaksi dari yang terbaru ke yang terlama.
+     *
+     * @return daftar transaksi terurut terbalik secara read-only
      */
     public List<Transaction> getHistoryNewestFirst() {
         List<Transaction> reversed = new ArrayList<>(history);
@@ -44,6 +48,8 @@ public class AuditLogService implements DealershipEventListener {
 
     /**
      * Menghitung total pendapatan kotor (gross revenue) dealer dari pembelian unit dan layanan servis berkala.
+     *
+     * @return total pendapatan kotor dalam rupiah
      */
     public double getTotalDealershipRevenue() {
         return history.stream()
@@ -54,6 +60,8 @@ public class AuditLogService implements DealershipEventListener {
 
     /**
      * Menghitung total pengeluaran insentif, cashback, reward harian, bonus test drive, dan pembelian trade-in.
+     *
+     * @return total pengeluaran insentif dan pembelian kembali dalam rupiah
      */
     public double getTotalDealershipPayouts() {
         return history.stream()
@@ -67,11 +75,18 @@ public class AuditLogService implements DealershipEventListener {
 
     /**
      * Menghitung pendapatan bersih (net revenue = gross revenue - payouts) dealer.
+     *
+     * @return pendapatan bersih dealer dalam rupiah
      */
     public double getNetDealershipRevenue() {
         return getTotalDealershipRevenue() - getTotalDealershipPayouts();
     }
 
+    /**
+     * Mengembalikan jumlah total aktivitas transaksi yang tercatat di log audit.
+     *
+     * @return jumlah rekaman transaksi
+     */
     public int getTotalRecordedCount() {
         return history.size();
     }

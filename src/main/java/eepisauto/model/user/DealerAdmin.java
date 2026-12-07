@@ -13,7 +13,7 @@ import eepisauto.model.vehicle.Vehicle;
  * Konsep OOP: <b>Hierarchical Inheritance</b>, <b>Constructor Overloading</b>, &amp; <b>Association</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public class DealerAdmin extends User {
 

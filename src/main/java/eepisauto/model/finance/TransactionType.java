@@ -6,7 +6,7 @@ package eepisauto.model.finance;
  * Konsep OOP: <b>Rich Enum Types</b> (menggantikan magic strings).
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public enum TransactionType {
 

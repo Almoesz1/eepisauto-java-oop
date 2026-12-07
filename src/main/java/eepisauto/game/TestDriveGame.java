@@ -28,7 +28,7 @@ import javafx.scene.text.TextAlignment;
  * Seluruh rintangan dan koin dikelola secara polimorfis melalui hierarki {@link GameEntity}.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public class TestDriveGame extends StackPane {
 
@@ -42,6 +42,17 @@ public class TestDriveGame extends StackPane {
         private final boolean survived;
         private final boolean aborted;
 
+        /**
+         * Membangun objek hasil sesi Test Drive 2D.
+         *
+         * @param score skor akhir pemain
+         * @param coins jumlah koin yang berhasil dikumpulkan
+         * @param topSpeedKmh kecepatan puncak yang dicapai (km/jam)
+         * @param livesLeft sisa nyawa di akhir sesi
+         * @param distanceMeters jarak tempuh total dalam meter
+         * @param survived {@code true} jika pemain bertahan hingga waktu habis
+         * @param aborted {@code true} jika sesi dihentikan manual sebelum selesai
+         */
         public Result(
                 int score,
                 int coins,
@@ -59,12 +70,25 @@ public class TestDriveGame extends StackPane {
             this.aborted = aborted;
         }
 
+        /** @return skor akhir pemain */
         public int getScore() { return score; }
+
+        /** @return jumlah koin yang berhasil dikumpulkan */
         public int getCoins() { return coins; }
+
+        /** @return kecepatan puncak dalam km/jam */
         public int getTopSpeedKmh() { return topSpeedKmh; }
+
+        /** @return sisa nyawa di akhir sesi */
         public int getLivesLeft() { return livesLeft; }
+
+        /** @return total jarak tempuh dalam meter */
         public double getDistanceMeters() { return distanceMeters; }
+
+        /** @return {@code true} jika pemain menyelesaikan sesi tanpa kehabisan nyawa */
         public boolean isSurvived() { return survived; }
+
+        /** @return {@code true} jika sesi dibatalkan sebelum selesai */
         public boolean isAborted() { return aborted; }
     }
 
@@ -141,6 +165,12 @@ public class TestDriveGame extends StackPane {
     private int targetLane, lives, coins, topSpeed;
     private boolean done;
 
+    /**
+     * Menginisialisasi arena Test Drive 2D untuk kendaraan berkontrak {@link IDrivable} tanpa {@code instanceof}.
+     *
+     * @param car kendaraan peserta uji coba yang menyediakan {@link DrivingProfile}
+     * @param onFinish callback penerima {@link Result} saat simulasi berakhir atau dibatalkan
+     */
     public TestDriveGame(IDrivable car, Consumer<Result> onFinish) {
         this.car = Objects.requireNonNull(car, "Kendaraan IDrivable tidak boleh null");
         this.profile = Objects.requireNonNull(car.getDrivingProfile(), "DrivingProfile tidak boleh null");
@@ -195,6 +225,9 @@ public class TestDriveGame extends StackPane {
         });
     }
 
+    /**
+     * Mereset state simulasi, menampilkan hitungan mundur awal, dan memulai game loop 60 FPS.
+     */
     public void start() {
         entities.clear();
         countdown = 3;
@@ -219,11 +252,17 @@ public class TestDriveGame extends StackPane {
         Platform.runLater(this::requestFocus);
     }
 
+    /**
+     * Membatalkan sesi Test Drive yang sedang berjalan dan meneruskan hasil berstatus dibatalkan.
+     */
     public void abort() {
         if (done) return;
         finish(false, true);
     }
 
+    /**
+     * Menghentikan {@link AnimationTimer} secara permanen tanpa memicu callback akhir.
+     */
     public void dispose() {
         done = true;
         timer.stop();

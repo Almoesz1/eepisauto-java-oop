@@ -26,9 +26,12 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /**
- * Unit test yang memverifikasi Dependency Inversion ({@link Repository}),
+ * Suite uji otomatis JUnit 5 yang memverifikasi Dependency Inversion ({@link Repository}),
  * Strategy Pattern ({@link VehicleSortStrategy}), Simple Factory ({@link VehicleFactory}),
- * CSV Dataset Loader, dan Observer Pattern ({@link DealershipEventListener} &amp; {@link eepisauto.service.AuditLogService}).
+ * {@link VehicleDatasetLoader}, dan Observer Pattern ({@link DealershipEventListener} &amp; {@link eepisauto.service.AuditLogService}).
+ *
+ * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
+ * @version 3.1
  */
 class ServiceAndPatternsTest {
 

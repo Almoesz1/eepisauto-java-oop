@@ -6,7 +6,7 @@ package eepisauto.exception;
  * Konsep OOP: <b>Exception Hierarchy</b> &amp; <b>Constructor Overloading</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public class DealershipException extends Exception {
 

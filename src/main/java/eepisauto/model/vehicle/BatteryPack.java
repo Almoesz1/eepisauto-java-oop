@@ -8,7 +8,7 @@ import java.util.Objects;
  * Konsep OOP: <b>Composition (Strong Has-A)</b> &amp; <b>Immutability</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public final class BatteryPack {
 

@@ -15,7 +15,7 @@ import java.util.Objects;
  * <b>Open/Closed Principle</b>, &amp; <b>Polymorphism</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public class HybridCar extends Vehicle implements IChargeable, IRefuelable {
 

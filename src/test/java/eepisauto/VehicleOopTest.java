@@ -25,9 +25,12 @@ import eepisauto.service.VehicleFactory;
 import org.junit.jupiter.api.Test;
 
 /**
- * Unit test yang memverifikasi pilar OOP pada hierarki {@link Vehicle}:
- * Polymorphism, Multiple Interfaces, Composition, Overloading, Encapsulation,
- * kontrak equals/hashCode/compareTo, serta VehicleFactory.
+ * Suite uji otomatis JUnit 5 yang memverifikasi pilar OOP pada hierarki {@link Vehicle}:
+ * Polymorphism, Multiple Interfaces, Composition, Method Overloading, Encapsulation,
+ * kontrak {@code equals}/{@code hashCode}/{@code compareTo}, serta {@link VehicleFactory}.
+ *
+ * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
+ * @version 3.1
  */
 class VehicleOopTest {
 

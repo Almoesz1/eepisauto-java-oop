@@ -14,7 +14,7 @@ import eepisauto.model.user.SilverCustomer;
  * Konsep OOP: <b>Factory Design Pattern</b> &amp; <b>Single Responsibility Principle</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public final class CustomerFactory {
 

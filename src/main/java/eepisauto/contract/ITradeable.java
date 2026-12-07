@@ -6,7 +6,7 @@ package eepisauto.contract;
  * Konsep OOP: <b>Interface Segregation</b> &amp; <b>Default Interface Method</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public interface ITradeable {
 

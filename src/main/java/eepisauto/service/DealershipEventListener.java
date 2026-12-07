@@ -8,7 +8,7 @@ import eepisauto.model.finance.Transaction;
  * Konsep OOP: <b>Observer Design Pattern</b> &amp; <b>Functional Interface</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 @FunctionalInterface
 public interface DealershipEventListener {

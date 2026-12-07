@@ -116,16 +116,31 @@ public class DealershipService {
         return matched;
     }
 
+    /**
+     * Mengembalikan layanan pencatatan audit transaksi ({@link AuditLogService}) yang terhubung ke service ini.
+     *
+     * @return instance {@link AuditLogService}
+     */
     public AuditLogService getAuditLogService() {
         return auditLogService;
     }
 
+    /**
+     * Mendaftarkan listener Observer baru untuk menerima notifikasi setiap kali transaksi tercatat.
+     *
+     * @param listener listener {@link DealershipEventListener} yang didaftarkan (diabaikan jika null/duplikat)
+     */
     public void addEventListener(DealershipEventListener listener) {
         if (listener != null && !listeners.contains(listener)) {
             listeners.add(listener);
         }
     }
 
+    /**
+     * Menghapus listener Observer yang sudah terdaftar dari daftar notifikasi transaksi.
+     *
+     * @param listener listener {@link DealershipEventListener} yang dihapus
+     */
     public void removeEventListener(DealershipEventListener listener) {
         listeners.remove(listener);
     }
@@ -138,6 +153,11 @@ public class DealershipService {
 
     /**
      * Method Overloading: membeli kendaraan tanpa kode promo.
+     *
+     * @param customer pembeli yang melakukan transaksi
+     * @param vehicle kendaraan target pembelian
+     * @return rekaman {@link Transaction} pembelian yang berhasil dibuat
+     * @throws DealershipException jika stok habis, saldo tidak cukup, atau input tidak valid
      */
     public Transaction purchaseVehicle(Customer customer, Vehicle vehicle) throws DealershipException {
         return purchaseVehicle(customer, vehicle, null);
@@ -146,6 +166,12 @@ public class DealershipService {
     /**
      * Menjalankan pembelian kendaraan dengan kode promo opsional dan memberitahu seluruh Observer.
      * Jika pelanggan berhak atas cashback (seperti Gold VVIP), catatan cashback turut diaudit.
+     *
+     * @param customer pembeli yang melakukan transaksi
+     * @param vehicle kendaraan target pembelian
+     * @param promoCode kode promo opsional (boleh null atau kosong)
+     * @return rekaman {@link Transaction} pembelian yang berhasil dibuat
+     * @throws DealershipException jika validasi transaksi gagal
      */
     public Transaction purchaseVehicle(Customer customer, Vehicle vehicle, String promoCode) throws DealershipException {
         Objects.requireNonNull(customer, "Customer tidak boleh null");
@@ -168,11 +194,25 @@ public class DealershipService {
 
     /**
      * Method Overloading: servis kendaraan dengan paket default {@link ServicePackage#STANDARD}.
+     *
+     * @param customer pemilik kendaraan
+     * @param vehicle kendaraan yang diservis
+     * @return rekaman {@link Transaction} layanan servis
+     * @throws DealershipException jika validasi kepemilikan atau saldo gagal
      */
     public Transaction serviceVehicle(Customer customer, Vehicle vehicle) throws DealershipException {
         return serviceVehicle(customer, vehicle, ServicePackage.STANDARD);
     }
 
+    /**
+     * Menjalankan servis berkala untuk kendaraan milik pelanggan dengan paket servis tertentu dan menyiarkan event ke Observer.
+     *
+     * @param customer pemilik kendaraan
+     * @param vehicle kendaraan yang diservis
+     * @param pkg paket servis berkala yang dipilih
+     * @return rekaman {@link Transaction} layanan servis
+     * @throws DealershipException jika validasi kepemilikan, saldo, atau paket servis gagal
+     */
     public Transaction serviceVehicle(Customer customer, Vehicle vehicle, ServicePackage pkg) throws DealershipException {
         Objects.requireNonNull(customer, "Customer tidak boleh null");
         Transaction tx = customer.serviceVehicle(vehicle, pkg);
@@ -180,6 +220,14 @@ public class DealershipService {
         return tx;
     }
 
+    /**
+     * Menjalankan transaksi trade-in kendaraan di garasi berdasarkan indeks dan mencatatnya ke Observer.
+     *
+     * @param customer pemilik kendaraan
+     * @param garageIndex indeks kendaraan di garasi (berbasis 0)
+     * @return rekaman {@link Transaction} hasil trade-in
+     * @throws DealershipException jika indeks tidak valid atau kendaraan tidak memenuhi kontrak {@link eepisauto.contract.ITradeable}
+     */
     public Transaction tradeInVehicle(Customer customer, int garageIndex) throws DealershipException {
         Objects.requireNonNull(customer, "Customer tidak boleh null");
         Transaction tx = customer.tradeInVehicle(garageIndex);
@@ -187,6 +235,13 @@ public class DealershipService {
         return tx;
     }
 
+    /**
+     * Mengklaim reward harian VIP pelanggan dan mencatat transaksi reward ke Observer.
+     *
+     * @param customer pelanggan yang mengklaim reward harian
+     * @return rekaman {@link Transaction} klaim reward harian
+     * @throws DealershipException jika reward harian sudah pernah diklaim
+     */
     public Transaction claimDailyReward(Customer customer) throws DealershipException {
         Objects.requireNonNull(customer, "Customer tidak boleh null");
         Transaction tx = customer.claimDailyReward();
@@ -194,6 +249,15 @@ public class DealershipService {
         return tx;
     }
 
+    /**
+     * Mengonversi koin yang dikumpulkan pada mini-game Test Drive 2D menjadi bonus saldo rekening pelanggan.
+     *
+     * @param customer pelanggan peserta Test Drive
+     * @param vehicle kendaraan yang diuji coba
+     * @param coins jumlah koin yang berhasil dikumpulkan (harus &gt; 0)
+     * @return rekaman {@link Transaction} bonus Test Drive
+     * @throws DealershipException jika jumlah koin &lt;= 0 atau transaksi tidak valid
+     */
     public Transaction awardTestDriveCoins(Customer customer, Vehicle vehicle, int coins) throws DealershipException {
         if (coins <= 0) {
             throw new InvalidTransactionException("Jumlah koin bonus harus lebih besar dari 0.");
@@ -201,6 +265,15 @@ public class DealershipService {
         return awardTestDriveBonus(customer, vehicle, coins * TEST_DRIVE_REWARD_PER_COIN);
     }
 
+    /**
+     * Mengkreditkan nominal bonus Test Drive ke saldo pelanggan serta menerbitkan event ke Observer.
+     *
+     * @param customer pelanggan penerima bonus
+     * @param vehicle kendaraan yang diuji coba
+     * @param bonus nominal bonus dalam rupiah
+     * @return rekaman {@link Transaction} bonus Test Drive
+     * @throws DealershipException jika nominal bonus tidak valid
+     */
     public Transaction awardTestDriveBonus(Customer customer, Vehicle vehicle, double bonus) throws DealershipException {
         Objects.requireNonNull(customer, "Customer tidak boleh null");
         Transaction tx = customer.creditTestDriveBonus(vehicle, bonus);
@@ -210,6 +283,12 @@ public class DealershipService {
 
     /**
      * Operasi khusus {@link DealerAdmin}: menambah stok unit showroom.
+     *
+     * @param admin staf {@link DealerAdmin} pelaksana restock
+     * @param vehicle kendaraan yang ditambah stoknya
+     * @param quantity jumlah unit tambahan
+     * @return rekaman {@link Transaction} aktivitas restock
+     * @throws DealershipException jika parameter restock tidak valid
      */
     public Transaction restockVehicle(DealerAdmin admin, Vehicle vehicle, int quantity) throws DealershipException {
         Objects.requireNonNull(admin, "DealerAdmin tidak boleh null");
@@ -220,6 +299,11 @@ public class DealershipService {
 
     /**
      * Operasi khusus {@link DealerAdmin}: menambahkan unit kendaraan baru ke katalog showroom.
+     *
+     * @param admin staf {@link DealerAdmin} penambah unit baru
+     * @param newVehicle entitas kendaraan baru yang didaftarkan ke repositori
+     * @return rekaman {@link Transaction} penambahan unit baru
+     * @throws DealershipException jika unit null atau duplikat di katalog
      */
     public Transaction addNewVehicle(DealerAdmin admin, Vehicle newVehicle) throws DealershipException {
         Objects.requireNonNull(admin, "DealerAdmin tidak boleh null");

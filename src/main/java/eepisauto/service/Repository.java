@@ -10,7 +10,7 @@ import java.util.function.Predicate;
  *
  * @param <T> tipe entitas yang dikelola
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public interface Repository<T> {
 

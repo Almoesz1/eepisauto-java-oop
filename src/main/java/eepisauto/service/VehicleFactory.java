@@ -30,34 +30,113 @@ public final class VehicleFactory {
         // Factory utility class
     }
 
+    /**
+     * Merakit instance kendaraan listrik murni ({@link ElectricCar}).
+     *
+     * @param brand merek kendaraan
+     * @param model nama model
+     * @param price harga OTR dalam rupiah
+     * @param stock jumlah stok awal
+     * @param color warna eksterior
+     * @param batteryKwh kapasitas baterai dalam kWh
+     * @param rangeKm jarak tempuh dalam kilometer
+     * @return objek {@link ElectricCar} siap pakai
+     */
     public static ElectricCar createElectric(
             String brand, String model, double price, int stock, String color, int batteryKwh, int rangeKm) {
         return new ElectricCar(brand, model, price, stock, color, batteryKwh, rangeKm);
     }
 
+    /**
+     * Merakit instance kendaraan bensin konvensional ({@link GasCar}).
+     *
+     * @param brand merek kendaraan
+     * @param model nama model
+     * @param price harga OTR dalam rupiah
+     * @param stock jumlah stok awal
+     * @param color warna eksterior
+     * @param engineCc kapasitas silinder mesin dalam cc
+     * @param transmission tipe transmisi
+     * @return objek {@link GasCar} siap pakai
+     */
     public static GasCar createGas(
             String brand, String model, double price, int stock, String color, int engineCc, String transmission) {
         return new GasCar(brand, model, price, stock, color, engineCc, transmission);
     }
 
+    /**
+     * Merakit instance kendaraan hibrida ({@link HybridCar}) dengan komponen baterai dan mesin bensin.
+     *
+     * @param brand merek kendaraan
+     * @param model nama model
+     * @param price harga OTR dalam rupiah
+     * @param stock jumlah stok awal
+     * @param color warna eksterior
+     * @param batteryKwh kapasitas baterai listrik dalam kWh
+     * @param evRangeKm jarak tempuh mode EV dalam kilometer
+     * @param engineCc kapasitas mesin pembakaran dalam cc
+     * @param transmission tipe transmisi
+     * @return objek {@link HybridCar} siap pakai
+     */
     public static HybridCar createHybrid(
             String brand, String model, double price, int stock, String color,
             int batteryKwh, int evRangeKm, int engineCc, String transmission) {
         return new HybridCar(brand, model, price, stock, color, batteryKwh, evRangeKm, engineCc, transmission);
     }
 
+    /**
+     * Merakit instance kendaraan diesel ({@link DieselCar}) dengan mesin {@link eepisauto.model.vehicle.DieselEngine}.
+     *
+     * @param brand merek kendaraan
+     * @param model nama model
+     * @param price harga OTR dalam rupiah
+     * @param stock jumlah stok awal
+     * @param color warna eksterior
+     * @param engineCc kapasitas mesin diesel dalam cc
+     * @param torqueNm torsi puncak mesin dalam Nm
+     * @param transmission tipe transmisi
+     * @param drivetrain konfigurasi penggerak (misalnya {@code 4WD})
+     * @return objek {@link DieselCar} siap pakai
+     */
     public static DieselCar createDiesel(
             String brand, String model, double price, int stock, String color,
             int engineCc, int torqueNm, String transmission, String drivetrain) {
         return new DieselCar(brand, model, price, stock, color, engineCc, torqueNm, transmission, drivetrain);
     }
 
+    /**
+     * Merakit instance kendaraan hidrogen ({@link HydrogenCar}) beserta komponen {@link FuelCellStack}.
+     *
+     * @param brand merek kendaraan
+     * @param model nama model
+     * @param price harga OTR dalam rupiah
+     * @param stock jumlah stok awal
+     * @param color warna eksterior
+     * @param tankKg kapasitas tangki hidrogen dalam kilogram
+     * @param rangeKm jarak tempuh dalam kilometer
+     * @param refuelMinutes estimasi durasi pengisian hidrogen dalam menit
+     * @return objek {@link HydrogenCar} siap pakai
+     */
     public static HydrogenCar createHydrogen(
             String brand, String model, double price, int stock, String color,
             double tankKg, int rangeKm, int refuelMinutes) {
         return new HydrogenCar(brand, model, price, stock, color, new FuelCellStack(tankKg, rangeKm, refuelMinutes));
     }
 
+    /**
+     * Merakit instance kendaraan performa tinggi ({@link Supercar}).
+     *
+     * @param brand merek kendaraan
+     * @param model nama model
+     * @param price harga OTR dalam rupiah
+     * @param stock jumlah stok awal
+     * @param color warna eksterior
+     * @param engineCc kapasitas mesin dalam cc
+     * @param transmission tipe transmisi
+     * @param topSpeedKmh kecepatan puncak dalam km/jam
+     * @param zeroToHundredSec waktu akselerasi 0–100 km/jam dalam detik
+     * @return objek {@link Supercar} siap pakai
+     */
     public static Supercar createSupercar(
             String brand, String model, double price, int stock, String color,
             int engineCc, String transmission, int topSpeedKmh, double zeroToHundredSec) {
@@ -66,6 +145,17 @@ public final class VehicleFactory {
 
     /**
      * Factory method terpadu berdasarkan enum {@link VehicleCategory} (digunakan oleh form Dealer Admin).
+     *
+     * @param category kategori kendaraan
+     * @param brand merek kendaraan
+     * @param model nama model
+     * @param price harga OTR dalam rupiah
+     * @param stock stok awal unit
+     * @param color warna kendaraan
+     * @param primarySpec spesifikasi utama (cc/kWh/kapasitas tangki)
+     * @param secondarySpec spesifikasi sekunder (jarak tempuh/torsi/top speed)
+     * @param transmission tipe transmisi
+     * @return instance subtipe {@link Vehicle} sesuai kategori
      */
     public static Vehicle createByCategory(
             VehicleCategory category,

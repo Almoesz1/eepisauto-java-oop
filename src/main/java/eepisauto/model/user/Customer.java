@@ -24,7 +24,7 @@ import java.util.List;
  * <b>Template Method Pattern</b>, <b>Method Overloading</b>, &amp; <b>Runtime Polymorphism</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public abstract class Customer extends User {
 
@@ -32,6 +32,13 @@ public abstract class Customer extends User {
     private final Garage garage;
     private boolean dailyRewardClaimed;
 
+    /**
+     * Konstruktor internal terproteksi untuk menginisialisasi akun pelanggan beserta brankas saldo dan garasi.
+     *
+     * @param id identitas unik pelanggan
+     * @param name nama lengkap pelanggan
+     * @param initialBalance saldo awal dalam rupiah
+     */
     protected Customer(String id, String name, double initialBalance) {
         super(id, name);
         this.account = new BankAccount(initialBalance);
@@ -39,34 +46,75 @@ public abstract class Customer extends User {
         this.dailyRewardClaimed = false;
     }
 
+    /**
+     * Mengembalikan saldo terkini pada rekening {@link BankAccount} pelanggan.
+     *
+     * @return saldo aktif dalam rupiah
+     */
     public double getBankBalance() {
         return account.getBalance();
     }
 
+    /**
+     * Mengembalikan jumlah unit kendaraan yang tersimpan di garasi pelanggan.
+     *
+     * @return jumlah kendaraan di garasi
+     */
     public int getGarageSize() {
         return garage.size();
     }
 
+    /**
+     * Memeriksa apakah garasi pelanggan belum memiliki kendaraan.
+     *
+     * @return {@code true} jika garasi kosong
+     */
     public boolean isGarageEmpty() {
         return garage.isEmpty();
     }
 
+    /**
+     * Menghitung total nilai aset kendaraan di garasi berdasarkan harga OTR.
+     *
+     * @return total nilai aset dalam rupiah
+     */
     public double getTotalAssetValue() {
         return garage.getTotalAssetValue();
     }
 
+    /**
+     * Menghitung akumulasi estimasi pajak seluruh kendaraan di garasi secara polimorfis.
+     *
+     * @return total estimasi pajak dalam rupiah
+     */
     public double getTotalEstimatedTax() {
         return garage.getTotalEstimatedTax();
     }
 
+    /**
+     * Memeriksa apakah pelanggan memiliki kendaraan tertentu di dalam garasinya.
+     *
+     * @param vehicle kendaraan yang dicek kepemilikannya
+     * @return {@code true} jika kendaraan ada di garasi
+     */
     public boolean ownsVehicle(Vehicle vehicle) {
         return garage.contains(vehicle);
     }
 
+    /**
+     * Mengembalikan daftar seluruh kendaraan di garasi secara <i>read-only</i>.
+     *
+     * @return unmodifiable list berisi daftar kendaraan milik pelanggan
+     */
     public List<Vehicle> getGarageVehicles() {
         return garage.getVehicles();
     }
 
+    /**
+     * Memeriksa apakah reward harian VIP untuk sesi ini sudah diklaim.
+     *
+     * @return {@code true} jika reward harian sudah diklaim
+     */
     public boolean isDailyRewardClaimed() {
         return dailyRewardClaimed;
     }
@@ -91,8 +139,19 @@ public abstract class Customer extends User {
         }
     }
 
+    /**
+     * Mengembalikan nama tier keanggotaan pelanggan (misalnya Regular, Silver, atau Gold VVIP).
+     *
+     * @return label tier pelanggan
+     */
     public abstract String getTierName();
 
+    /**
+     * Menghitung nominal diskon tier pelanggan terhadap harga dasar kendaraan.
+     *
+     * @param price harga dasar kendaraan dalam rupiah
+     * @return nominal diskon dalam rupiah
+     */
     public abstract double calculateDiscount(double price);
 
     /**
@@ -105,6 +164,12 @@ public abstract class Customer extends User {
         return 0.0;
     }
 
+    /**
+     * Hook terproteksi untuk menerapkan bonus pasca-pembelian sesuai tier (misalnya cashback atau asuransi VIP).
+     *
+     * @param finalPrice total akhir yang dibayarkan pelanggan
+     * @return deskripsi bonus yang diberikan kepada pelanggan
+     */
     protected abstract String applyBonus(double finalPrice);
 
     /**

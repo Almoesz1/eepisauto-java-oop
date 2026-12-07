@@ -15,7 +15,7 @@ import javafx.stage.Stage;
  * dan menginisialisasi panggung utama ({@link Stage}).
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 2.0
+ * @version 3.1
  */
 public class App extends Application {
 

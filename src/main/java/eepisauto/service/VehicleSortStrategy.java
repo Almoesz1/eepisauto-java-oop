@@ -9,7 +9,7 @@ import java.util.Comparator;
  * Konsep OOP: <b>Strategy Pattern</b> &amp; <b>Comparable/Comparator</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public enum VehicleSortStrategy implements Comparator<Vehicle> {
 

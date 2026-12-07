@@ -13,7 +13,7 @@ import javafx.scene.text.TextAlignment;
  * Konsep OOP: <b>Inheritance</b> &amp; <b>Polymorphism</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public class CoinPickup extends GameEntity {
 

@@ -72,6 +72,11 @@ public enum PromoCode {
         this.description = description;
     }
 
+    /**
+     * Mengembalikan deskripsi singkat manfaat dan syarat kode promo.
+     *
+     * @return teks deskripsi promo
+     */
     public String getDescription() {
         return description;
     }

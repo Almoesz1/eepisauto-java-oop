@@ -6,7 +6,7 @@ package eepisauto.contract;
  * Konsep OOP: <b>Interface</b>, <b>Polymorphism</b>, serta <b>Default &amp; Static Interface Methods</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public interface ITaxable {
 

@@ -20,7 +20,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * <b>Composition</b> ({@link DrivingProfile}), <b>Overloading</b>, &amp; <b>Polymorphism</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public abstract class Vehicle implements ITaxable, IServiceable, ITradeable, IDrivable, Comparable<Vehicle> {
 

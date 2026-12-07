@@ -9,7 +9,7 @@ import javafx.scene.canvas.GraphicsContext;
  * Konsep OOP: <b>Abstraction</b>, <b>Encapsulation</b>, &amp; <b>Polymorphism</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public abstract class GameEntity {
 

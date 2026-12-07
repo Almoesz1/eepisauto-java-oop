@@ -5,7 +5,7 @@ package eepisauto;
  * saat dieksekusi dari bundel JAR atau lingkungan IDE tanpa modul eksplisit.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 2.0
+ * @version 3.1
  */
 public class MainLauncher {
 

@@ -15,7 +15,7 @@ import java.util.Objects;
  * Konsep OOP: <b>Composition</b> &amp; <b>Defensive Encapsulation</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public class Garage {
 
@@ -30,18 +30,41 @@ public class Garage {
         return Collections.unmodifiableList(vehicles);
     }
 
+    /**
+     * Memeriksa apakah garasi belum menyimpan satu pun kendaraan.
+     *
+     * @return {@code true} jika garasi kosong
+     */
     public boolean isEmpty() {
         return vehicles.isEmpty();
     }
 
+    /**
+     * Mengembalikan jumlah kendaraan yang tersimpan di dalam garasi.
+     *
+     * @return jumlah unit kendaraan di garasi
+     */
     public int size() {
         return vehicles.size();
     }
 
+    /**
+     * Memeriksa apakah kendaraan tertentu tersimpan di garasi.
+     *
+     * @param vehicle kendaraan yang diperiksa
+     * @return {@code true} jika kendaraan ditemukan
+     */
     public boolean contains(Vehicle vehicle) {
         return vehicles.contains(vehicle);
     }
 
+    /**
+     * Mengambil kendaraan pada indeks tertentu di garasi.
+     *
+     * @param index posisi indeks kendaraan (berbasis 0)
+     * @return objek {@link Vehicle} pada posisi {@code index}
+     * @throws InvalidTransactionException jika indeks berada di luar rentang garasi
+     */
     public Vehicle get(int index) throws InvalidTransactionException {
         if (index < 0 || index >= vehicles.size()) {
             throw new InvalidTransactionException("Indeks kendaraan di garasi tidak valid.");
