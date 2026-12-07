@@ -1,0 +1,406 @@
+/* EEPIS Auto VIP Dealership v3.1 — Clean Modern Tech Overrides */
+:root {
+  --ink: #0F172A;
+  --muted: #475569;
+  --brand: #3B49DF;
+  --brand-2: #6366F1;
+  --tint: #EEF2FF;
+  --line: #E2E8F0;
+  --soft: #F1F5F9;
+  --chrome: #0B1120;
+  --slide-bg: radial-gradient(1250px 720px at 98% 2%, #E0E7FF 0%, rgba(224, 231, 255, 0) 62%), linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  --grad: linear-gradient(135deg, #3B49DF 0%, #5B6BF0 100%);
+}
+
+code, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+
+code {
+  font-size: 0.92em;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--tint);
+  padding: 1px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.grad code {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Header & chrome polish (all >= 18px) */
+.meta {
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.sec {
+  top: 52px;
+  font-size: 22px;
+}
+
+.sec small {
+  font-size: 20px;
+}
+
+.pg {
+  font-size: 20px;
+  bottom: 42px;
+}
+
+/* Safe-area vertical flex frame preventing any title/card collision */
+.frame-col {
+  position: absolute;
+  left: 110px;
+  right: 110px;
+  top: 122px;
+  bottom: 92px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.split-2col {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 44px;
+  align-items: stretch;
+}
+
+/* Framed screenshots & Nano Banana 3D renders */
+.shot-frame {
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  background: #FFFFFF;
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+.shot-bar {
+  height: 44px;
+  padding: 0 20px;
+  background: #F8FAFC;
+  border-bottom: 1.5px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+}
+
+.shot-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shot-dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: block;
+}
+
+.shot-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.shot-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #F8FAFC;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shot-body img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.hero-frame, .nb-frame {
+  border-radius: 32px;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  background: #F8FAFC;
+  box-shadow: 0 26px 60px rgba(59, 73, 223, 0.13);
+}
+
+.hero-frame img, .nb-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Feature OOP cards with crisp straight left bar */
+.oop-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.oop-card {
+  position: relative;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1.5px solid var(--line);
+  border-radius: 22px;
+  padding: 20px 26px 20px 30px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+}
+
+.oop-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--brand);
+}
+
+.oop-card h3 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.oop-card p {
+  margin-top: 8px;
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Tax tier strip (Slide 10) */
+.tax-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.tax-pill {
+  background: #FFFFFF;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.tax-pill b {
+  display: block;
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--brand);
+  line-height: 1.1;
+}
+
+.tax-pill span {
+  display: block;
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* KPI stat card (Slide 3) */
+.kpi-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--line);
+  border-radius: 28px;
+  padding: 28px 30px;
+  box-shadow: 0 16px 40px rgba(59, 73, 223, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpi-num {
+  font-size: 84px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  color: var(--brand);
+}
+
+.kpi-title {
+  margin-top: 12px;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.kpi-desc {
+  margin-top: 10px;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Pillar grid card (Slide 5) */
+.pillar-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--line);
+  border-radius: 26px;
+  padding: 28px 30px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.pillar-tag {
+  align-self: flex-start;
+  padding: 6px 16px;
+  border-radius: 99px;
+  background: var(--tint);
+  color: var(--brand);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.pillar-card h3 {
+  margin-top: 16px;
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.pillar-card p {
+  margin-top: 12px;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Projector-readable dark code windows (>= 18px) */
+.code-win {
+  border-radius: 24px;
+  overflow: hidden;
+  background: #0B1120;
+  border: 1.5px solid #1E293B;
+  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.16);
+  display: flex;
+  flex-direction: column;
+}
+
+.code-bar {
+  height: 44px;
+  padding: 0 20px;
+  background: #161F33;
+  border-bottom: 1.5px solid #1E293B;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+}
+
+.code-pre {
+  margin: 0;
+  padding: 26px 30px;
+  font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 19px;
+  line-height: 1.62;
+  color: #E2E8F0;
+  white-space: pre;
+  overflow: hidden;
+}
+
+.code-pre span {
+  font-size: 19px;
+}
+
+.syn-k { color: #818CF8; font-weight: 700; }
+.syn-t { color: #38BDF8; font-weight: 700; }
+.syn-f { color: #34D399; font-weight: 700; }
+.syn-c { color: #94A3B8; font-style: italic; }
+
+/* Storytelling Vehicle & User Spotlight Components (>= 18px) */
+.decl-bar {
+  background: #0B1120;
+  color: #E2E8F0;
+  border: 1.5px solid #1E293B;
+  border-radius: 16px;
+  padding: 13px 20px;
+  font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 18.5px;
+  line-height: 1.45;
+  font-weight: 700;
+  white-space: pre-wrap;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+}
+
+.decl-bar span {
+  font-size: 18.5px;
+}
+
+.spec-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  flex: none;
+}
+
+.spec-box {
+  background: #FFFFFF;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 16px;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.04);
+}
+
+.spec-box small {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.spec-box b {
+  display: block;
+  margin-top: 4px;
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--brand);
+}
+
+.tier-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+}
+
+.tier-card.vip {
+  background: var(--tint);
+  border: 2px solid var(--brand);
+  box-shadow: 0 16px 36px rgba(59, 73, 223, 0.14);
+}
+
+

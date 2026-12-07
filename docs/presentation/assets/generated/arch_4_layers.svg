@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 620" width="100%" height="100%" role="img" aria-label="Diagram Arsitektur 4 Lapis Sederhana EEPIS Auto">
+  <defs>
+    <linearGradient id="archBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B49DF"/>
+      <stop offset="100%" stop-color="#5B6BF0"/>
+    </linearGradient>
+    <linearGradient id="archSoft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EEF2FF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <marker id="flowArrow" viewBox="0 0 14 14" refX="7" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M2,2 L12,7 L2,12 Z" fill="#3B49DF"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="912" height="612" rx="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Floor 1 -->
+  <g filter="url(#cardShadow)">
+    <rect x="34" y="28" width="852" height="108" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="34" y="28" width="12" height="108" rx="6" fill="#3B49DF"/>
+    <rect x="64" y="48" width="44" height="44" rx="12" fill="#EEF2FF"/>
+    <text x="86" y="78" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="22" font-weight="800" fill="#3B49DF">1</text>
+    <text x="126" y="72" font-family="Manrope, system-ui, sans-serif" font-size="23" font-weight="800" fill="#0F172A">Lantai Tampilan (JavaFX 21)</text>
+    <text x="126" y="106" font-family="Manrope, system-ui, sans-serif" font-size="18" font-weight="600" fill="#475569">Menampilkan layar showroom, tombol beli, dan formulir pengguna</text>
+    <rect x="706" y="56" width="156" height="36" rx="18" fill="#EEF2FF"/>
+    <text x="784" y="80" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="15" font-weight="700" fill="#3B49DF">UI &amp; Klik</text>
+  </g>
+
+  <line x1="460" y1="138" x2="460" y2="168" stroke="#3B49DF" stroke-width="3" marker-end="url(#flowArrow)"/>
+  <text x="478" y="160" font-family="Manrope, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#64748B">Meneruskan Aksi Pengguna</text>
+
+  <!-- Floor 2 -->
+  <g filter="url(#cardShadow)">
+    <rect x="34" y="176" width="852" height="108" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="34" y="176" width="12" height="108" rx="6" fill="#6366F1"/>
+    <rect x="64" y="196" width="44" height="44" rx="12" fill="#EEF2FF"/>
+    <text x="86" y="226" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="22" font-weight="800" fill="#3B49DF">2</text>
+    <text x="126" y="220" font-family="Manrope, system-ui, sans-serif" font-size="23" font-weight="800" fill="#0F172A">Lantai Simulasi (Test Drive 60 FPS)</text>
+    <text x="126" y="254" font-family="Manrope, system-ui, sans-serif" font-size="18" font-weight="600" fill="#475569">Menggerakkan arena balap 2D lewat kontrak IDrivable</text>
+    <rect x="706" y="204" width="156" height="36" rx="18" fill="#EEF2FF"/>
+    <text x="784" y="228" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="15" font-weight="700" fill="#3B49DF">Game Engine</text>
+  </g>
+
+  <line x1="460" y1="286" x2="460" y2="316" stroke="#3B49DF" stroke-width="3" marker-end="url(#flowArrow)"/>
+  <text x="478" y="308" font-family="Manrope, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#64748B">Meminta Layanan Bisnis</text>
+
+  <!-- Floor 3 -->
+  <g filter="url(#cardShadow)">
+    <rect x="34" y="324" width="852" height="114" rx="20" fill="url(#archSoft)" stroke="#C7D2FE" stroke-width="1.5"/>
+    <rect x="34" y="324" width="12" height="114" rx="6" fill="#3B49DF"/>
+    <rect x="64" y="346" width="44" height="44" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+    <text x="86" y="376" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="22" font-weight="800" fill="#3B49DF">3</text>
+    <text x="126" y="370" font-family="Manrope, system-ui, sans-serif" font-size="23" font-weight="800" fill="#0F172A">Lantai Pelayan (Service &amp; Data CSV)</text>
+    <text x="126" y="405" font-family="Manrope, system-ui, sans-serif" font-size="18" font-weight="600" fill="#334155">Memuat 30 mobil CSV, menyaring katalog, dan mencatat audit transaksi</text>
+    <rect x="706" y="352" width="156" height="36" rx="18" fill="#3B49DF"/>
+    <text x="784" y="376" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Orkestrasi</text>
+  </g>
+
+  <line x1="460" y1="440" x2="460" y2="470" stroke="#3B49DF" stroke-width="3" marker-end="url(#flowArrow)"/>
+  <text x="478" y="462" font-family="Manrope, system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#64748B">Menjalankan Aturan OOP</text>
+
+  <!-- Floor 4 -->
+  <g filter="url(#cardShadow)">
+    <rect x="34" y="478" width="852" height="114" rx="20" fill="url(#archBlue)"/>
+    <rect x="64" y="500" width="44" height="44" rx="12" fill="rgba(255,255,255,0.2)"/>
+    <text x="86" y="530" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">4</text>
+    <text x="126" y="524" font-family="Manrope, system-ui, sans-serif" font-size="23" font-weight="800" fill="#FFFFFF">Lantai Otak Bisnis (Pure Java OOP)</text>
+    <text x="126" y="559" font-family="Manrope, system-ui, sans-serif" font-size="18" font-weight="600" fill="#E0E7FF">Aturan 6 tipe mobil, tier VIP, saldo, dan garasi — bebas kode tampilan</text>
+    <rect x="676" y="506" width="186" height="36" rx="18" fill="#0F172A"/>
+    <text x="769" y="530" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">0 Impor JavaFX</text>
+  </g>
+</svg>

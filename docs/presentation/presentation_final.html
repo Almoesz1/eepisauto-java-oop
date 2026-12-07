@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>EEPIS Auto VIP Dealership v3.1 - Presentasi UAS PBO</title>
+<style>
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: "Inter", "Segoe UI", "DejaVu Sans", Arial, sans-serif;
+    background: #e2e8f0;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+  }
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: block;
+    padding: 40px 56px 68px 56px;
+  }
+  .slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .slide.cover {
+    background: #0f2942;
+    color: #ffffff;
+    padding: 54px 68px 68px 68px;
+  }
+
+  /* Header / Action Title */
+  .slide-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .section-tag {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #2563eb;
+  }
+  .slide-num {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+  }
+  h1.action-title {
+    font-size: 25px;
+    line-height: 1.24;
+    font-weight: 700;
+    color: #0f2942;
+    margin-bottom: 20px;
+    max-width: 1140px;
+  }
+
+  /* Body layout (WeasyPrint-safe 2-column & block flow) */
+  .content {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 28px;
+  }
+  .content.col {
+    display: block;
+  }
+  .left-img {
+    width: 660px;
+    flex-shrink: 0;
+    display: block;
+  }
+  .right-notes {
+    width: 480px;
+    flex-shrink: 0;
+    display: block;
+  }
+  .half {
+    width: 570px;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  /* Screenshot frame */
+  .shot-frame {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f8fafc;
+    display: block;
+  }
+  .shot-frame img {
+    display: block;
+    width: 657px;
+    height: 394px;
+  }
+  .shot-frame.small img {
+    width: 318px;
+    height: 191px;
+  }
+  .shot-caption {
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: #475569;
+    margin-top: 10px;
+    display: block;
+  }
+
+  /* Cards & Boxes */
+  .card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .card:last-child {
+    margin-bottom: 0;
+  }
+  .card.navy {
+    background: #0f2942;
+    color: #ffffff;
+    border-color: #0f2942;
+  }
+  .card.accent {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    border-top: 1px solid #bfdbfe;
+    border-right: 1px solid #bfdbfe;
+    border-bottom: 1px solid #bfdbfe;
+  }
+  .card.warn {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+    border-top: 1px solid #fde68a;
+    border-right: 1px solid #fde68a;
+    border-bottom: 1px solid #fde68a;
+  }
+  .card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f2942;
+    margin-bottom: 6px;
+  }
+  .card.navy h3 {
+    color: #ffffff;
+  }
+  .card p {
+    font-size: 14.5px;
+    line-height: 1.48;
+    color: #334155;
+  }
+  .card.navy p {
+    color: #cbd5e1;
+  }
+
+  /* Bullet list (block layout so WeasyPrint never overlaps items) */
+  ul.clean {
+    list-style: none;
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+  ul.clean li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 15px;
+    font-size: 15.5px;
+    line-height: 1.48;
+    color: #1e293b;
+    display: block;
+  }
+  ul.clean li:last-child {
+    margin-bottom: 0;
+  }
+  ul.clean li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2563eb;
+  }
+  ul.clean li strong {
+    color: #0f2942;
+  }
+
+  /* Code block */
+  pre.code {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 10px;
+    padding: 15px 17px;
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 12.2px;
+    line-height: 1.48;
+    overflow: hidden;
+    white-space: pre;
+    margin-bottom: 12px;
+  }
+  .kw { color: #93c5fd; font-weight: 700; }
+  .ty { color: #6ee7b7; }
+  .cm { color: #94a3b8; }
+  .st { color: #fcd34d; }
+
+  /* Tables */
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-bottom: 14px;
+  }
+  table.data th {
+    background: #0f2942;
+    color: #ffffff;
+    text-align: left;
+    padding: 8px 10px;
+    font-weight: 600;
+  }
+  table.data td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #1e293b;
+    vertical-align: top;
+  }
+  table.data tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .yes { color: #059669; font-weight: 700; }
+  .no { color: #94a3b8; }
+
+  /* Metric grid */
+  .metrics {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .metric {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .metric .val {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+  .metric .lbl {
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .metric.light {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .metric.light .val {
+    color: #0f2942;
+    font-size: 20px;
+  }
+  .metric.light .lbl {
+    color: #475569;
+  }
+
+  /* 2x2 Grid */
+  .grid2 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .grid2 > .card {
+    width: 576px;
+    margin-bottom: 0;
+  }
+
+  /* Footer pinned cleanly at bottom */
+  .slide-foot {
+    position: absolute;
+    left: 56px;
+    right: 56px;
+    bottom: 22px;
+    padding-top: 9px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #64748b;
+  }
+  .slide.cover .slide-foot {
+    left: 68px;
+    right: 68px;
+    border-top-color: rgba(255, 255, 255, 0.16);
+    color: #94a3b8;
+  }
+
+  code.inline {
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 0.9em;
+    background: #e2e8f0;
+    color: #0f2942;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+  .badge.green {
+    background: #d1fae5;
+    color: #047857;
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: COVER -->
+<section class="slide cover">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <div style="font-size:14px; font-weight:700; letter-spacing:0.1em; color:#93c5fd; text-transform:uppercase;">
+      Ujian Akhir Semester · Pemrograman Berorientasi Objek (PBO)
+    </div>
+    <div style="font-size:13.5px; color:#cbd5e1;">
+      Politeknik Elektronika Negeri Surabaya (PENS)
+    </div>
+  </div>
+
+  <div style="max-width:1080px; margin-top:52px; margin-bottom:58px;">
+    <h1 style="font-size:44px; line-height:1.15; font-weight:800; color:#ffffff; margin-bottom:18px;">
+      EEPIS Auto VIP Dealership v3.1
+    </h1>
+    <p style="font-size:21px; line-height:1.45; color:#cbd5e1; margin-bottom:34px;">
+      Rancang Bangun Sistem Manajemen Showroom Otomotif Berbasis Java 21, JavaFX 21, Enkapsulasi Ketat, Dependency Inversion, dan Pengujian JUnit 5
+    </p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="val">55 Tipe Java</div>
+        <div class="lbl">41 class, 9 interface, 5 enum pada 9 paket</div>
+      </div>
+      <div class="metric">
+        <div class="val">30 Model · 82 Unit</div>
+        <div class="lbl">6 kategori kendaraan dari dataset CSV</div>
+      </div>
+      <div class="metric">
+        <div class="val">25 / 25 Lulus</div>
+        <div class="lbl">3 suite JUnit 5 (0 gagal, 0 galat)</div>
+      </div>
+      <div class="metric">
+        <div class="val">JavaFX 21</div>
+        <div class="lbl">8 halaman operasional + Test Drive 2D</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:10px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+      <div>
+        <div style="font-size:13px; color:#93c5fd; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;">Kelompok 3</div>
+        <div style="font-size:18px; font-weight:700; color:#ffffff;">Mustofa Barakbah &nbsp;·&nbsp; Reza Ali Muhammad</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:12.5px; color:#94a3b8;">Repositori Kode Sumber</div>
+        <div style="font-size:15px; font-weight:600; color:#93c5fd;">github.com/Almoesz1/eepisauto-java-oop</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-foot">
+    <span>EEPIS Auto VIP Dealership v3.1</span>
+    <span>Slide 1 / 12 (+ Referensi &amp; Lampiran)</span>
+  </div>
+</section>
+
+<!-- SLIDE 2: MASALAH & PERTANYAAN DESAIN -->
+<section class="slide">
+  <div class="slide-top">
+    <span class="section-tag">1. Latar Belakang &amp; Pertanyaan Desain</span>
+    <span class="slide-num">2 / 12</span>
+  </div>
+  <h1 class="action-title">Empat celah operasional dealer menuntut arsitektur OOP yang memisahkan aturan bisnis dari tampilan.</h1>
+
+  <div class="content col">
+    <div class="grid2">
+      <div class="card">
+        <h3>1. Katalog heterogen rawan percabangan <code class="inline">if-else</code></h3>
+        <p>Dealer menjual 6 jenis penggerak (EV, Hybrid, Bensin, Diesel, Hidrogen, Supercar) dengan tarif pajak 3% sampai 15%, servis, dan depresiasi berbeda.</p>
+      </div>
+      <div class="card">
+        <h3>2. Mutasi saldo dan garasi rentan kebocoran</h3>
+        <p>Tanpa pembatasan akses, tampilan UI atau kode luar dapat mengubah stok, menambah mobil tanpa bayar, atau memicu bonus saldo ilegal.</p>
+      </div>
+      <div class="card">
+        <h3>3. Perhitungan promo dan tier rawan inkonsistensi</h3>
+        <p>Diskon Regular (0%), Silver (3%), Gold (8% + cashback 2%), dan 3 kode promo harus berjalan atomik sebelum stok dikurangi.</p>
+      </div>
+      <div class="card">
+        <h3>4. Evaluasi produk pasif sebelum transaksi</h3>
+        <p>Pelanggan kesulitan membedakan karakter akselerasi EV, Diesel, dan Supercar bila hanya membaca teks spesifikasi statis.</p>
+      </div>
+    </div>
+
+    <div class="card navy" style="padding:20px 24px;">
+      <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.08em; color:#93c5fd; font-weight:700; margin-bottom:6px;">Pertanyaan Desain Utama</div>
+      <p style="font-size:18px; color:#ffffff; font-weight:600; line-height:1.4;">
+        Bagaimana merancang sistem dealer otomotif 6 kategori kendaraan yang menjaga integritas finansial lewat enkapsulasi ketat, memisahkan layanan dari implementasi penyimpanan, dan tetap terbuka terhadap penambahan tipe kendaraan baru?
+      </p>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>Konteks domain: studi kasus EEPIS Auto VIP Dealership v3.1</span>
+    <span>Kelompok 3 · PBO PENS</span>
+  </div>
+</section>
+
+<!-- SLIDE 3: ARSITEKTUR 4 LAPISAN & UML -->
+<section class="slide">
+  <div class="slide-top">
+    <span class="section-tag">2. Arsitektur Sistem</span>
+    <span class="slide-num">3 / 12</span>
+  </div>
+  <h1 class="action-title">Pemisahan empat lapisan memutus ketergantungan layanan pada penyimpanan konkret dan antarmuka JavaFX.</h1>
+
+  <div class="content col">
+    <div style="flex:1; display:flex; align-items:center; justify-content:center; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px;">
+      <svg viewBox="0 0 1120 390" width="1120" height="390" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter,Arial,sans-serif;">
+        <!-- Layer labels -->
+        <rect x="12" y="16" width="210" height="358" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+        <text x="117" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">LAPISAN PRESENTASI</text>
+        <rect x="28" y="64" width="178" height="92" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="117" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#0f2942">PrimaryController</text>
+        <text x="117" y="113" text-anchor="middle" font-size="11.5" fill="#475569">primary.fxml + main.css</text>
+        <text x="117" y="132" text-anchor="middle" font-size="11.5" fill="#475569">CatalogFilterOption (OCP)</text>
+
+        <rect x="28" y="218" width="178" height="106" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="117" y="246" text-anchor="middle" font-size="14" font-weight="700" fill="#0f2942">TestDriveGame</text>
+        <text x="117" y="267" text-anchor="middle" font-size="11.5" fill="#475569">Canvas 2D 60 FPS</text>
+        <text x="117" y="286" text-anchor="middle" font-size="11.5" fill="#475569">GameEntity (abstract)</text>
+        <text x="117" y="305" text-anchor="middle" font-size="11.5" fill="#475569">TrafficCar · CoinPickup</text>
+
+        <!-- Service Layer -->
+        <rect x="252" y="16" width="286" height="358" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+        <text x="395" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">LAPISAN LAYANAN &amp; DIP</text>
+        <rect x="270" y="64" width="250" height="98" rx="8" fill="#0f2942"/>
+        <text x="395" y="92" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">DealershipService</text>
+        <text x="395" y="114" text-anchor="middle" font-size="11.5" fill="#cbd5e1">Facade transaksi, queryCatalog()</text>
+        <text x="395" y="133" text-anchor="middle" font-size="11.5" fill="#93c5fd">Disuntik Repository&lt;Vehicle&gt; (DIP)</text>
+
+        <rect x="270" y="182" width="250" height="74" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+        <text x="395" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">&lt;&lt;interface&gt;&gt; Repository&lt;T&gt;</text>
+        <text x="395" y="226" text-anchor="middle" font-size="11.5" fill="#475569">InMemoryRepository · VehicleInventory</text>
+        <text x="395" y="244" text-anchor="middle" font-size="11.5" fill="#475569">VehicleDatasetLoader (30 CSV)</text>
+
+        <rect x="270" y="274" width="250" height="82" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+        <text x="395" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">Observer &amp; Simple Factory</text>
+        <text x="395" y="318" text-anchor="middle" font-size="11.5" fill="#475569">DealershipEventListener → AuditLogService</text>
+        <text x="395" y="338" text-anchor="middle" font-size="11.5" fill="#475569">VehicleFactory · CustomerFactory</text>
+
+        <!-- Contract Layer -->
+        <rect x="568" y="16" width="232" height="358" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+        <text x="684" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">KONTRAK INTERFACE (7)</text>
+        <rect x="586" y="64" width="196" height="122" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+        <text x="684" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2942">Kontrak Dasar Vehicle</text>
+        <text x="684" y="110" text-anchor="middle" font-size="12" fill="#334155">ITaxable (pajak 3%–15%)</text>
+        <text x="684" y="130" text-anchor="middle" font-size="12" fill="#334155">IServiceable (biaya servis)</text>
+        <text x="684" y="150" text-anchor="middle" font-size="12" fill="#334155">ITradeable (valuasi jual)</text>
+        <text x="684" y="170" text-anchor="middle" font-size="12" fill="#1d4ed8" font-weight="700">IDrivable (dikonsumsi Game)</text>
+
+        <rect x="586" y="206" width="196" height="148" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+        <text x="684" y="230" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2942">Kontrak Kapabilitas (ISP)</text>
+        <text x="684" y="254" text-anchor="middle" font-size="12" fill="#334155">IChargeable (EV, Hybrid)</text>
+        <text x="684" y="274" text-anchor="middle" font-size="12" fill="#334155">IRefuelable (Gas, Hybrid,</text>
+        <text x="684" y="290" text-anchor="middle" font-size="12" fill="#334155">Diesel, Supercar)</text>
+        <text x="684" y="314" text-anchor="middle" font-size="12" fill="#047857" font-weight="700">IZeroEmission (EV, FCEV)</text>
+        <text x="684" y="336" text-anchor="middle" font-size="11" fill="#64748b">Aktif di PromoCode &amp; Receipt</text>
+
+        <!-- Domain Model Layer -->
+        <rect x="830" y="16" width="278" height="358" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="969" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2942">DOMAIN MURNI (0 JAVAFX)</text>
+        <rect x="848" y="64" width="242" height="104" rx="8" fill="#ffffff" stroke="#0f2942" stroke-width="1.5"/>
+        <text x="969" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f2942">Vehicle (abstract) → 6 Subclass</text>
+        <text x="969" y="110" text-anchor="middle" font-size="11.5" fill="#334155">Electric · Gas · Hybrid · Diesel</text>
+        <text x="969" y="128" text-anchor="middle" font-size="11.5" fill="#334155">Hydrogen · Supercar (extends GasCar)</text>
+        <text x="969" y="150" text-anchor="middle" font-size="11" fill="#2563eb">Has-A: BatteryPack, Engine, FuelCellStack</text>
+
+        <rect x="848" y="182" width="242" height="84" rx="8" fill="#ffffff" stroke="#0f2942" stroke-width="1.5"/>
+        <text x="969" y="206" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f2942">User → Customer &amp; DealerAdmin</text>
+        <text x="969" y="226" text-anchor="middle" font-size="11.5" fill="#334155">Regular (0%) · Silver (3%) · Gold (8%)</text>
+        <text x="969" y="246" text-anchor="middle" font-size="11" fill="#047857">Has-A: BankAccount + Garage (privat)</text>
+
+        <rect x="848" y="280" width="242" height="76" rx="8" fill="#ffffff" stroke="#0f2942" stroke-width="1.5"/>
+        <text x="969" y="304" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f2942">Finance &amp; Exception</text>
+        <text x="969" y="324" text-anchor="middle" font-size="11.5" fill="#334155">PromoCode · PaymentBreakdown · Receipt</text>
+        <text x="969" y="342" text-anchor="middle" font-size="11" fill="#dc2626">DealershipException (3 subtipe checked)</text>
+
+        <!-- Arrows -->
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+          </marker>
+        </defs>
+        <line x1="206" y1="110" x2="268" y2="110" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="395" y1="162" x2="395" y2="180" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="520" y1="110" x2="584" y2="110" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="782" y1="110" x2="846" y2="110" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+        <path d="M 206 270 L 236 270 L 236 378 L 552 378 L 552 168 L 584 168" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+      </svg>
+    </div>
+
+    <div class="metrics">
+      <div class="metric light"><div class="val">9 Paket</div><div class="lbl">Dipetakan eksplisit di <code class="inline">module-info.java</code></div></div>
+      <div class="metric light"><div class="val">41 Class · 9 Interface</div><div class="lbl">Plus 5 rich enum = 55 tipe Java</div></div>
+      <div class="metric light"><div class="val">0 Import JavaFX</div><div class="lbl">Pada <code class="inline">model/</code>, <code class="inline">contract/</code>, <code class="inline">service/</code>, <code class="inline">exception/</code></div></div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>Verifikasi sumber: <code class="inline">src/main/java/eepisauto/**</code> (55 tipe + <code class="inline">module-info.java</code>)</span>
+    <span>Kelompok 3 · PBO PENS</span>
+  </div>
+</section>
+
+<!-- SLIDE 4: ENKAPSULASI & TEMPLATE METHOD -->
+<section class="slide">
+  <div class="slide-top">
+    <span class="section-tag">3. Enkapsulasi &amp; Keamanan Transaksi</span>
+    <span class="slide-num">4 / 12</span>
+  </div>
+  <h1 class="action-title">Enkapsulasi berlapis dan Template Method <code class="inline">final</code> mencegah mutasi saldo serta garasi dari luar domain.</h1>
+
+  <div class="content">
+    <div class="half" style="width:650px;">
+      <pre class="code"><span class="cm">// Customer.java - Template Method dikunci final</span>
+<span class="kw">public final</span> <span class="ty">Transaction</span> buyVehicle(<span class="ty">Vehicle</span> vehicle, <span class="ty">String</span> promo)
+        <span class="kw">throws</span> <span class="ty">DealershipException</span> {
+    <span class="kw">if</span> (vehicle.getStock() &lt;= 0)
+        <span class="kw">throw new</span> <span class="ty">OutOfStockException</span>(vehicle.getFullName());
+
+    <span class="ty">PaymentBreakdown</span> p = previewPurchase(vehicle, promo);
+    account.withdraw(p.getFinalTotal());  <span class="cm">// cek finite &amp; saldo</span>
+    vehicle.decreaseStock();
+    garage.addVehicle(vehicle);           <span class="cm">// package-private!</span>
+    <span class="ty">String</span> bonus = applyBonus(p.getFinalTotal()); <span class="cm">// protected hook</span>
+    <span class="kw">return new</span> <span class="ty">Transaction</span>(PURCHASE, getName(), ..., p);
+}
+
+<span class="cm">// Garage.java — tidak diekspos via getGarage()</span>
+<span class="kw">public</span> <span class="ty">List</span>&lt;<span class="ty">Vehicle</span>&gt; getVehicles() {
+    <span class="kw">return</span> Collections.unmodifiableList(vehicles);
+}
+<span class="kw">void</span> addVehicle(<span class="ty">Vehicle</span> v) { ... } <span class="cm">// hanya paket model.user</span></pre>
+      <div class="shot-caption">Cuplikan kode asli: <code class="inline">Customer.java</code> dan <code class="inline">Garage.java</code> (v3.1).</div>
+    </div>
+
+    <div class="right-notes">
+      <ul class="clean">
+        <li><strong>Garasi bebas celah mutasi:</strong> <code class="inline">Customer</code> tidak lagi menyediakan getter <code class="inline">getGarage()</code>; mutator <code class="inline">Garage</code> bersifat <em>package-private</em> dan daftar kendaraan dikembalikan sebagai <code class="inline">unmodifiableList</code>.</li>
+        <li><strong>Hook bonus terlindungi:</strong> <code class="inline">applyBonus()</code> diubah ke <code class="inline">protected</code> sehingga cashback Gold 2% hanya dapat dipicu dari dalam <code class="inline">final buyVehicle()</code>.</li>
+        <li><strong>Penjaga numerik <code class="inline">BankAccount</code>:</strong> Memeriksa <code class="inline">Double.isFinite()</code> agar nilai <code class="inline">NaN</code> dan <code class="inline">Infinity</code> ditolak sebelum mengubah saldo.</li>
+        <li><strong>Hierarki Checked Exception:</strong> <code class="inline">DealershipException</code> terbagi menjadi <code class="inline">InsufficientBalanceException</code>, <code class="inline">OutOfStockException</code>, dan <code class="inline">InvalidTransactionException</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>Diverifikasi dengan refleksi pada <code class="inline">CustomerAndTransactionTest.garageAndApplyBonusAreStrictlyEncapsulated()</code></span>
+    <span>Kelompok 3 · PBO PENS</span>
+  </div>
+</section>
+
+<!-- SLIDE 5: INHERITANCE, COMPOSITION & ISP -->
+<section class="slide">
+  <div class="slide-top">
+    <span class="section-tag">4. Pewarisan, Komposisi, &amp; Interface Segregation</span>
+    <span class="slide-num">5 / 12</span>
+  </div>
+  <h1 class="action-title">Kombinasi kelas abstrak, komposisi mesin, dan interface terpisah aktif dipakai langsung di kode produksi.</h1>
+
+  <div class="content">
+    <div class="half" style="width:675px;">
+      <table class="data">
+        <thead>
+          <tr>
+            <th>Subclass <code class="inline" style="background:rgba(255,255,255,0.16);color:#fff;">Vehicle</code></th>
+            <th>Komposisi (Has-A)</th>
+            <th>ICharge</th>
+            <th>IRefuel</th>
+            <th>IZeroCO2</th>
+            <th>Pajak</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>ElectricCar</strong></td><td><code class="inline">BatteryPack</code></td><td class="yes">Ya</td><td class="no">-</td><td class="yes">Ya</td><td>5%</td></tr>
+          <tr><td><strong>HybridCar</strong></td><td><code class="inline">BatteryPack</code> + <code class="inline">CombustionEngine</code></td><td class="yes">Ya</td><td class="yes">Ya</td><td class="no">-</td><td>8%</td></tr>
+          <tr><td><strong>GasCar</strong></td><td><code class="inline">CombustionEngine</code></td><td class="no">-</td><td class="yes">Ya</td><td class="no">-</td><td>11%</td></tr>
+          <tr><td><strong>DieselCar</strong></td><td><code class="inline">DieselEngine</code> (extends Combustion)</td><td class="no">-</td><td class="yes">Ya</td><td class="no">-</td><td>11%</td></tr>
+          <tr><td><strong>HydrogenCar</strong></td><td><code class="inline">FuelCellStack</code></td><td class="no">-</td><td class="no">-</td><td class="yes">Ya</td><td>3%</td></tr>
+          <tr><td><strong>Supercar</strong> (<em>extends GasCar</em>)</td><td><code class="inline">CombustionEngine</code></td><td class="no">-</td><td class="yes">Ya</td><td class="no">-</td><td>15%</td></tr>
+        </tbody>
+      </table>
+      <div class="card accent" style="padding:13px 16px;">
+        <p style="font-size:14px;"><strong>Kontrak nilai simetris:</strong> <code class="inline">CombustionEngine.equals()</code> dan <code class="inline">DieselEngine.equals()</code> memakai pengecekan kelas ketat (<code class="inline">getClass() != o.getClass()</code>) agar memenuhi simetri <code class="inline">equals</code> (Bloch, 2018, Item 10).</p>
+      </div>
+    </div>
+
+    <div class="right-notes" style="width:465px;">
+      <div style="font-size:13px; font-weight:700; color:#2563eb; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:12px;">Bukti Konsumsi Interface di Produksi</div>
+      <ul class="clean">
+        <li><strong><code class="inline">IDrivable</code> di <code class="inline">TestDriveGame</code>:</strong> Konstruktor game tidak mengimpor <code class="inline">Vehicle</code>, hanya bergantung pada <code class="inline">IDrivable</code>.</li>
+        <li><strong><code class="inline">IZeroEmission</code> &amp; <code class="inline">IChargeable</code> di <code class="inline">PromoCode.GREENEV</code>:</strong> Kelayakan insentif hijau mengecek kontrak kemampuan, bukan daftar nama kelas.</li>
+        <li><strong><code class="inline">IChargeable</code>, <code class="inline">IRefuelable</code>, <code class="inline">IZeroEmission</code> di Faktur &amp; Kartu:</strong> Mencetak info pengisian daya, jenis bahan bakar, dan lencana 0 g CO2/km secara polimorfis.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>Prinsip: Interface Segregation Principle (Martin, 2017) &amp; Composition over Inheritance (Gamma dkk., 1994)</span>
+    <span>Kelompok 3 · PBO PENS</span>
+  </div>
+</section>
+
+<!-- SLIDE 6: FITUR 1 SHOWROOM -->
+<section class="slide">
+  <div class="slide-top">
+    <span class="section-tag">5. Fitur 1 · Katalog Showroom CSV</span>
+    <span class="slide-num">6 / 12</span>
+  </div>
+  <h1 class="action-title">Showroom memuat 30 model dari CSV dengan filter bertipe aman dan empat strategi pengurutan <code class="inline">Comparator</code>.</h1>
+
+  <div class="content">
+    <div class="left-img">
+      <div class="shot-frame">
+        <img src="assets/01_showroom.png" alt="Tangkapan layar asli Showroom EEPIS Auto v3.1">
+      </div>
+      <div class="shot-caption">Tangkapan layar asli JavaFX v3.1: 30 model (82 stok awal), lencana pajak polimorfis, dan lencana <code class="inline">IZeroEmission</code>.</div>
+    </div>
+
+    <div class="right-notes">
+      <ul class="clean">
+        <li><strong><code class="inline">VehicleDatasetLoader</code>:</strong> Mem-parsing 30 model (8 EV, 6 Hybrid, 5 Bensin, 4 Diesel, 4 Supercar, 3 Hidrogen) dari <code class="inline">vehicles.csv</code> lewat Simple Factory <code class="inline">VehicleFactory</code>.</li>
+        <li><strong>Filter bertipe aman (OCP):</strong> Dropdown filter memakai <code class="inline">CatalogFilterOption</code> yang diisi dinamis dari <code class="inline">VehicleCategory.values()</code> tanpa rantai <code class="inline">if-else</code> string.</li>
+        <li><strong>Strategy Pattern (<code class="inline">VehicleSortStrategy</code>):</strong> Empat strategi <code class="inline">Comparator&lt;Vehicle&gt;</code> (Harga Termurah, Termahal, Merek A-Z, Stok Terbanyak) dieksekusi lewat <code class="inline">DealershipService.queryCatalog()</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>Sumber gambar: tangkapan langsung jendela JavaFX 21 (1200x720)</span>
+    <span>Pembicara 1: Mustofa Barakbah</span>
+  </div>
+</section>
+
+<!-- SLIDE 7: FITUR 2 TEST DRIVE 2D -->
+<section class="slide">
+  <div class="slide-top">
+    <span class="section-tag">6. Fitur 2 · Simulasi Test Drive 2D</span>
+    <span class="slide-num">7 / 12</span>
+  </div>
+  <h1 class="action-title">Simulasi Test Drive 2D bergantung penuh pada <code class="inline">IDrivable</code> dan polimorfisme <code class="inline">GameEntity</code> tanpa <code class="inline">instanceof</code>.</h1>
+
+  <div class="content">
+    <div class="left-img">
+      <div class="shot-frame">
+        <img src="assets/03_test_drive.png" alt="Tangkapan layar asli Test Drive 2D Hyundai Ioniq 5 N">
+      </div>
+      <div class="shot-caption">Tangkapan layar asli Canvas 2D 60 FPS pada Hyundai Ioniq 5 N (<code class="inline">MODE EV · Akselerasi instan</code>).</div>
+    </div>
+
+    <div class="right-notes">
+      <ul class="clean">
+        <li><strong>Kontrak <code class="inline">IDrivable</code> + <code class="inline">DrivingProfile</code>:</strong> Engine game membaca akselerasi, kecepatan puncak, warna bodi, dan mode HUD secara polimorfis tanpa mengimpor subclass kendaraan.</li>
+        <li><strong>Hierarki <code class="inline">GameEntity</code>:</strong> <code class="inline">TrafficCar</code> dan <code class="inline">CoinPickup</code> menimpa <code class="inline">onCollide()</code> dan <code class="inline">render()</code> sehingga loop tumbukan bebas percabangan tipe.</li>
+        <li><strong>Insentif koin terenkapsulasi:</strong> Setiap koin bernilai Rp 100.000 melalui <code class="inline">DealershipService.awardTestDriveCoins()</code> yang tercatat otomatis di audit log.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>Verifikasi: 0 penggunaan <code class="inline">instanceof</code> di <code class="inline">TestDriveGame.java</code></span>
+    <span>Pembicara 2: Reza Ali Muhammad</span>
+  </div>
+</section>
+
+<!-- SLIDE 8: FITUR 3 CHECKOUT, VIP & PROMO -->
+<section class="slide">
+  <div class="slide-top">
+    <span class="section-tag">7. Fitur 3 · Checkout, Tier VIP, &amp; Kode Promo</span>
+    <span class="slide-num">8 / 12</span>
+  </div>
+  <h1 class="action-title">Overloading <code class="inline">buyVehicle()</code> dan rich enum <code class="inline">PromoCode</code> menghitung diskon, pajak, serta cashback secara atomik.</h1>
+
+  <div class="content">
+    <div class="left-img">
+      <div class="shot-frame">
+        <img src="assets/02_checkout_promo.png" alt="Tangkapan layar asli modal Checkout dengan promo GREENEV">
+      </div>
+      <div class="shot-caption">Tangkapan layar asli modal Checkout: Hyundai Ioniq 5 N (Rp 1,3 M) dikurangi diskon Gold 8% dan promo <code class="inline">GREENEV</code> Rp 50 Jt.</div>
+    </div>
+
+    <div class="right-notes">
+      <ul class="clean">
+        <li><strong>Tiga tier <code class="inline">CustomerFactory</code>:</strong> Regular (0%), Silver (<strong>3%</strong>, saldo &ge; 1 M), dan Gold (<strong>8% + cashback 2%</strong>, saldo &ge; 3 M).</li>
+        <li><strong>Tiga kode <code class="inline">PromoCode</code>:</strong> <code class="inline">EEPIS10</code> (<strong>10%</strong> semua unit), <code class="inline">GREENEV</code> (maks. Rp 50 Jt khusus <code class="inline">IZeroEmission</code>/<code class="inline">IChargeable</code>), dan <code class="inline">VIP50JT</code> (min. OTR Rp 2 M).</li>
+        <li><strong>Method Overloading &amp; Faktur:</strong> <code class="inline">buyVehicle(car)</code> dan <code class="inline">buyVehicle(car, promo)</code> menghasilkan <code class="inline">PaymentBreakdown</code> imutabel serta faktur resmi <code class="inline">TransactionReceipt</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>Perhitungan nyata pada layar: (1,3 M - 104 Jt - 50 Jt) x 1,05 = Rp 1.203.300.000</span>
+    <span>Pembicara 2: Reza Ali Muhammad</span>
+  </div>
+</section>
+
+<!-- SLIDE 9: FITUR 4 & 5 PORTOFOLIO, PAJAK & SERVIS -->
+<section class="slide">
+  <div class="slide-top">
+    <span class="section-tag">8. Fitur 4 &amp; 5 · Portofolio Pajak Polimorfis &amp; Servis</span>
+    <span class="slide-num">9 / 12</span>
+  </div>
+  <h1 class="action-title">Tarif pajak, biaya servis, dan valuasi trade-in menyesuaikan kategori kendaraan secara polimorfis.</h1>
+
+  <div class="content">
+    <div class="half" style="width:664px;">
+      <div style="display:flex; gap:14px; margin-bottom:10px;">
+        <div class="shot-frame small">
+          <img src="assets/04_portofolio_pajak.png" alt="Portofolio dan estimasi pajak polimorfis Rp 158,5 juta">
+        </div>
+        <div class="shot-frame small">
+          <img src="assets/05_servis.png" alt="Servis berkala dinamis Hyundai Ioniq 5 N">
+        </div>
+      </div>
+      <div class="shot-caption" style="margin-bottom:12px;">Kiri: Ioniq 5 N (EV 5% = 65 Jt) + GR Yaris (Bensin 11% = 93,5 Jt) = <strong>Estimasi Pajak Rp 158.500.000</strong>. Kanan: Paket Premium (1,5x) pada EV = <strong>Rp 2.700.000</strong>.</div>
+      <div class="card accent" style="padding:12px 16px;">
+        <p style="font-size:14.5px;"><strong>Trade-In (<code class="inline">ITradeable</code>):</strong> Depresiasi dibedakan per kategori mulai 18% (Supercar), 22% (Hybrid), 24% (Hidrogen), 25% (EV), 26% (Diesel), sampai 30% (Bensin).</p>
+      </div>
+    </div>
+
+    <div class="right-notes" style="width:476px;">
+      <div style="font-size:14px; font-weight:700; color:#0f2942; margin-bottom:10px;">Biaya Servis Standar &amp; Tarif Pajak (<code class="inline">IServiceable</code> / <code class="inline">ITaxable</code>)</div>
+      <svg viewBox="0 0 468 278" width="468" height="278" xmlns="http://www.w3.org/2000/svg" style="font-family:Inter,Arial,sans-serif; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px;">
+        <!-- Bars (scale max 5.5 -> 220px) -->
+        <text x="16" y="38" font-size="12.5" font-weight="600" fill="#1e293b">EV (Pajak 5%)</text>
+        <rect x="150" y="24" width="72" height="20" rx="4" fill="#2563eb"/>
+        <text x="230" y="38" font-size="12.5" font-weight="700" fill="#0f2942">Rp 1,80 Jt</text>
+
+        <text x="16" y="80" font-size="12.5" font-weight="600" fill="#1e293b">Bensin (11%)</text>
+        <rect x="150" y="66" width="100" height="20" rx="4" fill="#3b82f6"/>
+        <text x="258" y="80" font-size="12.5" font-weight="700" fill="#0f2942">Rp 2,50 Jt</text>
+
+        <text x="16" y="122" font-size="12.5" font-weight="600" fill="#1e293b">Diesel (11%)</text>
+        <rect x="150" y="108" width="110" height="20" rx="4" fill="#3b82f6"/>
+        <text x="268" y="122" font-size="12.5" font-weight="700" fill="#0f2942">Rp 2,75 Jt</text>
+
+        <text x="16" y="164" font-size="12.5" font-weight="600" fill="#1e293b">Hybrid (8%)</text>
+        <rect x="150" y="150" width="116" height="20" rx="4" fill="#3b82f6"/>
+        <text x="274" y="164" font-size="12.5" font-weight="700" fill="#0f2942">Rp 2,90 Jt</text>
+
+        <text x="16" y="206" font-size="12.5" font-weight="600" fill="#1e293b">Hidrogen (3%)</text>
+        <rect x="150" y="192" width="128" height="20" rx="4" fill="#059669"/>
+        <text x="286" y="206" font-size="12.5" font-weight="700" fill="#0f2942">Rp 3,20 Jt</text>
+
+        <text x="16" y="248" font-size="12.5" font-weight="600" fill="#1e293b">Supercar (15%)</text>
+        <rect x="150" y="234" width="212" height="20" rx="4" fill="#0f2942"/>
+        <text x="368" y="248" font-size="12.5" font-weight="700" fill="#0f2942">Rp 5,50 Jt</text>
+      </svg>
+      <div class="shot-caption">Pengali paket <code class="inline">ServicePackage</code>: Standard 1,0x · Premium 1,5x · Full Diagnostic 2,0x.</div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>Verifikasi nilai: <code class="inline">ElectricCar</code>, <code class="inline">GasCar</code>, <code class="inline">DieselCar</code>, <code class="inline">HybridCar</code>, <code class="inline">HydrogenCar</code>, <code class="inline">Supercar</code></span>
+    <span>Pembicara 2: Reza Ali Muhammad</span>
+  </div>
+</section>
+
+<!-- SLIDE 10: ADMIN, OBSERVER AUDIT & BUKTI JUNIT 5 -->
+<section class="slide">
+  <div class="slide-top">
+    <span class="section-tag">9. Manajemen Admin, Observer, &amp; Verifikasi JUnit 5</span>
+    <span class="slide-num">10 / 12</span>
+  </div>
+  <h1 class="action-title">Panel Admin, Observer <code class="inline">AuditLogService</code>, dan 25 uji JUnit 5 memverifikasi keutuhan stok dan pendapatan.</h1>
+
+  <div class="content">
+    <div class="left-img">
+      <div class="shot-frame">
+        <img src="assets/06_admin_audit.png" alt="Tangkapan layar asli Panel Manajemen Dealer Admin">
+      </div>
+      <div class="shot-caption">Tangkapan layar asli Admin setelah 2 pembelian: <strong>30 Model · 80 Unit</strong> (82 - 2) dan <strong>Omzet Rp 2.071.320.000</strong>.</div>
+    </div>
+
+    <div class="right-notes">
+      <pre class="code" style="font-size:12px; padding:14px 16px;"><span class="cm">$ mvn clean test</span>
+[INFO] Compiling 56 source files [release 21]
+[INFO] Running eepisauto.CustomerAndTransactionTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0
+[INFO] Running eepisauto.ServiceAndPatternsTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0
+[INFO] Running eepisauto.VehicleOopTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0
+<span class="ty">[INFO] Tests run: 25, Failures: 0, Errors: 0</span>
+<span class="ty">[INFO] BUILD SUCCESS</span></pre>
+      <ul class="clean">
+        <li><strong>Observer tanpa duplikasi:</strong> <code class="inline">AuditLogService</code> mencatat pembelian, servis, restock, trade-in, dan cashback Gold 2% untuk menghitung pendapatan kotor dan bersih.</li>
+        <li><strong>Cakupan 25 uji JUnit 5:</strong> Menguji DIP dengan <code class="inline">Repository</code> kustom, refleksi enkapsulasi <code class="inline">Garage</code>/<code class="inline">applyBonus()</code>, simetri <code class="inline">equals()</code>, penjaga <code class="inline">NaN</code>, dan jalur galat CSV.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>Output aktual eksekusi Maven Surefire 3.2.5 pada Temurin JDK 21</span>
+    <span>Pembicara 2: Reza Ali Muhammad</span>
+  </div>
+</section>
+
+<!-- SLIDE 11: KETERBATASAN & RENCANA PENGEMBANGAN -->
+<section class="slide">
+  <div class="slide-top">
+    <span class="section-tag">10. Refleksi Arsitektur &amp; Keterbatasan</span>
+    <span class="slide-num">11 / 12</span>
+  </div>
+  <h1 class="action-title">Empat batasan desain saat ini teridentifikasi secara jujur beserta jalur pengembangannya.</h1>
+
+  <div class="content col">
+    <div class="grid2" style="flex:1;">
+      <div class="card warn">
+        <h3>1. Persistensi masih berjalan di memori</h3>
+        <p><strong>Batasan:</strong> Perubahan stok, garasi, dan log audit kembali ke kondisi awal saat aplikasi ditutup.<br><strong>Solusi:</strong> Karena <code class="inline">DealershipService</code> sudah memakai DIP <code class="inline">Repository&lt;Vehicle&gt;</code>, migrasi ke SQLite atau berkas CSV cukup menambah 1 kelas repositori baru.</p>
+      </div>
+      <div class="card warn">
+        <h3>2. Kalkulasi moneter memakai tipe <code class="inline">double</code></h3>
+        <p><strong>Batasan:</strong> Berpotensi mengalami pembulatan biner pada transaksi bernilai miliaran rupiah.<br><strong>Solusi:</strong> Mengganti nilai uang ke <code class="inline">BigDecimal</code> atau bilangan bulat <code class="inline">long</code> rupiah untuk sistem produksi.</p>
+      </div>
+      <div class="card">
+        <h3>3. <code class="inline">PrimaryController</code> menangani 8 halaman</h3>
+        <p><strong>Batasan:</strong> Satu controller menampung 8 halaman dan modal sehingga ukurannya besar.<br><strong>Solusi:</strong> Memecah FXML menjadi sub-controller terpisah (<code class="inline">ShowroomController</code>, <code class="inline">AdminController</code>, <code class="inline">PortfolioController</code>).</p>
+      </div>
+      <div class="card">
+        <h3>4. Metadata visual di enum dan profil</h3>
+        <p><strong>Batasan:</strong> <code class="inline">VehicleCategory</code> menyimpan kelas CSS dan <code class="inline">DrivingProfile</code> menyimpan warna hex; <code class="inline">Supercar</code> mewarisi <code class="inline">GasCar</code>.<br><strong>Solusi:</strong> Memindahkan tema ke mapper lapisan UI serta memisahkan segmen performa dari jenis penggerak.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>Refleksi teknis untuk pengembangan versi lanjutan (v4.0)</span>
+    <span>Kelompok 3 · PBO PENS</span>
+  </div>
+</section>
+
+<!-- SLIDE 12: KESIMPULAN (TETAP TAMPIL SAAT Q&A) -->
+<section class="slide">
+  <div class="slide-top">
+    <span class="section-tag">11. Kesimpulan &amp; Sesi Diskusi</span>
+    <span class="slide-num">12 / 12</span>
+  </div>
+  <h1 class="action-title">EEPIS Auto v3.1 membuktikan arsitektur OOP yang terenkapsulasi, teruji otomatis, dan siap dikembangkan.</h1>
+
+  <div class="content">
+    <div class="half" style="width:660px; padding-top:16px;">
+      <ul class="clean">
+        <li><strong>Keamanan domain terbukti di kode dan uji:</strong> Saldo (<code class="inline">BankAccount</code>), garasi (<code class="inline">Garage</code> package-private), dan alur transaksi (<code class="inline">final buyVehicle</code>) tidak dapat dimutasi dari luar lapisan domain.</li>
+        <li><strong>Kontrak OOP benar-benar aktif:</strong> <code class="inline">Repository&lt;Vehicle&gt;</code> (DIP), <code class="inline">IDrivable</code> di <code class="inline">TestDriveGame</code>, serta <code class="inline">IChargeable</code>/<code class="inline">IRefuelable</code>/<code class="inline">IZeroEmission</code> di promo dan faktur berjalan tanpa kode pasif.</li>
+        <li><strong>Terverifikasi otomatis dan konsisten:</strong> 30 model CSV (82 stok awal) dan <strong>25/25 uji JUnit 5 lulus</strong> pada JDK 21 dan JavaFX 21.</li>
+      </ul>
+    </div>
+
+    <div class="half" style="width:480px;">
+      <div class="card navy" style="padding:22px 24px;">
+        <div style="font-size:12px; color:#93c5fd; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">Langkah Berikutnya</div>
+        <h3 style="font-size:20px; margin-bottom:10px;">Live Demo Aplikasi (3 Menit)</h3>
+        <p style="font-size:14.5px; line-height:1.55;">
+          1. Login Gold &rarr; Filter/Sortir Showroom<br>
+          2. Test Drive 2D &rarr; Checkout Promo <code class="inline" style="background:rgba(255,255,255,0.16);color:#fff;">GREENEV</code><br>
+          3. Portofolio Pajak Polimorfis &amp; Servis<br>
+          4. Panel Admin &rarr; Eksekusi <code class="inline" style="background:rgba(255,255,255,0.16);color:#fff;">mvn test</code>
+        </p>
+      </div>
+
+      <div class="card" style="padding:18px 22px;">
+        <div style="font-size:12px; color:#64748b; font-weight:700; text-transform:uppercase; margin-bottom:4px;">Repositori &amp; Kontak Tim</div>
+        <div style="font-size:15px; font-weight:700; color:#0f2942; margin-bottom:4px;">github.com/Almoesz1/eepisauto-java-oop</div>
+        <div style="font-size:13.5px; color:#475569;">Mustofa Barakbah · Reza Ali Muhammad (Kelompok 3, PENS)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>Slide kesimpulan tetap ditampilkan selama sesi tanya jawab dan masukan penguji.</span>
+    <span>Ada pertanyaan atau masukan?</span>
+  </div>
+</section>
+
+<!-- SLIDE 13: DAFTAR PUSTAKA -->
+<section class="slide">
+  <div class="slide-top">
+    <span class="section-tag">Daftar Pustaka</span>
+    <span class="slide-num">Referensi</span>
+  </div>
+  <h1 class="action-title">Rancangan arsitektur dan pengujian merujuk pada pustaka standar rekayasa berorientasi objek Java.</h1>
+
+  <div class="content col" style="justify-content:center;">
+    <div class="card" style="padding:26px 30px;">
+      <ul class="clean" style="gap:16px;">
+        <li><strong>Bloch, J. (2018).</strong> <em>Effective Java</em> (3rd ed.). Addison-Wesley Professional. (Rujukan Item 1 Static Factory Methods, Item 10 kontrak simetri <code class="inline">equals</code>, Item 14 <code class="inline">Comparable</code>, dan Item 17 imutabilitas).</li>
+        <li><strong>Gamma, E., Helm, R., Johnson, R., &amp; Vlissides, J. (1994).</strong> <em>Design Patterns: Elements of Reusable Object-Oriented Software</em>. Addison-Wesley. (Rujukan Template Method, Strategy, Observer, dan Facade).</li>
+        <li><strong>Martin, R. C. (2017).</strong> <em>Clean Architecture: A Craftsman's Guide to Software Structure and Design</em>. Prentice Hall. (Rujukan prinsip SOLID: SRP, OCP, LSP, ISP, dan Dependency Inversion).</li>
+        <li><strong>OpenJFX Project (2024).</strong> <em>JavaFX 21 API &amp; FXML Documentation</em>. https://openjfx.io/javadoc/21/</li>
+        <li><strong>JUnit Team (2024).</strong> <em>JUnit 5 User Guide (Version 5.10.2)</em>. https://junit.org/junit5/docs/current/user-guide/</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>Seluruh rujukan dipakai langsung dalam rancangan kode EEPIS Auto v3.1</span>
+    <span>Kelompok 3 · PBO PENS</span>
+  </div>
+</section>
+
+<!-- LAMPIRAN A: CADANGAN Q&A -->
+<section class="slide">
+  <div class="slide-top">
+    <span class="section-tag">Lampiran A · Cadangan Tanya Jawab Penguji</span>
+    <span class="slide-num">Lampiran</span>
+  </div>
+  <h1 class="action-title">Pemetaan jujur pola desain dan prinsip SOLID terhadap berkas kode sumber EEPIS Auto v3.1.</h1>
+
+  <div class="content col" style="justify-content:center;">
+    <table class="data">
+      <thead>
+        <tr>
+          <th style="width:22%;">Pola / Prinsip</th>
+          <th style="width:28%;">Lokasi di Kode Sumber</th>
+          <th style="width:50%;">Klasifikasi Akurat &amp; Catatan Pengujian</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Simple Factory</strong></td>
+          <td><code class="inline">VehicleFactory</code>, <code class="inline">CustomerFactory</code></td>
+          <td>Static Factory Method (Bloch Item 1), bukan GoF Factory Method berbasis pewarisan kreator.</td>
+        </tr>
+        <tr>
+          <td><strong>Template Method</strong></td>
+          <td><code class="inline">Customer.buyVehicle()</code> (<code class="inline">final</code>)</td>
+          <td>Mengunci urutan cek stok, preview, debit, kurangi stok, lalu memanggil hook <code class="inline">protected applyBonus()</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Strategy Pattern</strong></td>
+          <td><code class="inline">VehicleSortStrategy</code>, <code class="inline">PromoCode</code></td>
+          <td>Rich enum yang mengimplementasikan <code class="inline">Comparator&lt;Vehicle&gt;</code> dan perilaku diskon per konstanta.</td>
+        </tr>
+        <tr>
+          <td><strong>Observer Pattern</strong></td>
+          <td><code class="inline">DealershipEventListener</code>, <code class="inline">AuditLogService</code></td>
+          <td>Mencatat seluruh transaksi termasuk cashback Gold 2%; UI ikut berlangganan tanpa pemanggilan ganda.</td>
+        </tr>
+        <tr>
+          <td><strong>Dependency Inversion</strong></td>
+          <td><code class="inline">DealershipService(Repository&lt;Vehicle&gt;)</code></td>
+          <td>Dipertanggungjawabkan oleh uji <code class="inline">dependencyInversionAcceptsCustomRepositoryImplementation()</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>Penggunaan <code class="inline">instanceof</code></strong></td>
+          <td>0 pada dispatch bisnis/game; ada pada <code class="inline">PromoCode</code> &amp; <code class="inline">Receipt</code></td>
+          <td>Dipakai secara sah untuk pemeriksaan kapabilitas interface (<code class="inline">IZeroEmission</code>, <code class="inline">IChargeable</code>, <code class="inline">IRefuelable</code>) dan <code class="inline">equals()</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="slide-foot">
+    <span>Slide cadangan khusus untuk menjawab pertanyaan teknis mendalam dari dosen penguji</span>
+    <span>Kelompok 3 · PBO PENS</span>
+  </div>
+</section>
+
+</body>
+</html>

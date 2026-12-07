@@ -1,0 +1,899 @@
+<!-- 1 · COVER -->
+<section class="slide" data-title="Cover">
+  <div class="meta rv">UAS PBO · <b>1 D4 IT C - PENS Surabaya</b><br>Kelompok 3 · <b>Mustofa Barakbah</b> &amp; <b>Reza Ali Muhammad</b></div>
+  <div class="brandmark rv"><i></i>EEPIS Auto</div>
+  <div style="position:absolute;left:110px;top:245px;width:820px">
+    <div class="kicker rv" style="margin-bottom:14px">Proyek Akhir Pemrograman Berorientasi Objek</div>
+    <h1 class="display rv" style="font-size:112px;line-height:.98;color:var(--ink)">EEPIS Auto</h1>
+    <div class="rv" style="font-size:56px;line-height:1.08;font-weight:800;letter-spacing:-0.03em;color:var(--brand);margin-top:8px">VIP Dealership v3.1</div>
+    <div class="sub rv" style="--d:1;margin-top:34px;font-size:30px;line-height:1.38">Aplikasi Manajemen Dealer &amp; Simulasi Kendaraan Berbasis Java 21 &amp; JavaFX 21</div>
+    <div class="rv" style="--d:2;display:flex;gap:14px;margin-top:48px;flex-wrap:wrap">
+      <span class="pill dark" style="font-size:21px;padding:12px 26px">30 Model CSV · 82 Unit</span>
+      <span class="pill" style="font-size:21px;padding:12px 26px">6 Tipe Kendaraan</span>
+      <span class="pill ghost" style="font-size:21px;padding:12px 26px">25 Uji JUnit 5</span>
+    </div>
+  </div>
+  <div class="hero-frame rv" style="--d:2;position:absolute;right:100px;top:200px;width:820px;height:615px">
+    <img src="{{IMG_HERO_CAR}}" alt="Hero Render Mobil Sport Elektrik EEPIS Auto">
+  </div>
+  <div class="glass rv" style="--d:3;right:136px;bottom:135px;padding:20px 28px">
+    <div class="kicker" style="font-size:18px">Arsitektur OOP Murni</div>
+    <div style="margin-top:6px;font-size:22px;font-weight:800;color:var(--ink)">7 Kontrak · 4 Design Pattern · 0 JavaFX di Domain</div>
+  </div>
+</section>
+
+<!-- 2 · LATAR BELAKANG MASALAH -->
+<section class="slide" data-title="Latar Belakang Masalah">
+  <div class="sec rv">Latar Belakang <small>4 Masalah Utama</small></div>
+  <div class="frame-col">
+    <h2 class="title rv" style="font-size:62px">Empat celah sistem dealer manual.</h2>
+    <div class="split-2col" style="grid-template-columns:1fr 560px;gap:32px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch">
+        <div class="card rv" style="--d:1;padding:32px 34px;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;gap:16px">
+            <div class="chip">D</div>
+            <div>
+              <div class="kicker" style="font-size:18px">Sisi Pengelola</div>
+              <div class="h3" style="font-size:30px">Masalah Dealer</div>
+            </div>
+          </div>
+          <div class="oop-stack" style="margin-top:24px">
+            <div class="oop-card">
+              <h3>1. Aturan Pajak &amp; Servis</h3>
+              <p>Enam tipe mobil berbeda memicu <code>if-else</code> bertumpuk.</p>
+            </div>
+            <div class="oop-card">
+              <h3>2. Stok &amp; Log Tak Sinkron</h3>
+              <p>Stok unit dan catatan transaksi tidak bergerak atomik.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card rv" style="--d:2;padding:32px 34px;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;gap:16px">
+            <div class="chip">N</div>
+            <div>
+              <div class="kicker" style="font-size:18px">Sisi Pembeli</div>
+              <div class="h3" style="font-size:30px">Masalah Nasabah</div>
+            </div>
+          </div>
+          <div class="oop-stack" style="margin-top:24px">
+            <div class="oop-card">
+              <h3>3. Katalog Statis</h3>
+              <p>Daftar teks gagal menunjukkan karakter performa mobil.</p>
+            </div>
+            <div class="oop-card">
+              <h3>4. Biaya Tidak Transparan</h3>
+              <p>Diskon tier, promo, pajak, dan <code>trade-in</code> sulit diaudit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nb-frame rv" style="--d:2;display:flex;flex-direction:column;background:#FFFFFF">
+        <div style="flex:1;min-height:0;overflow:hidden">
+          <img src="{{IMG_PROBLEM}}" alt="Ilustrasi Transformasi Sistem Dealer Manual ke Modular OOP">
+        </div>
+        <div style="padding:18px 26px;background:#F8FAFC;border-top:1.5px solid var(--line)">
+          <div class="kicker" style="font-size:18px">Transformasi Arsitektur</div>
+          <div style="margin-top:4px;font-size:20px;font-weight:700;color:var(--ink)">Aturan bisnis dikunci ke hierarki OOP &amp; kontrak antarmuka.</div>
+        </div>
+      </div>
+    </div>
+    <div class="grad rv" style="--d:3;height:96px;flex:none;display:flex;align-items:center;padding:0 42px">
+      <p style="font-size:24px;font-weight:700">Jawaban kami: enkapsulasi ketat pada saldo/garasi dan polimorfisme murni di setiap transaksi.</p>
+    </div>
+  </div>
+  <div class="pg">02</div>
+</section>
+
+<!-- 3 · SOLUSI & METRIK UTAMA -->
+<section class="slide" data-title="Solusi dan Metrik Utama">
+  <div class="sec rv">Solusi &amp; Metrik <small>Skala Sistem v3.1</small></div>
+  <div class="frame-col">
+    <h2 class="title rv" style="font-size:62px">Satu ekosistem dealer dalam empat metrik.</h2>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;height:260px;flex:none">
+      <div class="kpi-card rv" style="--d:1">
+        <div>
+          <div class="kpi-num">30</div>
+          <div class="kpi-title">Model CSV</div>
+        </div>
+        <div class="kpi-desc">82 unit stok aktif dari <code>vehicles.csv</code>.</div>
+      </div>
+      <div class="kpi-card rv" style="--d:2">
+        <div>
+          <div class="kpi-num">6</div>
+          <div class="kpi-title">Tipe Kendaraan</div>
+        </div>
+        <div class="kpi-desc">EV, Gas, Hybrid, Diesel, Hydrogen, Supercar.</div>
+      </div>
+      <div class="kpi-card rv" style="--d:3">
+        <div>
+          <div class="kpi-num">8</div>
+          <div class="kpi-title">Modul Terpadu</div>
+        </div>
+        <div class="kpi-desc">Showroom, Game, Checkout, Garasi, Servis, Admin.</div>
+      </div>
+      <div class="kpi-card rv" style="--d:4">
+        <div>
+          <div class="kpi-num">2</div>
+          <div class="kpi-title">Peran Aktif</div>
+        </div>
+        <div class="kpi-desc"><code>Customer</code> (3 tier) &amp; <code>DealerAdmin</code>.</div>
+      </div>
+    </div>
+    <div class="split-2col" style="grid-template-columns:920px 1fr;gap:28px">
+      <div class="nb-frame rv" style="--d:4;position:relative">
+        <img src="{{IMG_FLEET}}" alt="Showcase 6 Tipe Kendaraan EEPIS Auto">
+      </div>
+      <div class="card soft rv" style="--d:5;padding:34px 36px;display:flex;flex-direction:column;justify-content:space-between">
+        <div>
+          <div class="kicker" style="font-size:19px">Skema Tier via CustomerFactory</div>
+          <div class="h3" style="margin-top:10px;font-size:30px">Pemetaan Tier Otomatis</div>
+          <p class="txt" style="margin-top:10px;font-size:21px;line-height:1.45">Saldo awal menentukan kelas konkret (<code>Regular</code>, <code>Silver</code>, <code>Gold</code>) tanpa percabangan manual saat checkout.</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <span class="pill ghost" style="font-size:20px;padding:12px 22px">Regular · 0%</span>
+          <span class="pill ghost" style="font-size:20px;padding:12px 22px">Silver · 3%</span>
+          <span class="pill" style="font-size:20px;padding:12px 22px">Gold · 8% + 2% Cashback</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">03</div>
+</section>
+
+<!-- 4 · ARSITEKTUR 4 LAPIS (SEDERHANA & STORYTELLING) -->
+<section class="slide" data-title="Arsitektur 4 Lapis">
+  <div class="sec rv">Arsitektur Sistem <small>Layered Architecture</small></div>
+  <div class="frame-col" style="top:135px">
+    <div class="split-2col" style="grid-template-columns:680px 1fr;gap:44px">
+      <div style="display:flex;flex-direction:column;justify-content:space-between">
+        <h2 class="title rv" style="font-size:56px">Arsitektur 4 Lapis (Layered Architecture)</h2>
+        <div class="oop-stack" style="margin-top:20px">
+          <div class="oop-card rv" style="--d:1">
+            <h3>1. Lantai Tampilan (JavaFX)</h3>
+            <p>Mengurus tombol, layar, dan klik pengguna—tanpa menyimpan rumus pajak atau saldo.</p>
+          </div>
+          <div class="oop-card rv" style="--d:2">
+            <h3>2. Lantai Simulasi &amp; Pelayan</h3>
+            <p>Menjalankan game 60 FPS serta menghubungkan permintaan beli, servis, dan audit.</p>
+          </div>
+          <div class="oop-card rv" style="--d:3">
+            <h3>3. Lantai Otak Bisnis (Pure Java)</h3>
+            <p>Menyimpan aturan 6 mobil, tier VIP, dan brankas saldo tanpa mengenal kode tampilan.</p>
+          </div>
+        </div>
+      </div>
+      <div class="rv" style="--d:2;display:flex;align-items:center;justify-content:center">
+        {{SVG_ARCH}}
+      </div>
+    </div>
+  </div>
+  <div class="pg">04</div>
+</section>
+
+<!-- 5 · PETA KEKUATAN OOP (BAHASA CERITA) -->
+<section class="slide" data-title="Peta Konsep OOP">
+  <div class="sec rv">Konsep OOP <small>Pilar Utama &amp; Design Patterns</small></div>
+  <div class="frame-col">
+    <h2 class="title rv" style="font-size:60px">Penerapan Konsep OOP &amp; Design Patterns</h2>
+    <div style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:24px">
+      <div class="pillar-card rv" style="--d:1">
+        <span class="pillar-tag">1 · Encapsulation</span>
+        <h3>Brankas Pribadi</h3>
+        <p>Saldo (<code>BankAccount</code>) dan garasi (<code>Garage</code>) dikunci agar tak bisa diubah sembarangan dari layar.</p>
+      </div>
+      <div class="pillar-card rv" style="--d:2">
+        <span class="pillar-tag">2 · Inheritance</span>
+        <h3>Silsilah Keluarga</h3>
+        <p>Semua mobil mewarisi <code>Vehicle</code>, dan semua aktor—pembeli maupun admin—mewarisi <code>User</code>.</p>
+      </div>
+      <div class="pillar-card rv" style="--d:3">
+        <span class="pillar-tag">3 · Composition</span>
+        <h3>Rakit Mesin Sendiri</h3>
+        <p>Tiap tipe mobil membawa komponennya: mobil listrik bawa <code>BatteryPack</code>, diesel bawa <code>DieselEngine</code>.</p>
+      </div>
+      <div class="pillar-card rv" style="--d:4">
+        <span class="pillar-tag">4 · Interface</span>
+        <h3>Sertifikat Kemampuan</h3>
+        <p>Hanya mobil listrik yang punya sertifikat colokan (<code>IChargeable</code>), bukan dipaksakan ke semua mobil.</p>
+      </div>
+      <div class="pillar-card rv" style="--d:5">
+        <span class="pillar-tag">5 · Polymorphism</span>
+        <h3>Satu Perintah, Banyak Aksi</h3>
+        <p>Klik <b>Test Drive</b> atau hitung <b>Pajak</b>: satu panggilan menghasilkan aksi unik di tiap mobil.</p>
+      </div>
+      <div class="pillar-card rv" style="--d:6">
+        <span class="pillar-tag">6 · Design Patterns</span>
+        <h3>4 Resep Arsitektur</h3>
+        <p><code>Factory</code> perakit objek, <code>Strategy</code> pengurut katalog, <code>Observer</code> pencatat omzet, dan <code>Template</code> pengunci alur.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pg">05</div>
+</section>
+
+<!-- 6 · DIAGRAM RELASI CLASS (UML 2.5) -->
+<section class="slide" data-title="UML Class Diagram">
+  <div class="sec rv">UML Class Diagram <small>Relasi is-a · has-a · implements</small></div>
+  <div class="frame-col">
+    <div>
+      <h2 class="title rv" style="font-size:58px">Diagram Relasi Class (UML 2.5)</h2>
+      <p class="lead rv" style="--d:1;margin-top:8px;font-size:23px">Di kiri keluarga <code>Vehicle</code> dan komponennya; di kanan keluarga <code>User</code> dan brankas miliknya.</p>
+    </div>
+    <div class="card rv" style="--d:2;flex:1;min-height:0;padding:18px 22px;display:flex;align-items:center;justify-content:center">
+      {{SVG_UML}}
+    </div>
+  </div>
+  <div class="pg">06</div>
+</section>
+
+<!-- 7 · SPOTLIGHT TIPE 1: ELECTRIC CAR -->
+<section class="slide" data-title="Tipe 1 ElectricCar">
+  <div class="sec rv">Tipe Kendaraan · 1/6 <small>Hierarchical Inheritance &amp; EV</small></div>
+  <div class="frame-col" style="top:135px">
+    <div class="split-2col" style="grid-template-columns:760px 1fr;gap:40px">
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+        <div>
+          <h2 class="title rv" style="font-size:54px">ElectricCar — Kendaraan Listrik (EV)</h2>
+          <div class="decl-bar rv" style="--d:1;margin-top:14px"><span class="syn-k">class</span> <span class="syn-t">ElectricCar</span> <span class="syn-k">extends</span> <span class="syn-t">Vehicle</span>
+    <span class="syn-k">implements</span> <span class="syn-f">IChargeable</span>, <span class="syn-f">IZeroEmission</span></div>
+        </div>
+        <div class="oop-stack">
+          <div class="oop-card rv" style="--d:1">
+            <h3>Hierarchical Inheritance</h3>
+            <p>Mewarisi langsung dari <code>Vehicle</code> untuk atribut merek, model, harga OTR, dan stok.</p>
+          </div>
+          <div class="oop-card rv" style="--d:2">
+            <h3>Composition &amp; Multiple Interfaces</h3>
+            <p>Mengomposisikan <code>BatteryPack</code> serta mengimplementasikan <code>IChargeable</code> dan <code>IZeroEmission</code>.</p>
+          </div>
+          <div class="oop-card rv" style="--d:3">
+            <h3>Implementasi Bisnis &amp; Simulasi</h3>
+            <p>Insentif pajak <code>5%</code>, servis berkala <code>Rp 1,8 jt</code> tanpa oli, dan profil akselerasi <code>MODE EV</code>.</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;min-height:0">
+        <div class="hero-frame rv" style="--d:2;flex:1;min-height:0">
+          <img src="{{IMG_HERO_CAR}}" alt="Render 3D Studio ElectricCar EEPIS Auto">
+        </div>
+        <div class="spec-strip rv" style="--d:3">
+          <div class="spec-box"><small>Tarif Pajak</small><b>5% (Insentif)</b></div>
+          <div class="spec-box"><small>Komponen</small><b>BatteryPack</b></div>
+          <div class="spec-box"><small>Emisi CO2</small><b>0 g / km</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">07</div>
+</section>
+
+<!-- 8 · SPOTLIGHT TIPE 2: GAS CAR -->
+<section class="slide" data-title="Tipe 2 GasCar">
+  <div class="sec rv">Tipe Kendaraan · 2/6 <small>Hierarchical Inheritance &amp; ISP</small></div>
+  <div class="frame-col" style="top:135px">
+    <div class="split-2col" style="grid-template-columns:760px 1fr;gap:40px">
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+        <div>
+          <h2 class="title rv" style="font-size:54px">GasCar — Kendaraan Bensin (ICE)</h2>
+          <div class="decl-bar rv" style="--d:1;margin-top:14px"><span class="syn-k">class</span> <span class="syn-t">GasCar</span> <span class="syn-k">extends</span> <span class="syn-t">Vehicle</span> <span class="syn-k">implements</span> <span class="syn-f">IRefuelable</span></div>
+        </div>
+        <div class="oop-stack">
+          <div class="oop-card rv" style="--d:1">
+            <h3>Hierarchical Inheritance</h3>
+            <p>Turunan langsung <code>Vehicle</code> sejajar dengan <code>ElectricCar</code> untuk kategori mesin pembakaran dalam.</p>
+          </div>
+          <div class="oop-card rv" style="--d:2">
+            <h3>Composition &amp; Interface Segregation</h3>
+            <p>Mengomposisikan <code>CombustionEngine</code> dan hanya mengimplementasikan <code>IRefuelable</code> tanpa kontrak baterai.</p>
+          </div>
+          <div class="oop-card rv" style="--d:3">
+            <h3>Implementasi Bisnis &amp; Servis</h3>
+            <p>Tarif PPN standar <code>11%</code>, biaya servis dasar <code>Rp 2,5 jt</code>, serta spesifikasi bahan bakar RON 98.</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;min-height:0">
+        <div class="hero-frame rv" style="--d:2;flex:1;min-height:0">
+          <img src="{{IMG_CAR_GAS}}" alt="Fokus 3D Zoomed GasCar EEPIS Auto">
+        </div>
+        <div class="spec-strip rv" style="--d:3">
+          <div class="spec-box"><small>Tarif Pajak</small><b>11% (PPN)</b></div>
+          <div class="spec-box"><small>Komponen</small><b>CombustionEngine</b></div>
+          <div class="spec-box"><small>Servis Dasar</small><b>Rp 2,5 Juta</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">08</div>
+</section>
+
+<!-- 9 · SPOTLIGHT TIPE 3: SUPERCAR -->
+<section class="slide" data-title="Tipe 3 Supercar">
+  <div class="sec rv">Tipe Kendaraan · 3/6 <small>Multi-Level Inheritance</small></div>
+  <div class="frame-col" style="top:135px">
+    <div class="split-2col" style="grid-template-columns:760px 1fr;gap:40px">
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+        <div>
+          <h2 class="title rv" style="font-size:54px">Supercar — Multi-Level Inheritance</h2>
+          <div class="decl-bar rv" style="--d:1;margin-top:14px"><span class="syn-k">class</span> <span class="syn-t">Supercar</span> <span class="syn-k">extends</span> <span class="syn-t">GasCar</span>
+    <span class="syn-c">// Multi-level: Vehicle → GasCar → Supercar</span></div>
+        </div>
+        <div class="oop-stack">
+          <div class="oop-card rv" style="--d:1">
+            <h3>Multi-Level Inheritance</h3>
+            <p>Mewarisi <code>GasCar</code> sehingga otomatis memperoleh <code>CombustionEngine</code> dan <code>IRefuelable</code> tanpa duplikasi kode.</p>
+          </div>
+          <div class="oop-card rv" style="--d:2">
+            <h3>Ekstensi Atribut Performa</h3>
+            <p>Menambahkan atribut spesifik <code>topSpeedKmh</code> dan catatan akselerasi <code>0–100 km/jam</code>.</p>
+          </div>
+          <div class="oop-card rv" style="--d:3">
+            <h3>Implementasi Pajak &amp; Test Drive</h3>
+            <p>Pajak barang mewah <code>15%</code>, servis <code>Rp 5,5 jt</code>, depresiasi kolektor <code>18%</code>, dan profil <code>MODE TRACK</code>.</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;min-height:0">
+        <div class="hero-frame rv" style="--d:2;flex:1;min-height:0">
+          <img src="{{IMG_CAR_SUPERCAR}}" alt="Fokus 3D Zoomed Supercar EEPIS Auto">
+        </div>
+        <div class="spec-strip rv" style="--d:3">
+          <div class="spec-box"><small>Pajak Mewah</small><b>15% (PPnBM)</b></div>
+          <div class="spec-box"><small>Depresiasi</small><b>18% (Kolektor)</b></div>
+          <div class="spec-box"><small>Profil Game</small><b>MODE TRACK</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">09</div>
+</section>
+
+<!-- 10 · SPOTLIGHT TIPE 4: HYBRID CAR -->
+<section class="slide" data-title="Tipe 4 HybridCar">
+  <div class="sec rv">Tipe Kendaraan · 4/6 <small>Multiple Interfaces &amp; Dual Composition</small></div>
+  <div class="frame-col" style="top:135px">
+    <div class="split-2col" style="grid-template-columns:760px 1fr;gap:40px">
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+        <div>
+          <h2 class="title rv" style="font-size:54px">HybridCar — Dual Composition &amp; Interfaces</h2>
+          <div class="decl-bar rv" style="--d:1;margin-top:14px"><span class="syn-k">class</span> <span class="syn-t">HybridCar</span> <span class="syn-k">extends</span> <span class="syn-t">Vehicle</span>
+    <span class="syn-k">implements</span> <span class="syn-f">IChargeable</span>, <span class="syn-f">IRefuelable</span></div>
+        </div>
+        <div class="oop-stack">
+          <div class="oop-card rv" style="--d:1">
+            <h3>Multiple Interface Implementation</h3>
+            <p>Mengimplementasikan <code>IChargeable</code> dan <code>IRefuelable</code> sekaligus sebagai pengganti multiple inheritance di Java.</p>
+          </div>
+          <div class="oop-card rv" style="--d:2">
+            <h3>Dual Composition</h3>
+            <p>Mengomposisikan <code>BatteryPack</code> dan <code>CombustionEngine</code> secara bersamaan dalam satu objek.</p>
+          </div>
+          <div class="oop-card rv" style="--d:3">
+            <h3>Implementasi Pajak &amp; Promo</h3>
+            <p>Tarif pajak <code>8%</code>, biaya servis ganda <code>Rp 2,9 jt</code>, serta memenuhi syarat promo <code>GREENEV</code>.</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;min-height:0">
+        <div class="hero-frame rv" style="--d:2;flex:1;min-height:0">
+          <img src="{{IMG_CAR_HYBRID}}" alt="Fokus 3D Zoomed HybridCar EEPIS Auto">
+        </div>
+        <div class="spec-strip rv" style="--d:3">
+          <div class="spec-box"><small>Tarif Pajak</small><b>8% (Hybrid)</b></div>
+          <div class="spec-box"><small>Komposisi</small><b>Battery + Engine</b></div>
+          <div class="spec-box"><small>Kontrak</small><b>2 Interface</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">10</div>
+</section>
+
+<!-- 11 · SPOTLIGHT TIPE 5: DIESEL CAR -->
+<section class="slide" data-title="Tipe 5 DieselCar">
+  <div class="sec rv">Tipe Kendaraan · 5/6 <small>Covariant Return Type</small></div>
+  <div class="frame-col" style="top:135px">
+    <div class="split-2col" style="grid-template-columns:760px 1fr;gap:40px">
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+        <div>
+          <h2 class="title rv" style="font-size:54px">DieselCar — Covariant Return Type</h2>
+          <div class="decl-bar rv" style="--d:1;margin-top:14px"><span class="syn-k">class</span> <span class="syn-t">DieselCar</span> <span class="syn-k">extends</span> <span class="syn-t">Vehicle</span> <span class="syn-k">implements</span> <span class="syn-f">IRefuelable</span></div>
+        </div>
+        <div class="oop-stack">
+          <div class="oop-card rv" style="--d:1">
+            <h3>Composition Subkelas Mesin</h3>
+            <p>Mengomposisikan <code>DieselEngine</code> (subkelas <code>CombustionEngine</code>) dengan data torsi Nm dan penggerak 4WD.</p>
+          </div>
+          <div class="oop-card rv" style="--d:2">
+            <h3>Covariant Return Type</h3>
+            <p>Method <code>getCombustionEngine()</code> mengembalikan tipe spesifik <code>DieselEngine</code> langsung tanpa casting.</p>
+          </div>
+          <div class="oop-card rv" style="--d:3">
+            <h3>Implementasi Pajak &amp; Servis</h3>
+            <p>Tarif pajak <code>11%</code>, checklist servis filter solar/DPF (<code>Rp 2,75 jt</code>), serta bahan bakar Dex CN53.</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;min-height:0">
+        <div class="hero-frame rv" style="--d:2;flex:1;min-height:0">
+          <img src="{{IMG_CAR_DIESEL}}" alt="Fokus 3D Zoomed DieselCar EEPIS Auto">
+        </div>
+        <div class="spec-strip rv" style="--d:3">
+          <div class="spec-box"><small>Return Type</small><b>DieselEngine</b></div>
+          <div class="spec-box"><small>Bahan Bakar</small><b>Dex CN53 · 4WD</b></div>
+          <div class="spec-box"><small>Servis Dasar</small><b>Rp 2,75 Juta</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">11</div>
+</section>
+
+<!-- 12 · SPOTLIGHT TIPE 6: HYDROGEN CAR -->
+<section class="slide" data-title="Tipe 6 HydrogenCar">
+  <div class="sec rv">Tipe Kendaraan · 6/6 <small>Interface Segregation &amp; Fuel Cell</small></div>
+  <div class="frame-col" style="top:135px">
+    <div class="split-2col" style="grid-template-columns:760px 1fr;gap:40px">
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+        <div>
+          <h2 class="title rv" style="font-size:54px">HydrogenCar — Interface Segregation</h2>
+          <div class="decl-bar rv" style="--d:1;margin-top:14px"><span class="syn-k">class</span> <span class="syn-t">HydrogenCar</span> <span class="syn-k">extends</span> <span class="syn-t">Vehicle</span>
+    <span class="syn-k">implements</span> <span class="syn-f">IZeroEmission</span></div>
+        </div>
+        <div class="oop-stack">
+          <div class="oop-card rv" style="--d:1">
+            <h3>Interface Segregation Principle (ISP)</h3>
+            <p>Hanya mengimplementasikan <code>IZeroEmission</code> tanpa dipaksa mengimplementasikan <code>IChargeable</code> maupun <code>IRefuelable</code>.</p>
+          </div>
+          <div class="oop-card rv" style="--d:2">
+            <h3>Composition <code>FuelCellStack</code></h3>
+            <p>Mengomposisikan <code>FuelCellStack</code> untuk mengonversi hidrogen 700 bar menjadi listrik dengan emisi <code>H2O</code> murni.</p>
+          </div>
+          <div class="oop-card rv" style="--d:3">
+            <h3>Implementasi Pajak &amp; Simulasi</h3>
+            <p>Insentif pajak terendah <code>3%</code>, servis fuel-cell <code>Rp 2,2 jt</code>, dan profil berkendara <code>MODE FCEV</code>.</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;min-height:0">
+        <div class="hero-frame rv" style="--d:2;flex:1;min-height:0">
+          <img src="{{IMG_CAR_HYDROGEN}}" alt="Fokus 3D Zoomed HydrogenCar EEPIS Auto">
+        </div>
+        <div class="spec-strip rv" style="--d:3">
+          <div class="spec-box"><small>Tarif Pajak</small><b>3% (Terendah)</b></div>
+          <div class="spec-box"><small>Komponen</small><b>FuelCellStack</b></div>
+          <div class="spec-box"><small>Emisi Gas</small><b>H2O Murni</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">12</div>
+</section>
+
+<!-- 13 · CERITA USER & HIERARKI VIP -->
+<section class="slide" data-title="Cerita User dan Hierarki VIP">
+  <div class="sec rv">Cerita Pengguna <small>Hierarki User · Customer VIP · DealerAdmin</small></div>
+  <div class="frame-col" style="top:135px">
+    <div class="split-2col" style="grid-template-columns:820px 1fr;gap:38px">
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+        <div>
+          <h2 class="title rv" style="font-size:52px">Suatu hari, seorang pembeli login ke EEPIS Auto...</h2>
+          <p class="lead rv" style="--d:1;margin-top:8px;font-size:20px;line-height:1.4"><code>CustomerFactory</code> menentukan subclass <code>Customer</code> secara otomatis berdasarkan saldo awal akun.</p>
+        </div>
+        <div style="display:grid;gap:14px">
+          <div class="tier-card rv" style="--d:1">
+            <div>
+              <div class="kicker" style="font-size:18px;color:var(--muted)">Tier 1 · Saldo &lt; Rp 1 M</div>
+              <h3 style="margin-top:2px;font-size:24px;font-weight:800;color:var(--ink)"><code>RegularCustomer</code> <span style="font-weight:600;color:var(--muted)">extends Customer</span></h3>
+              <p style="margin-top:4px;font-size:20px;color:var(--muted)">Akses penuh showroom &amp; test drive tanpa diskon tier.</p>
+            </div>
+            <div style="text-align:right;flex:none">
+              <div style="font-size:24px;font-weight:800;color:var(--ink)">Diskon 0%</div>
+              <div style="font-size:18px;font-weight:700;color:var(--muted)">Reward Rp 1 jt</div>
+            </div>
+          </div>
+          <div class="tier-card rv" style="--d:2">
+            <div>
+              <div class="kicker" style="font-size:18px;color:var(--muted)">Tier 2 · Saldo ≥ Rp 1 M</div>
+              <h3 style="margin-top:2px;font-size:24px;font-weight:800;color:var(--ink)"><code>SilverCustomer</code> <span style="font-weight:600;color:var(--muted)">extends Customer</span></h3>
+              <p style="margin-top:4px;font-size:20px;color:var(--muted)">Menurunkan diskon 3% melalui override <code>calculateDiscount()</code>.</p>
+            </div>
+            <div style="text-align:right;flex:none">
+              <div style="font-size:24px;font-weight:800;color:var(--brand)">Diskon 3%</div>
+              <div style="font-size:18px;font-weight:700;color:var(--muted)">Reward Rp 10 jt</div>
+            </div>
+          </div>
+          <div class="tier-card vip rv" style="--d:3">
+            <div>
+              <div class="kicker" style="font-size:18px">Tier 3 · Saldo ≥ Rp 3 M (Gold VIP)</div>
+              <h3 style="margin-top:2px;font-size:24px;font-weight:800;color:var(--ink)"><code>GoldCustomer</code> <span style="font-weight:700;color:var(--brand)">(Gold VVIP)</span></h3>
+              <p style="margin-top:4px;font-size:20px;color:var(--ink)">Menurunkan diskon 8%, cashback instan 2%, &amp; garansi All-Risk 3 Thn.</p>
+            </div>
+            <div style="text-align:right;flex:none">
+              <div style="font-size:24px;font-weight:800;color:var(--brand)">8% + 2% Cashback</div>
+              <div style="font-size:18px;font-weight:800;color:var(--brand)">Reward Rp 50 jt</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:20px;min-height:0">
+        <div class="hero-frame rv" style="--d:2;flex:1;min-height:0;background:#F8FAFC">
+          <img src="{{IMG_USER_VIP}}" alt="Ilustrasi 3D Pintu VIP Tiga Tier EEPIS Auto" style="object-fit:contain">
+        </div>
+        <div class="grad rv" style="--d:3;padding:24px 28px;flex:none;border-radius:24px">
+          <div class="kicker" style="font-size:18px;color:#E0E7FF">Peran Staf · DealerAdmin</div>
+          <div style="margin-top:6px;font-size:24px;font-weight:800"><code>DealerAdmin extends User</code></div>
+          <div style="margin-top:6px;font-size:20px;font-weight:500;line-height:1.45;opacity:0.95">Mewarisi <code>id</code> &amp; <code>name</code> dari <code>User</code> dengan hak kelola restock dan penambahan unit baru.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">13</div>
+</section>
+
+<!-- 14 · FONDASI KEAMANAN VIP: ENKAPSULASI & TEMPLATE METHOD -->
+<section class="slide" data-title="Fondasi Keamanan VIP">
+  <div class="sec rv">Fondasi Keamanan <small>Encapsulation &amp; Template Method</small></div>
+  <div class="frame-col" style="top:135px">
+    <div class="split-2col" style="grid-template-columns:800px 1fr;gap:38px">
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+        <h2 class="title rv" style="font-size:52px">Begitu jadi VIP, saldo dan garasinya masuk brankas.</h2>
+        <div class="code-win rv" style="--d:1">
+          <div class="code-bar">
+            <div class="shot-dots"><i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i></div>
+            <div class="shot-label" style="color:#94A3B8">Customer.java — Template Method buyVehicle()</div>
+          </div>
+          <pre class="code-pre"><span class="syn-k">public final</span> <span class="syn-t">Transaction</span> <span class="syn-f">buyVehicle</span>(<span class="syn-t">Vehicle</span> v, <span class="syn-t">String</span> promo) {
+    account.<span class="syn-f">withdraw</span>(total);      <span class="syn-c">// 1. Validasi &amp; potong saldo</span>
+    v.<span class="syn-f">decreaseStock</span>();            <span class="syn-c">// 2. Kurangi stok unit</span>
+    garage.<span class="syn-f">addVehicle</span>(v);         <span class="syn-c">// 3. Simpan ke garasi</span>
+    <span class="syn-f">applyBonus</span>(total);            <span class="syn-c">// 4. Jalankan bonus VIP</span>
+}</pre>
+        </div>
+        <div class="oop-stack">
+          <div class="oop-card rv" style="--d:2">
+            <h3>Encapsulation <code>BankAccount</code> &amp; <code>Garage</code></h3>
+            <p>Saldo disimpan <code>private</code>, <code>Customer</code> tidak mengekspos <code>getGarage()</code>, dan <code>getVehicles()</code> mengembalikan <code>unmodifiableList</code>.</p>
+          </div>
+          <div class="oop-card rv" style="--d:3">
+            <h3>Template Method <code>final</code> &amp; <code>protected</code></h3>
+            <p>Urutan <code>buyVehicle()</code> dikunci <code>final</code>, sedangkan <code>applyBonus()</code> bersifat <code>protected</code> agar hanya dipanggil dari alur transaksi resmi.</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;min-height:0">
+        <div class="hero-frame rv" style="--d:2;flex:1;min-height:0">
+          <img src="{{IMG_SECURITY_VAULT}}" alt="Render 3D Brankas BankAccount dan Garasi Terenkapsulasi">
+        </div>
+        <div class="spec-strip rv" style="--d:3">
+          <div class="spec-box"><small>Saldo Akun</small><b>Private + Validasi</b></div>
+          <div class="spec-box"><small>Koleksi Garasi</small><b>Read-Only List</b></div>
+          <div class="spec-box"><small>Cashback VIP</small><b>Protected Hook</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">14</div>
+</section>
+
+<!-- 15 · MOMEN AJAIB OOP: POLIMORFISME -->
+<section class="slide" data-title="Momen Ajaib Polimorfisme">
+  <div class="sec rv">Polimorfisme <small>Runtime &amp; Compile-Time</small></div>
+  <div class="frame-col" style="top:135px">
+    <div class="split-2col" style="grid-template-columns:780px 1fr;gap:38px">
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+        <h2 class="title rv" style="font-size:52px">Penerapan Polymorphism: Runtime &amp; Compile-Time</h2>
+        <div class="oop-stack">
+          <div class="oop-card rv" style="--d:1">
+            <h3>1. Di Test Drive 2D (Runtime / Dynamic Dispatch)</h3>
+            <p>Game cuma memanggil <code>getDrivingProfile()</code>: mobil EV melesat senyap, Supercar masuk <code>MODE TRACK</code>—tanpa satu pun <code>if-else</code>.</p>
+          </div>
+          <div class="oop-card rv" style="--d:2">
+            <h3>2. Di Pajak &amp; Reward VIP (Method Overriding)</h3>
+            <p><code>calculateTax()</code> otomatis menghitung 3%–15% per mobil; <code>claimDailyReward()</code> cairkan Rp 1 jt, 10 jt, atau 50 jt sesuai tier.</p>
+          </div>
+          <div class="oop-card rv" style="--d:3">
+            <h3>3. Di Checkout (Compile-Time / Overloading)</h3>
+            <p>Cukup satu nama pintu: <code>buyVehicle(car)</code> untuk beli langsung, atau <code>buyVehicle(car, promoCode)</code> saat pakai promo.</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;min-height:0">
+        <div class="hero-frame rv" style="--d:2;flex:1;min-height:0;background:#F8FAFC">
+          <img src="{{IMG_POLYMORPHISM}}" alt="Ilustrasi Polimorfisme Satu Perintah Tiga Reaksi" style="object-fit:contain">
+        </div>
+        <div class="spec-strip rv" style="--d:3">
+          <div class="spec-box"><small>Dynamic Dispatch</small><b>0 instanceof</b></div>
+          <div class="spec-box"><small>Overriding</small><b>Pajak &amp; Tier VIP</b></div>
+          <div class="spec-box"><small>Overloading</small><b>buyVehicle()</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">15</div>
+</section>
+
+<!-- 16 · FITUR 1: SHOWROOM & BOUNDED GENERICS -->
+<section class="slide" data-title="Fitur 1 Showroom">
+  <div class="sec rv">Fitur 1 <small>Showroom &amp; Bounded Generics</small></div>
+  <div class="frame-col" style="top:135px">
+    <div class="split-2col" style="grid-template-columns:660px 1fr">
+      <div style="display:flex;flex-direction:column;justify-content:space-between">
+        <h2 class="title rv" style="font-size:58px">Showroom Katalog 30 Model &amp; Bounded Generics</h2>
+        <div class="oop-stack" style="margin-top:24px">
+          <div class="oop-card rv" style="--d:1">
+            <h3>Hierarchical Inheritance</h3>
+            <p><code>VehicleFactory</code> membangun 6 subclass <code>Vehicle</code> dari dataset <code>vehicles.csv</code>.</p>
+          </div>
+          <div class="oop-card rv" style="--d:2">
+            <h3>Strategy Pattern</h3>
+            <p><code>VehicleSortStrategy</code> mengurutkan harga, merek, dan stok tanpa <code>if-else</code>.</p>
+          </div>
+          <div class="oop-card rv" style="--d:3">
+            <h3>Bounded Generics</h3>
+            <p><code>VehicleInventory&lt;T extends Vehicle&gt;</code> menjaga keamanan tipe koleksi 30 model (82 unit).</p>
+          </div>
+        </div>
+      </div>
+      <div class="shot-frame rv" style="--d:2">
+        <div class="shot-bar">
+          <div class="shot-dots"><i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i></div>
+          <div class="shot-label">Showroom Katalog — 30 Model · 82 Unit</div>
+        </div>
+        <div class="shot-body">
+          <img src="{{IMG_SHOWROOM}}" alt="Screenshot Showroom EEPIS Auto v3.1">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">16</div>
+</section>
+
+<!-- 17 · FITUR 2: TEST DRIVE 2D -->
+<section class="slide" data-title="Fitur 2 Test Drive 2D">
+  <div class="sec rv">Fitur 2 <small>Test Drive 2D · Runtime Polymorphism</small></div>
+  <div class="frame-col" style="top:135px">
+    <div class="split-2col" style="grid-template-columns:620px 1fr;gap:36px">
+      <div style="display:flex;flex-direction:column;justify-content:space-between">
+        <h2 class="title rv" style="font-size:56px">Simulasi Test Drive 2D (60 FPS)</h2>
+        <div class="oop-stack" style="margin-top:22px">
+          <div class="oop-card rv" style="--d:1">
+            <h3>Dynamic Dispatch Profil</h3>
+            <p><code>TestDriveGame</code> memanggil <code>car.getDrivingProfile()</code> untuk akselerasi dan top speed.</p>
+          </div>
+          <div class="oop-card rv" style="--d:2">
+            <h3>Nol Pengecekan <code>instanceof</code></h3>
+            <p>Engine game hanya menerima kontrak <code>IDrivable</code> tanpa mengimpor subclass <code>Vehicle</code>.</p>
+          </div>
+          <div class="oop-card rv" style="--d:3">
+            <h3>Polymorphic <code>GameEntity</code></h3>
+            <p><code>TrafficCar</code> dan <code>CoinPickup</code> mewarisi <code>GameEntity</code> dengan aksi <code>onCollide()</code> unik.</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:410px 1fr;gap:22px;min-height:0">
+        <div class="shot-frame rv" style="--d:2;background:#0F172A;border-color:#1E293B">
+          <div class="shot-bar" style="background:#0B1120;border-color:#1E293B">
+            <div class="shot-label" style="color:#E0E7FF;font-size:20px"><code>IDrivable</code> · 3 Jalur</div>
+            <span class="pill" style="font-size:18px;padding:4px 14px">60 FPS</span>
+          </div>
+          <div style="flex:1;min-height:0;overflow:hidden">
+            <img src="{{IMG_TEST_DRIVE_3D}}" alt="Ilustrasi 3D Konsep Test Drive 2D 3 Jalur" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px;min-height:0">
+          <div class="shot-frame rv" style="--d:3;height:404px;flex:none">
+            <div class="shot-bar">
+              <div class="shot-dots"><i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i></div>
+              <div class="shot-label">TestDriveGame · Live UI</div>
+            </div>
+            <div class="shot-body">
+              <img src="{{IMG_TEST_DRIVE}}" alt="Screenshot Gameplay Test Drive 2D">
+            </div>
+          </div>
+          <div class="grad rv" style="--d:4;padding:24px 28px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;border-radius:24px">
+            <div style="font-size:24px;font-weight:800">Satu Loop · Enam Karakter Fisika</div>
+            <div style="font-size:20px;font-weight:500;line-height:1.45;opacity:0.95">Akselerasi, top speed, dan mode HUD berubah otomatis per kendaraan; tiap koin memberi <code>Rp 100.000</code> lewat <code>DealershipService</code>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">17</div>
+</section>
+
+<!-- 18 · FITUR 3: CHECKOUT, PROMO & CUSTOM EXCEPTION -->
+<section class="slide" data-title="Fitur 3 Checkout Promo">
+  <div class="sec rv">Fitur 3 <small>Checkout · Promo · Exception</small></div>
+  <div class="frame-col" style="top:135px">
+    <div class="split-2col" style="grid-template-columns:660px 1fr">
+      <div style="display:flex;flex-direction:column;justify-content:space-between">
+        <h2 class="title rv" style="font-size:56px">Checkout, Tier VIP, Promo &amp; Custom Exception</h2>
+        <div class="oop-stack" style="margin-top:24px">
+          <div class="oop-card rv" style="--d:1">
+            <h3>Method Overloading</h3>
+            <p><code>buyVehicle(car)</code> dan <code>buyVehicle(car, promoCode)</code> menyatukan alur reguler dan promo.</p>
+          </div>
+          <div class="oop-card rv" style="--d:2">
+            <h3>Rich Enum Strategy · <code>PromoCode</code></h3>
+            <p><code>EEPIS10</code> (10%), <code>GREENEV</code> (cek kontrak <code>IZeroEmission</code>/<code>IChargeable</code>), dan <code>VIP50JT</code>.</p>
+          </div>
+          <div class="oop-card rv" style="--d:3">
+            <h3>3 Custom Exception</h3>
+            <p><code>OutOfStockException</code>, <code>InsufficientBalanceException</code>, dan <code>InvalidTransactionException</code>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="shot-frame rv" style="--d:2">
+        <div class="shot-bar">
+          <div class="shot-dots"><i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i></div>
+          <div class="shot-label">Checkout Modal — Tier VIP &amp; Kode Promo</div>
+        </div>
+        <div class="shot-body">
+          <img src="{{IMG_CHECKOUT}}" alt="Screenshot Checkout dan Kode Promo">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">18</div>
+</section>
+
+<!-- 19 · FITUR 4: PORTOFOLIO GARASI & PAJAK POLIMORFIS -->
+<section class="slide" data-title="Fitur 4 Portofolio Pajak">
+  <div class="sec rv">Fitur 4 <small>Portofolio Garasi &amp; Pajak Polimorfis</small></div>
+  <div class="frame-col" style="top:135px">
+    <div class="split-2col" style="grid-template-columns:660px 1fr">
+      <div style="display:flex;flex-direction:column;justify-content:space-between">
+        <h2 class="title rv" style="font-size:56px">Portofolio Garasi &amp; Pajak Polimorfis</h2>
+        <div class="oop-stack" style="margin-top:22px">
+          <div class="oop-card rv" style="--d:1">
+            <h3>Kontrak Polimorfis <code>ITaxable</code></h3>
+            <p><code>Garage.getTotalEstimatedTax()</code> menjumlahkan <code>calculateTax()</code> lintas tipe otomatis.</p>
+          </div>
+          <div class="oop-card rv" style="--d:2">
+            <h3>Proteksi Read-Only Garasi</h3>
+            <p><code>Garage.getVehicles()</code> mengembalikan <code>unmodifiableList</code> tanpa celah mutasi eksternal.</p>
+          </div>
+        </div>
+        <div class="rv" style="--d:3;margin-top:16px">
+          <div class="kicker" style="font-size:18px;margin-bottom:10px">Tarif Pajak Progresif via ITaxable</div>
+          <div class="tax-strip">
+            <div class="tax-pill"><b>3%</b><span>Hydrogen</span></div>
+            <div class="tax-pill"><b>5%</b><span>EV</span></div>
+            <div class="tax-pill"><b>8%</b><span>Hybrid</span></div>
+            <div class="tax-pill"><b>11%</b><span>Gas/Diesel</span></div>
+            <div class="tax-pill"><b>15%</b><span>Supercar</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="shot-frame rv" style="--d:2">
+        <div class="shot-bar">
+          <div class="shot-dots"><i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i></div>
+          <div class="shot-label">Portofolio Garasi &amp; Estimasi Pajak Polimorfis</div>
+        </div>
+        <div class="shot-body">
+          <img src="{{IMG_PORTOFOLIO}}" alt="Screenshot Portofolio Garasi dan Pajak">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">19</div>
+</section>
+
+<!-- 20 · FITUR 5: SERVIS BERKALA & TRADE-IN -->
+<section class="slide" data-title="Fitur 5 Servis Trade-In">
+  <div class="sec rv">Fitur 5 <small>Servis Berkala &amp; Trade-In</small></div>
+  <div class="frame-col" style="top:135px">
+    <div class="split-2col" style="grid-template-columns:650px 1fr">
+      <div style="display:flex;flex-direction:column;justify-content:space-between">
+        <h2 class="title rv" style="font-size:56px">Servis Berkala &amp; Trade-In Kendaraan</h2>
+        <div class="oop-stack" style="margin-top:22px">
+          <div class="oop-card rv" style="--d:1">
+            <h3>Interface Segregation</h3>
+            <p>Pemisahan tegas kontrak <code>IServiceable</code> untuk servis dan <code>ITradeable</code> untuk jual kembali.</p>
+          </div>
+          <div class="oop-card rv" style="--d:2">
+            <h3>Composition-Driven Checklist</h3>
+            <p>Checklist servis membaca komponen aktual (<code>BatteryPack</code>, <code>DieselEngine</code>, <code>FuelCellStack</code>).</p>
+          </div>
+          <div class="oop-card rv" style="--d:3">
+            <h3>Covariant Return Type</h3>
+            <p><code>DieselCar.getCombustionEngine()</code> mengembalikan subtipe spesifik <code>DieselEngine</code>.</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:22px;min-height:0">
+        <div class="shot-frame rv" style="--d:2;flex:1;min-height:0">
+          <div class="shot-bar">
+            <div class="shot-dots"><i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i></div>
+            <div class="shot-label">Servis Berkala &amp; Checklist Komponen Mesin</div>
+          </div>
+          <div class="shot-body">
+            <img src="{{IMG_SERVIS}}" alt="Screenshot Servis Berkala dan Trade-In">
+          </div>
+        </div>
+        <div class="nb-frame rv" style="--d:3;height:210px;flex:none;display:grid;grid-template-columns:370px 1fr;background:#FFFFFF">
+          <div style="height:210px;overflow:hidden">
+            <img src="{{IMG_ENGINE}}" alt="Render 3D Komponen BatteryPack dan DieselEngine">
+          </div>
+          <div style="padding:24px 28px;display:flex;flex-direction:column;justify-content:center;background:#F8FAFC;border-left:1.5px solid var(--line)">
+            <div class="kicker" style="font-size:18px">Komposisi Komponen Nyata</div>
+            <div style="margin-top:8px;font-size:24px;font-weight:800;color:var(--ink)">Biaya &amp; Checklist Mengikuti Komponen</div>
+            <div style="margin-top:8px;font-size:19px;font-weight:500;color:var(--muted)">EV mulai <b>Rp 1,8 jt</b> · Diesel <b>Rp 2,75 jt</b> · Supercar <b>Rp 5,5 jt</b> · Depresiasi 18%–30%.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">20</div>
+</section>
+
+<!-- 21 · FITUR 6 & 7: ADMIN PANEL, VIP & OBSERVER PATTERN -->
+<section class="slide" data-title="Fitur 6 7 Admin Observer">
+  <div class="sec rv">Fitur 6 &amp; 7 <small>Admin Panel · VIP · Observer</small></div>
+  <div class="frame-col" style="top:135px">
+    <div class="split-2col" style="grid-template-columns:660px 1fr">
+      <div style="display:flex;flex-direction:column;justify-content:space-between">
+        <h2 class="title rv" style="font-size:56px">Panel Manajemen Dealer &amp; Observer Pattern</h2>
+        <div class="oop-stack" style="margin-top:24px">
+          <div class="oop-card rv" style="--d:1">
+            <h3>Observer Pattern</h3>
+            <p><code>AuditLogService</code> mencatat omzet dan nomor faktur <code>INV-2026-xxxx</code> otomatis.</p>
+          </div>
+          <div class="oop-card rv" style="--d:2">
+            <h3>Simple Factory · <code>VehicleFactory</code></h3>
+            <p><code>DealerAdmin</code> menambah unit baru ke katalog tanpa merakit konstruktor di controller.</p>
+          </div>
+          <div class="oop-card rv" style="--d:3">
+            <h3>Dynamic Dispatch VIP</h3>
+            <p><code>claimDailyReward()</code> menyalurkan Rp 1 jt, Rp 10 jt, atau Rp 50 jt sesuai tier aktif.</p>
+          </div>
+        </div>
+      </div>
+      <div class="shot-frame rv" style="--d:2">
+        <div class="shot-bar">
+          <div class="shot-dots"><i style="background:#EF4444"></i><i style="background:#F59E0B"></i><i style="background:#10B981"></i></div>
+          <div class="shot-label">Panel Manajemen Dealer &amp; Audit Trail Real-Time</div>
+        </div>
+        <div class="shot-body">
+          <img src="{{IMG_ADMIN}}" alt="Screenshot Panel Admin dan Audit Observer">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">21</div>
+</section>
+
+<!-- 22 · PENUTUP & LIVE DEMO -->
+<section class="slide" data-title="Penutup dan Live Demo">
+  <div class="sec rv">Penutup <small>Live Demo &amp; Tanya Jawab</small></div>
+  <div class="frame-col" style="top:135px">
+    <div class="split-2col" style="grid-template-columns:760px 1fr;gap:48px">
+      <div style="display:flex;flex-direction:column;justify-content:center;gap:24px">
+        <div class="kicker rv" style="font-size:20px">EEPIS Auto VIP Dealership v3.1</div>
+        <div>
+          <h2 class="title rv" style="font-size:88px;line-height:1.0;color:var(--ink)">Terima kasih.</h2>
+          <div class="rv" style="--d:1;margin-top:10px;font-size:50px;line-height:1.1;font-weight:800;letter-spacing:-0.03em;color:var(--brand)">Siap masuk sesi live demo.</div>
+        </div>
+        <p class="lead rv" style="--d:1;font-size:24px;line-height:1.45">Proyek Akhir PBO berbasis Java 21 &amp; JavaFX 21 — arsitektur OOP bersih, terenkapsulasi, dan terukur.</p>
+        <div class="card rv" style="--d:2;padding:24px 30px">
+          <div class="kicker" style="font-size:18px">Kelompok 3 · 1 D4 IT C</div>
+          <div style="margin-top:8px;font-size:24px;font-weight:800;color:var(--ink)">Mustofa Barakbah &amp; Reza Ali Muhammad</div>
+          <div style="margin-top:4px;font-size:19px;font-weight:600;color:var(--muted)">Teknik Informatika · Politeknik Elektronika Negeri Surabaya</div>
+        </div>
+        <div class="card soft rv" style="--d:3;padding:20px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px">
+          <div>
+            <div class="kicker" style="font-size:18px">Repositori Kode Sumber</div>
+            <div class="mono" style="margin-top:4px;font-size:20px;font-weight:800;color:var(--ink)">github.com/Almoesz1/eepisauto-java-oop</div>
+          </div>
+          <span class="pill" style="font-size:19px;padding:10px 24px">Tanya Jawab</span>
+        </div>
+      </div>
+      <div class="hero-frame rv" style="--d:2;height:670px;align-self:center">
+        <img src="{{IMG_HERO_CAR}}" alt="Hero Render EEPIS Auto VIP Dealership">
+      </div>
+    </div>
+  </div>
+  <div class="pg">22</div>
+</section>

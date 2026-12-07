@@ -49,3 +49,8 @@ buildNumber.properties
 # OS generated files
 .DS_Store
 Thumbs.db
+
+# Presentation intermediate build outputs & Python cache
+docs/presentation/deck_src/slides.html
+__pycache__/
+*.pyc
