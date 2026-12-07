@@ -1,6 +1,9 @@
 package eepisauto.controller;
 
+import eepisauto.contract.IChargeable;
+import eepisauto.contract.IRefuelable;
 import eepisauto.contract.ITaxable;
+import eepisauto.contract.IZeroEmission;
 import eepisauto.exception.DealershipException;
 import eepisauto.game.TestDriveGame;
 import eepisauto.model.finance.PaymentBreakdown;
@@ -17,8 +20,10 @@ import eepisauto.service.DealershipService;
 import eepisauto.service.VehicleFactory;
 import eepisauto.service.VehicleSortStrategy;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 import javafx.animation.*;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -30,18 +35,38 @@ import javafx.scene.layout.*;
 import javafx.util.Duration;
 
 /**
- * Controller MVC tipis (Thin Controller) yang mengorkestrasi interaksi UI JavaFX
- * dan mendelegasikan seluruh logika bisnis ke {@link DealershipService}.
- * <p>
- * Tidak mengandung mutasi langsung terhadap field model (Strict Encapsulation) maupun
- * percabangan {@code instanceof} terhadap tipe kendaraan atau tier pelanggan (Pure Polymorphism).
+ * Controller JavaFX yang mengorkestrasi tampilan aplikasi dan mendelegasikan seluruh
+ * logika bisnis ke {@link DealershipService}.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public class PrimaryController {
 
-    private static final double REWARD_PER_COIN = 100_000.0;
+    /**
+     * Opsi filter katalog bertipe aman (menggantikan percabangan string di controller agar patuh OCP).
+     */
+    private static final class CatalogFilterOption {
+        private final String label;
+        private final VehicleCategory category;
+        private final Double maxPrice;
+        private final Double minPrice;
+
+        private CatalogFilterOption(String label, VehicleCategory category, Double maxPrice, Double minPrice) {
+            this.label = label;
+            this.category = category;
+            this.maxPrice = maxPrice;
+            this.minPrice = minPrice;
+        }
+
+        @Override
+        public String toString() {
+            return label;
+        }
+    }
+
+    private static final AtomicInteger CUSTOMER_ID_SEQ = new AtomicInteger(1);
+    private static final AtomicInteger ADMIN_ID_SEQ = new AtomicInteger(1);
 
     @FXML private BorderPane mainAppPane;
     @FXML private StackPane loginOverlay, modalOverlay;
@@ -49,7 +74,7 @@ public class PrimaryController {
     @FXML private VBox saldoInputBox, adminDeptBox;
     @FXML private Button btnRoleCustomer, btnRoleAdmin;
     @FXML private TextField txtNama, txtSaldo, txtAdminDept, txtSearch;
-    @FXML private ComboBox<String> comboFilter;
+    @FXML private ComboBox<CatalogFilterOption> comboFilter;
     @FXML private ComboBox<VehicleSortStrategy> comboSort;
 
     // Sidebar & Pages
@@ -84,7 +109,9 @@ public class PrimaryController {
     @FXML private NumberAxis yAxis;
 
     // Checkout Modal
+    @FXML private HBox checkoutPromoRow;
     @FXML private Label lblCheckoutCar, lblCheckoutOtr, lblCheckoutTierDisc,
+            lblCheckoutPromoLabel, lblCheckoutPromoDisc,
             lblCheckoutTaxLabel, lblCheckoutTax, lblCheckoutTotal, lblCheckoutPromoStatus;
     @FXML private TextField txtPromoCode;
 
@@ -121,16 +148,12 @@ public class PrimaryController {
         // Observer Pattern: UI otomatis menyegarkan daftar riwayat & omzet setiap kali transaksi dicatat
         dealershipService.addEventListener(tx -> refreshAuditAndAdminViews());
 
-        comboFilter.getItems().addAll(
-                "Semua Tipe",
-                "Khusus Listrik (EV)",
-                "Khusus Hybrid (PHEV)",
-                "Khusus Bensin (Gas)",
-                "Khusus Diesel (4x4)",
-                "Khusus Hidrogen (FCEV)",
-                "Khusus Supercar (Track)",
-                "Harga < 2 Miliar",
-                "Harga >= 2 Miliar");
+        comboFilter.getItems().add(new CatalogFilterOption("Semua Tipe", null, null, null));
+        for (VehicleCategory category : VehicleCategory.values()) {
+            comboFilter.getItems().add(new CatalogFilterOption("Khusus " + category.getDisplayName(), category, null, null));
+        }
+        comboFilter.getItems().add(new CatalogFilterOption("Harga < 2 Miliar", null, 2_000_000_000.0, null));
+        comboFilter.getItems().add(new CatalogFilterOption("Harga >= 2 Miliar", null, null, 2_000_000_000.0));
         comboFilter.getSelectionModel().selectFirst();
 
         comboSort.getItems().addAll(VehicleSortStrategy.values());
@@ -198,12 +221,14 @@ public class PrimaryController {
             String nama = txtNama.getText().trim();
             if (adminLoginMode) {
                 String dept = txtAdminDept.getText().trim();
-                activeAdmin = CustomerFactory.createAdmin("ADM-001", nama, dept);
+                String adminId = String.format("ADM-%03d", ADMIN_ID_SEQ.getAndIncrement());
+                activeAdmin = CustomerFactory.createAdmin(adminId, nama, dept);
                 activeCustomer = null;
                 activeUser = activeAdmin;
             } else {
                 double saldo = Double.parseDouble(txtSaldo.getText().trim());
-                activeCustomer = CustomerFactory.createCustomer("3125600065", nama, saldo);
+                String customerId = String.format("CUST-%03d", CUSTOMER_ID_SEQ.getAndIncrement());
+                activeCustomer = CustomerFactory.createCustomer(customerId, nama, saldo);
                 activeAdmin = null;
                 activeUser = activeCustomer;
             }
@@ -267,23 +292,15 @@ public class PrimaryController {
     private void renderShowroomCards() {
         showroomContainer.getChildren().clear();
         String search = txtSearch.getText();
-        String filter = comboFilter.getValue();
+        CatalogFilterOption filter = comboFilter.getValue();
         VehicleSortStrategy sortStrategy = comboSort.getValue();
 
-        VehicleCategory categoryFilter = null;
-        Double maxPrice = null;
-        Double minPrice = null;
-        if ("Khusus Listrik (EV)".equals(filter)) categoryFilter = VehicleCategory.ELECTRIC;
-        else if ("Khusus Hybrid (PHEV)".equals(filter)) categoryFilter = VehicleCategory.HYBRID;
-        else if ("Khusus Bensin (Gas)".equals(filter)) categoryFilter = VehicleCategory.GASOLINE;
-        else if ("Khusus Diesel (4x4)".equals(filter)) categoryFilter = VehicleCategory.DIESEL;
-        else if ("Khusus Hidrogen (FCEV)".equals(filter)) categoryFilter = VehicleCategory.HYDROGEN;
-        else if ("Khusus Supercar (Track)".equals(filter)) categoryFilter = VehicleCategory.SUPERCAR;
-        else if ("Harga < 2 Miliar".equals(filter)) maxPrice = 2_000_000_000.0;
-        else if ("Harga >= 2 Miliar".equals(filter)) minPrice = 2_000_000_000.0;
+        VehicleCategory categoryFilter = filter != null ? filter.category : null;
+        Double maxPrice = filter != null ? filter.maxPrice : null;
+        Double minPrice = filter != null ? filter.minPrice : null;
 
-        List<Vehicle> filteredList = dealershipService.getInventory()
-                .query(search, categoryFilter, maxPrice, minPrice, sortStrategy);
+        List<Vehicle> filteredList = dealershipService.queryCatalog(
+                search, categoryFilter, maxPrice, minPrice, sortStrategy);
 
         if (filteredList.isEmpty()) {
             showroomContainer.getChildren().add(placeholder("Tidak ada kendaraan yang cocok dengan pencarian."));
@@ -317,7 +334,7 @@ public class PrimaryController {
             textPane.setPadding(new Insets(0, 4, 0, 4));
             Label title = new Label(car.getFullName());
             title.getStyleClass().add("car-title");
-            Label specs = new Label(car.getSpecs());
+            Label specs = new Label(buildCardSpecs(car));
             specs.getStyleClass().add("text-subtitle");
             specs.setStyle("-fx-font-size: 12px;");
             specs.setWrapText(true);
@@ -360,9 +377,19 @@ public class PrimaryController {
         }
     }
 
+    private String buildCardSpecs(Vehicle car) {
+        StringBuilder sb = new StringBuilder(car.getSpecs());
+        if (car instanceof IZeroEmission) {
+            sb.append(" · ").append(((IZeroEmission) car).getZeroEmissionBadge());
+        } else if (car instanceof IChargeable && car instanceof IRefuelable) {
+            sb.append(" · Dual Energy (EV + BBM)");
+        }
+        return sb.toString();
+    }
+
     private void renderGarasiCards() {
         garasiContainer.getChildren().clear();
-        if (activeCustomer == null || activeCustomer.getGarage().isEmpty()) {
+        if (activeCustomer == null || activeCustomer.isGarageEmpty()) {
             garasiContainer.getChildren().add(placeholder("Belum ada kendaraan. Kunjungi Showroom untuk membeli."));
             return;
         }
@@ -418,7 +445,7 @@ public class PrimaryController {
 
         lblGameTitle.setText("Test Drive · " + car.getFullName());
         lblGameSubtitle.setText(car.getCategory().getTestDriveSubtitle()
-                + "  ·  Bonus Rp " + String.format("%,.0f", REWARD_PER_COIN) + " per koin");
+                + "  ·  Bonus Rp " + String.format("%,.0f", DealershipService.TEST_DRIVE_REWARD_PER_COIN) + " per koin");
 
         startNewGame();
     }
@@ -452,11 +479,10 @@ public class PrimaryController {
 
         String info = newBest ? "Rekor baru untuk mobil ini!" : "Rekor terbaik: " + best;
         if (r.getCoins() > 0 && activeCustomer != null) {
-            double bonus = r.getCoins() * REWARD_PER_COIN;
             try {
-                dealershipService.awardTestDriveBonus(activeCustomer, gameCar, bonus);
-                updateSemuaData();
-                info += "\n+Rp " + String.format("%,.0f", bonus) + " masuk ke rekening terenkapsulasi";
+                Transaction bonusTx = dealershipService.awardTestDriveCoins(activeCustomer, gameCar, r.getCoins());
+                refreshSessionViewsAfterTransaction();
+                info += "\n+Rp " + String.format("%,.0f", bonusTx.getAmount()) + " masuk ke rekening Anda";
             } catch (DealershipException ex) {
                 showToast(ex.getMessage(), true);
             }
@@ -500,7 +526,7 @@ public class PrimaryController {
         pendingCheckoutCar = car;
         txtPromoCode.clear();
         lblCheckoutCar.setText(car.getFullName() + " (" + car.getCategory().getPillLabel() + ")");
-        lblCheckoutPromoStatus.setText("Kosong = buyVehicle(car) · Isi promo = buyVehicle(car, promoCode)");
+        lblCheckoutPromoStatus.setText("Masukkan kode promo untuk mendapatkan potongan tambahan.");
         updateCheckoutPreview(null);
 
         modalOverlay.setVisible(true);
@@ -519,21 +545,38 @@ public class PrimaryController {
         if (pendingCheckoutCar == null || activeCustomer == null) return;
         try {
             PaymentBreakdown b = activeCustomer.previewPurchase(pendingCheckoutCar, rawPromo);
-            lblCheckoutOtr.setText(String.format("Rp %,.0f", b.getBasePrice()));
-            lblCheckoutTierDisc.setText(String.format("-Rp %,.0f", b.getTierDiscount()));
-            lblCheckoutTaxLabel.setText("Pajak (" + ITaxable.formatRate(b.getTaxRate()) + ")");
-            lblCheckoutTax.setText(String.format("+Rp %,.0f", b.getTaxAmount()));
-            lblCheckoutTotal.setText(String.format("Rp %,.0f", b.getFinalTotal()));
+            applyBreakdownToCheckoutLabels(b);
             if (b.hasPromo()) {
                 lblCheckoutPromoStatus.setText("Promo " + b.getPromoCodeUsed()
                         + " aktif: potongan ekstra Rp " + String.format("%,.0f", b.getPromoDiscount()));
             } else {
-                lblCheckoutPromoStatus.setText("Kosong = buyVehicle(car) · Isi promo = buyVehicle(car, promoCode)");
+                lblCheckoutPromoStatus.setText("Masukkan kode promo untuk mendapatkan potongan tambahan.");
             }
         } catch (DealershipException ex) {
+            // Reset rincian harga kembali ke harga tanpa promo agar total di layar tidak basi
+            try {
+                applyBreakdownToCheckoutLabels(activeCustomer.previewPurchase(pendingCheckoutCar, null));
+            } catch (DealershipException ignored) {
+                // Tidak terjadi karena promo null
+            }
             lblCheckoutPromoStatus.setText("✕ " + ex.getMessage());
             showToast(ex.getMessage(), true);
         }
+    }
+
+    private void applyBreakdownToCheckoutLabels(PaymentBreakdown b) {
+        lblCheckoutOtr.setText(String.format("Rp %,.0f", b.getBasePrice()));
+        lblCheckoutTierDisc.setText(String.format("-Rp %,.0f", b.getTierDiscount()));
+        boolean hasPromo = b.hasPromo();
+        checkoutPromoRow.setVisible(hasPromo);
+        checkoutPromoRow.setManaged(hasPromo);
+        if (hasPromo) {
+            lblCheckoutPromoLabel.setText("Promo (" + b.getPromoCodeUsed() + ")");
+            lblCheckoutPromoDisc.setText(String.format("-Rp %,.0f", b.getPromoDiscount()));
+        }
+        lblCheckoutTaxLabel.setText("Pajak (" + ITaxable.formatRate(b.getTaxRate()) + ")");
+        lblCheckoutTax.setText(String.format("+Rp %,.0f", b.getTaxAmount()));
+        lblCheckoutTotal.setText(String.format("Rp %,.0f", b.getFinalTotal()));
     }
 
     @FXML
@@ -549,7 +592,7 @@ public class PrimaryController {
                         ? dealershipService.purchaseVehicle(activeCustomer, car)
                         : dealershipService.purchaseVehicle(activeCustomer, car, promo);
                 String receipt = TransactionReceipt.generateReceipt(activeCustomer, car, tx);
-                updateSemuaData();
+                refreshSessionViewsAfterTransaction();
                 modalBox.setVisible(false);
                 txtReceiptContent.setText(receipt);
                 receiptBox.setVisible(true);
@@ -568,7 +611,7 @@ public class PrimaryController {
             lblServisPackageBenefit.setText(pkg.getExtraBenefit());
         }
         int idx = listServis.getSelectionModel().getSelectedIndex();
-        if (activeCustomer != null && idx >= 0 && idx < activeCustomer.getGarage().size()) {
+        if (activeCustomer != null && idx >= 0 && idx < activeCustomer.getGarageSize()) {
             Vehicle v = activeCustomer.getGarageVehicles().get(idx);
             double cost = v.calculateServiceCost(pkg);
             lblBiayaServis.setText(String.format("Rp %,.0f", cost));
@@ -583,15 +626,16 @@ public class PrimaryController {
     private void prosesServis() {
         if (activeCustomer == null) return;
         int idx = listServis.getSelectionModel().getSelectedIndex();
-        if (idx < 0 || idx >= activeCustomer.getGarage().size()) {
+        if (idx < 0 || idx >= activeCustomer.getGarageSize()) {
             showToast("Pilih kendaraan yang ingin diservis", true);
             return;
         }
         Vehicle selected = activeCustomer.getGarageVehicles().get(idx);
-        ServicePackage pkg = comboServicePackage.getValue();
+        ServicePackage pkg = comboServicePackage.getValue() != null
+                ? comboServicePackage.getValue() : ServicePackage.STANDARD;
         try {
             dealershipService.serviceVehicle(activeCustomer, selected, pkg);
-            updateSemuaData();
+            refreshSessionViewsAfterTransaction();
             showToast("Servis " + pkg.getDisplayName() + " berhasil untuk " + selected.getModel(), false);
         } catch (DealershipException ex) {
             showToast(ex.getMessage(), true);
@@ -600,7 +644,7 @@ public class PrimaryController {
 
     private void updateTradeInPreview() {
         int idx = listTradeIn.getSelectionModel().getSelectedIndex();
-        if (activeCustomer != null && idx >= 0 && idx < activeCustomer.getGarage().size()) {
+        if (activeCustomer != null && idx >= 0 && idx < activeCustomer.getGarageSize()) {
             Vehicle v = activeCustomer.getGarageVehicles().get(idx);
             lblHargaJual.setText(String.format("Rp %,.0f", v.calculateTradeInValue()));
             lblTradeInInfo.setText(String.format("Depresiasi %s: %.0f%% dari harga OTR Rp %,.0f.",
@@ -621,7 +665,7 @@ public class PrimaryController {
         }
         try {
             Transaction tx = dealershipService.tradeInVehicle(activeCustomer, idx);
-            updateSemuaData();
+            refreshSessionViewsAfterTransaction();
             lblHargaJual.setText("Rp 0");
             showToast("Trade-In sukses: +Rp " + String.format("%,.0f", tx.getAmount()), false);
         } catch (DealershipException ex) {
@@ -640,7 +684,7 @@ public class PrimaryController {
             }
             btnKlaimReward.setDisable(true);
             btnKlaimReward.setText("Sudah Diklaim");
-            updateSemuaData();
+            refreshSessionViewsAfterTransaction();
             showToast("Bonus VIP Rp " + String.format("%,.0f", tx.getAmount()) + " ditambahkan ke saldo", false);
         } catch (DealershipException ex) {
             showToast(ex.getMessage(), true);
@@ -653,7 +697,7 @@ public class PrimaryController {
         if (activeAdmin == null) return;
         try {
             dealershipService.restockVehicle(activeAdmin, car, 1);
-            updateSemuaData();
+            refreshSessionViewsAfterTransaction();
             showToast("Restock +1 unit " + car.getFullName() + " berhasil", false);
         } catch (DealershipException ex) {
             showToast(ex.getMessage(), true);
@@ -667,7 +711,7 @@ public class PrimaryController {
     private void restockSelectedAdminVehicle(int qty) {
         if (activeAdmin == null) return;
         int idx = listAdminInventory.getSelectionModel().getSelectedIndex();
-        List<Vehicle> all = dealershipService.getInventory().findAll();
+        List<Vehicle> all = dealershipService.getCatalog();
         if (idx < 0 || idx >= all.size()) {
             showToast("Pilih kendaraan di daftar inventaris terlebih dahulu", true);
             return;
@@ -675,7 +719,7 @@ public class PrimaryController {
         Vehicle selected = all.get(idx);
         try {
             dealershipService.restockVehicle(activeAdmin, selected, qty);
-            updateSemuaData();
+            refreshSessionViewsAfterTransaction();
             showToast("Stok " + selected.getFullName() + " bertambah +" + qty + " unit", false);
         } catch (DealershipException ex) {
             showToast(ex.getMessage(), true);
@@ -711,7 +755,7 @@ public class PrimaryController {
             txtAdminSecondarySpec.clear();
             txtAdminTransmission.clear();
 
-            updateSemuaData();
+            refreshSessionViewsAfterTransaction();
             showToast("Unit baru " + created.getFullName() + " berhasil ditambahkan ke Showroom!", false);
         } catch (NumberFormatException ex) {
             showToast("Pastikan harga, stok, dan angka spesifikasi berupa angka valid", true);
@@ -784,6 +828,15 @@ public class PrimaryController {
     // =============================================================== VIEW SYNC
 
     private void updateSemuaData() {
+        refreshSessionViewsAfterTransaction();
+        refreshAuditAndAdminViews();
+    }
+
+    /**
+     * Memperbarui komponen sesi pengguna setelah transaksi.
+     * Panel audit dan inventaris admin diperbarui secara otomatis oleh Observer ({@link DealershipEventListener}).
+     */
+    private void refreshSessionViewsAfterTransaction() {
         if (activeUser == null) return;
 
         String name = activeUser.getName();
@@ -803,7 +856,6 @@ public class PrimaryController {
         renderShowroomCards();
         renderGarasiCards();
         refreshCustomerPortfolioViews();
-        refreshAuditAndAdminViews();
         updateServicePreview();
         updateTradeInPreview();
     }
@@ -840,20 +892,28 @@ public class PrimaryController {
         }
 
         XYChart.Series<String, Number> series = new XYChart.Series<>();
+        Map<String, Double> assetByModel = new LinkedHashMap<>();
+        Map<String, Integer> countByModel = new LinkedHashMap<>();
         for (Vehicle v : activeCustomer.getGarageVehicles()) {
-            series.getData().add(new XYChart.Data<>(v.getModel(), v.getPrice()));
+            assetByModel.merge(v.getModel(), v.getPrice(), Double::sum);
+            countByModel.merge(v.getModel(), 1, Integer::sum);
             listPajak.getItems().add(String.format("Pajak %-4s  %-20s Rp %,.0f",
                     ITaxable.formatRate(v.getTaxRate()), v.getModel(), v.calculateTax()));
             String item = v.getFullName() + "  [" + v.getCategory().getPillLabel() + "]";
             listServis.getItems().add(item);
             listTradeIn.getItems().add(item);
         }
+        for (Map.Entry<String, Double> entry : assetByModel.entrySet()) {
+            int qty = countByModel.getOrDefault(entry.getKey(), 1);
+            String label = qty > 1 ? entry.getKey() + " (" + qty + "x)" : entry.getKey();
+            series.getData().add(new XYChart.Data<>(label, entry.getValue()));
+        }
         chartAset.getData().add(series);
 
-        double totalAset = activeCustomer.getGarage().getTotalAssetValue();
-        double totalPajak = activeCustomer.getGarage().getTotalEstimatedTax();
+        double totalAset = activeCustomer.getTotalAssetValue();
+        double totalPajak = activeCustomer.getTotalEstimatedTax();
 
-        lblTotalUnit.setText(activeCustomer.getGarage().size() + " Unit");
+        lblTotalUnit.setText(activeCustomer.getGarageSize() + " Unit");
         lblTotalAset.setText("Rp " + String.format("%,.0f", totalAset));
         lblSummaryPajak.setText("Rp " + String.format("%,.0f", totalPajak));
         lblTotalPajak.setText("Rp " + String.format("%,.0f", totalPajak));
@@ -865,13 +925,13 @@ public class PrimaryController {
             listRiwayat.getItems().add(tx.toFormattedLogLine());
         }
 
-        lblAdminTotalModels.setText(dealershipService.getInventory().count() + " Model");
-        lblAdminTotalStock.setText(dealershipService.getInventory().getTotalPhysicalStock() + " Unit");
+        lblAdminTotalModels.setText(dealershipService.getCatalogCount() + " Model");
+        lblAdminTotalStock.setText(dealershipService.getTotalPhysicalStock() + " Unit");
         lblAdminTotalRevenue.setText(String.format("Rp %,.0f",
                 dealershipService.getAuditLogService().getTotalDealershipRevenue()));
 
         listAdminInventory.getItems().clear();
-        for (Vehicle v : dealershipService.getInventory().findAll()) {
+        for (Vehicle v : dealershipService.getCatalog()) {
             listAdminInventory.getItems().add(v.toString());
         }
     }

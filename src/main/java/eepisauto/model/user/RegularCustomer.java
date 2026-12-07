@@ -31,7 +31,7 @@ public class RegularCustomer extends Customer {
     }
 
     @Override
-    public String applyBonus(double finalPrice) {
+    protected String applyBonus(double finalPrice) {
         return "- (Tier Reguler tidak mendapat bonus khusus)";
     }
 

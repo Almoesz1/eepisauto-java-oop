@@ -43,13 +43,33 @@ public class AuditLogService implements DealershipEventListener {
     }
 
     /**
-     * Menghitung total pendapatan (omzet) dealer dari pembelian unit dan layanan servis berkala.
+     * Menghitung total pendapatan kotor (gross revenue) dealer dari pembelian unit dan layanan servis berkala.
      */
     public double getTotalDealershipRevenue() {
         return history.stream()
                 .filter(t -> t.getType() == TransactionType.PURCHASE || t.getType() == TransactionType.SERVICE)
                 .mapToDouble(Transaction::getAmount)
                 .sum();
+    }
+
+    /**
+     * Menghitung total pengeluaran insentif, cashback, reward harian, bonus test drive, dan pembelian trade-in.
+     */
+    public double getTotalDealershipPayouts() {
+        return history.stream()
+                .filter(t -> t.getType() == TransactionType.TRADE_IN
+                        || t.getType() == TransactionType.VIP_REWARD
+                        || t.getType() == TransactionType.TEST_DRIVE_BONUS
+                        || t.getType() == TransactionType.CASHBACK)
+                .mapToDouble(Transaction::getAmount)
+                .sum();
+    }
+
+    /**
+     * Menghitung pendapatan bersih (net revenue = gross revenue - payouts) dealer.
+     */
+    public double getNetDealershipRevenue() {
+        return getTotalDealershipRevenue() - getTotalDealershipPayouts();
     }
 
     public int getTotalRecordedCount() {

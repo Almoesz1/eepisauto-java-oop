@@ -32,8 +32,13 @@ public class GoldCustomer extends Customer {
     }
 
     @Override
-    public String applyBonus(double finalPrice) {
-        double cashback = finalPrice * 0.02;
+    public double calculateCashback(double finalPrice) {
+        return finalPrice * 0.02;
+    }
+
+    @Override
+    protected String applyBonus(double finalPrice) {
+        double cashback = calculateCashback(finalPrice);
         creditCashback(cashback);
         return "Cashback Saldo Rp " + String.format("%,.0f", cashback) + " & Asuransi All-Risk 3 Thn";
     }

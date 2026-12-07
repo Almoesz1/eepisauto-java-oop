@@ -15,6 +15,7 @@ public enum TransactionType {
     TRADE_IN("TRADE-IN", "+"),
     TEST_DRIVE_BONUS("BONUS TEST DRIVE", "+"),
     VIP_REWARD("KLAIM VIP BONUS", "+"),
+    CASHBACK("CASHBACK VIP", "+"),
     RESTOCK("RESTOCK ADMIN", "");
 
     private final String label;

@@ -1,10 +1,11 @@
 package eepisauto.game;
 
+import eepisauto.contract.IDrivable;
 import eepisauto.model.vehicle.DrivingProfile;
-import eepisauto.model.vehicle.Vehicle;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Objects;
 import java.util.Random;
 import java.util.function.Consumer;
 import javafx.animation.AnimationTimer;
@@ -121,7 +122,7 @@ public class TestDriveGame extends StackPane {
     private final double[] heartX = new double[3];
     private final double[] heartY = new double[3];
 
-    private final Vehicle car;
+    private final IDrivable car;
     private final DrivingProfile profile;
     private final Consumer<Result> onFinish;
     private final Canvas canvas = new Canvas(W, H);
@@ -140,10 +141,10 @@ public class TestDriveGame extends StackPane {
     private int targetLane, lives, coins, topSpeed;
     private boolean done;
 
-    public TestDriveGame(Vehicle car, Consumer<Result> onFinish) {
-        this.car = car;
-        this.profile = car.getDrivingProfile();
-        this.onFinish = onFinish;
+    public TestDriveGame(IDrivable car, Consumer<Result> onFinish) {
+        this.car = Objects.requireNonNull(car, "Kendaraan IDrivable tidak boleh null");
+        this.profile = Objects.requireNonNull(car.getDrivingProfile(), "DrivingProfile tidak boleh null");
+        this.onFinish = Objects.requireNonNull(onFinish, "Callback onFinish tidak boleh null");
         this.accel = profile.getAcceleration();
         this.maxSpeed = profile.getMaxSpeed();
         this.playerColor = Color.web(profile.getBodyHexColor());
@@ -183,7 +184,9 @@ public class TestDriveGame extends StackPane {
                 double dt = Math.min(0.05, (now - lastNanos) / 1e9);
                 lastNanos = now;
                 update(dt);
-                render();
+                if (!done) {
+                    render();
+                }
             }
         };
 
@@ -239,9 +242,6 @@ public class TestDriveGame extends StackPane {
         invuln = 1.4;
         shake = 0.35;
         speed = Math.max(160, speed * 0.6);
-        if (lives <= 0) {
-            finish(false, false);
-        }
         return true;
     }
 
@@ -306,6 +306,7 @@ public class TestDriveGame extends StackPane {
         double pw = CAR_W - 10;
         double ph = CAR_H - 12;
 
+        boolean fatalCollision = false;
         Iterator<GameEntity> it = entities.iterator();
         while (it.hasNext() && !done) {
             GameEntity e = it.next();
@@ -317,8 +318,15 @@ public class TestDriveGame extends StackPane {
             if (e.intersects(laneX(e.getLane()), px, py, pw, ph)) {
                 if (e.onCollide(this)) {
                     it.remove();
+                    if (lives <= 0) {
+                        fatalCollision = true;
+                        break;
+                    }
                 }
             }
+        }
+        if (fatalCollision) {
+            finish(false, false);
         }
     }
 

@@ -8,23 +8,29 @@ import eepisauto.model.finance.TransactionType;
 import eepisauto.model.user.Customer;
 import eepisauto.model.user.DealerAdmin;
 import eepisauto.model.vehicle.Vehicle;
+import eepisauto.model.vehicle.VehicleCategory;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
 /**
  * Layanan orkestrasi domain utama (Service Layer) yang memisahkan logika bisnis dari JavaFX Controller.
- * Mengagregasi {@link VehicleInventory}, {@link AuditLogService}, dan daftar {@link DealershipEventListener}.
+ * Bergantung pada abstraksi {@link Repository} (Dependency Inversion Principle) serta mengoordinasikan
+ * {@link AuditLogService} dan daftar {@link DealershipEventListener} (Observer Pattern).
  * <p>
- * Konsep OOP: <b>Aggregation</b>, <b>Observer Pattern</b>, <b>Method Overloading</b>,
+ * Konsep OOP: <b>Dependency Inversion Principle</b>, <b>Observer Pattern</b>, <b>Method Overloading</b>,
  * &amp; <b>Separation of Concerns</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public class DealershipService {
 
-    private final VehicleInventory<Vehicle> inventory;
+    /** Nilai bonus saldo untuk setiap koin yang dikumpulkan pada simulasi Test Drive. */
+    public static final double TEST_DRIVE_REWARD_PER_COIN = 100_000.0;
+
+    private final Repository<Vehicle> repository;
     private final AuditLogService auditLogService;
     private final List<DealershipEventListener> listeners = new ArrayList<>();
 
@@ -36,21 +42,78 @@ public class DealershipService {
     }
 
     /**
-     * Overloaded constructor yang menerima daftar katalog kustom (berguna untuk Dependency Injection &amp; Unit Test).
+     * Overloaded constructor yang menerima daftar katalog kustom.
      *
      * @param initialCatalog daftar kendaraan awal
      */
     public DealershipService(List<Vehicle> initialCatalog) {
-        this.inventory = new VehicleInventory<>();
-        if (initialCatalog != null) {
-            initialCatalog.forEach(this.inventory::add);
-        }
+        this(createInventoryFromList(initialCatalog));
+    }
+
+    /**
+     * Dependency Injection constructor yang bergantung pada abstraksi {@link Repository} (DIP).
+     * Memungkinkan penggantian media penyimpanan (memori, CSV, atau SQL) tanpa mengubah logika bisnis.
+     *
+     * @param repository implementasi repositori kendaraan
+     */
+    public DealershipService(Repository<Vehicle> repository) {
+        this.repository = Objects.requireNonNull(repository, "Repository tidak boleh null");
         this.auditLogService = new AuditLogService();
         addEventListener(this.auditLogService);
     }
 
-    public VehicleInventory<Vehicle> getInventory() {
-        return inventory;
+    private static VehicleInventory<Vehicle> createInventoryFromList(List<Vehicle> initialCatalog) {
+        VehicleInventory<Vehicle> inv = new VehicleInventory<>();
+        if (initialCatalog != null) {
+            initialCatalog.forEach(inv::add);
+        }
+        return inv;
+    }
+
+    /**
+     * Mengembalikan seluruh daftar katalog showroom secara read-only.
+     */
+    public List<Vehicle> getCatalog() {
+        return repository.findAll();
+    }
+
+    /**
+     * Mengembalikan jumlah model kendaraan yang terdaftar di katalog.
+     */
+    public int getCatalogCount() {
+        return repository.count();
+    }
+
+    /**
+     * Menghitung total stok fisik seluruh kendaraan yang tersedia di showroom.
+     */
+    public int getTotalPhysicalStock() {
+        return repository.findAll().stream().mapToInt(Vehicle::getStock).sum();
+    }
+
+    /**
+     * Menyaring dan mengurutkan katalog melalui kontrak {@link Repository#findBy(java.util.function.Predicate)}
+     * dan strategi {@link Comparator}.
+     */
+    public List<Vehicle> queryCatalog(
+            String keyword,
+            VehicleCategory categoryFilter,
+            Double maxPriceExclusive,
+            Double minPriceInclusive,
+            Comparator<Vehicle> sortStrategy) {
+        String normalizedQuery = (keyword == null) ? "" : keyword.trim().toLowerCase();
+        List<Vehicle> matched = new ArrayList<>(repository.findBy(v ->
+                (normalizedQuery.isEmpty()
+                        || v.getBrand().toLowerCase().contains(normalizedQuery)
+                        || v.getModel().toLowerCase().contains(normalizedQuery))
+                && (categoryFilter == null || v.getCategory() == categoryFilter)
+                && (maxPriceExclusive == null || v.getPrice() < maxPriceExclusive)
+                && (minPriceInclusive == null || v.getPrice() >= minPriceInclusive)));
+
+        if (sortStrategy != null && sortStrategy != VehicleSortStrategy.DEFAULT) {
+            matched.sort(sortStrategy);
+        }
+        return matched;
     }
 
     public AuditLogService getAuditLogService() {
@@ -82,6 +145,7 @@ public class DealershipService {
 
     /**
      * Menjalankan pembelian kendaraan dengan kode promo opsional dan memberitahu seluruh Observer.
+     * Jika pelanggan berhak atas cashback (seperti Gold VVIP), catatan cashback turut diaudit.
      */
     public Transaction purchaseVehicle(Customer customer, Vehicle vehicle, String promoCode) throws DealershipException {
         Objects.requireNonNull(customer, "Customer tidak boleh null");
@@ -89,6 +153,16 @@ public class DealershipService {
                 ? customer.buyVehicle(vehicle)
                 : customer.buyVehicle(vehicle, promoCode);
         notifyListeners(tx);
+
+        double cashback = customer.calculateCashback(tx.getAmount());
+        if (cashback > 0) {
+            Transaction cashbackTx = new Transaction(
+                    TransactionType.CASHBACK,
+                    customer.getName(),
+                    "Cashback " + customer.getTierName() + " · " + vehicle.getFullName(),
+                    cashback);
+            notifyListeners(cashbackTx);
+        }
         return tx;
     }
 
@@ -120,6 +194,13 @@ public class DealershipService {
         return tx;
     }
 
+    public Transaction awardTestDriveCoins(Customer customer, Vehicle vehicle, int coins) throws DealershipException {
+        if (coins <= 0) {
+            throw new InvalidTransactionException("Jumlah koin bonus harus lebih besar dari 0.");
+        }
+        return awardTestDriveBonus(customer, vehicle, coins * TEST_DRIVE_REWARD_PER_COIN);
+    }
+
     public Transaction awardTestDriveBonus(Customer customer, Vehicle vehicle, double bonus) throws DealershipException {
         Objects.requireNonNull(customer, "Customer tidak boleh null");
         Transaction tx = customer.creditTestDriveBonus(vehicle, bonus);
@@ -145,7 +226,10 @@ public class DealershipService {
         if (newVehicle == null) {
             throw new InvalidTransactionException("Data kendaraan baru tidak valid.");
         }
-        inventory.add(newVehicle);
+        if (repository.findAll().contains(newVehicle)) {
+            throw new InvalidTransactionException("Unit " + newVehicle.getFullName() + " (" + newVehicle.getColor() + ") sudah ada di katalog.");
+        }
+        repository.add(newVehicle);
         Transaction tx = new Transaction(
                 TransactionType.RESTOCK,
                 admin.getName(),

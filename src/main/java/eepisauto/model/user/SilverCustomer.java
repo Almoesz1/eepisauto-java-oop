@@ -31,7 +31,7 @@ public class SilverCustomer extends Customer {
     }
 
     @Override
-    public String applyBonus(double finalPrice) {
+    protected String applyBonus(double finalPrice) {
         return "Gratis Servis 1 Tahun & Merchandise Jaket EepisAuto";
     }
 

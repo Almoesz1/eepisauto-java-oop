@@ -36,7 +36,7 @@ public final class DieselEngine extends CombustionEngine {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof DieselEngine)) return false;
+        if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         DieselEngine that = (DieselEngine) o;
         return torqueNm == that.torqueNm && Objects.equals(drivetrain, that.drivetrain);

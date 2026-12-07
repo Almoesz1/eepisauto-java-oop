@@ -56,8 +56,8 @@ public abstract class Vehicle implements ITaxable, IServiceable, ITradeable, IDr
         if (model == null || model.trim().isEmpty()) {
             throw new IllegalArgumentException("Model kendaraan tidak boleh kosong.");
         }
-        if (price <= 0) {
-            throw new IllegalArgumentException("Harga kendaraan harus lebih besar dari 0.");
+        if (!Double.isFinite(price) || price <= 0) {
+            throw new IllegalArgumentException("Harga kendaraan harus berupa angka valid dan lebih besar dari 0.");
         }
         if (stock < 0) {
             throw new IllegalArgumentException("Stok kendaraan tidak boleh negatif.");
@@ -155,7 +155,8 @@ public abstract class Vehicle implements ITaxable, IServiceable, ITradeable, IDr
     }
 
     /**
-     * Mengembalikan kategori enum kendaraan (EV / Gasoline / Hybrid) untuk kebutuhan polimorfis.
+     * Mengembalikan kategori enum kendaraan (6 kategori: EV, Bensin, Hybrid, Diesel, Hidrogen, Supercar)
+     * untuk kebutuhan polimorfis.
      *
      * @return kategori kendaraan
      */
@@ -169,7 +170,8 @@ public abstract class Vehicle implements ITaxable, IServiceable, ITradeable, IDr
     public abstract String getSpecs();
 
     /**
-     * Urutan alami (natural ordering) kendaraan berdasarkan harga OTR termurah, lalu merek dan model.
+     * Urutan alami (natural ordering) kendaraan berdasarkan harga OTR termurah, lalu merek, model,
+     * warna, dan tipe kelas agar selaras dengan kontrak {@link #equals(Object)}.
      */
     @Override
     public int compareTo(Vehicle other) {
@@ -177,7 +179,11 @@ public abstract class Vehicle implements ITaxable, IServiceable, ITradeable, IDr
         if (byPrice != 0) return byPrice;
         int byBrand = this.brand.compareToIgnoreCase(other.brand);
         if (byBrand != 0) return byBrand;
-        return this.model.compareToIgnoreCase(other.model);
+        int byModel = this.model.compareToIgnoreCase(other.model);
+        if (byModel != 0) return byModel;
+        int byColor = this.color.compareToIgnoreCase(other.color);
+        if (byColor != 0) return byColor;
+        return this.getClass().getName().compareTo(other.getClass().getName());
     }
 
     @Override
@@ -185,14 +191,15 @@ public abstract class Vehicle implements ITaxable, IServiceable, ITradeable, IDr
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Vehicle vehicle = (Vehicle) o;
-        return brand.equalsIgnoreCase(vehicle.brand)
+        return Double.compare(price, vehicle.price) == 0
+                && brand.equalsIgnoreCase(vehicle.brand)
                 && model.equalsIgnoreCase(vehicle.model)
                 && color.equalsIgnoreCase(vehicle.color);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getClass(), brand.toLowerCase(), model.toLowerCase(), color.toLowerCase());
+        return Objects.hash(getClass(), Double.valueOf(price), brand.toLowerCase(), model.toLowerCase(), color.toLowerCase());
     }
 
     @Override

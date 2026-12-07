@@ -1,17 +1,21 @@
 package eepisauto.model.finance;
 
+import eepisauto.contract.IChargeable;
+import eepisauto.contract.IRefuelable;
 import eepisauto.contract.ITaxable;
+import eepisauto.contract.IZeroEmission;
 import eepisauto.model.user.Customer;
 import eepisauto.model.vehicle.Vehicle;
 
 /**
  * Kelas utilitas pencetak faktur resmi EEPIS Auto VIP Dealership.
- * Menggunakan komposisi {@link Transaction} dan {@link PaymentBreakdown}.
+ * Menggunakan komposisi {@link Transaction} dan {@link PaymentBreakdown} serta memanfaatkan
+ * kontrak kemampuan {@link IChargeable}, {@link IRefuelable}, dan {@link IZeroEmission} secara polimorfis.
  * <p>
- * Konsep OOP: <b>Association</b> &amp; <b>Method Overloading</b>.
+ * Konsep OOP: <b>Association</b> &amp; <b>Interface Polymorphism</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public final class TransactionReceipt {
 
@@ -31,7 +35,7 @@ public final class TransactionReceipt {
         PaymentBreakdown b = transaction.getBreakdown();
         StringBuilder sb = new StringBuilder();
         sb.append("=======================================================\n");
-        sb.append("          FAKTUR PEMBELIAN - EEPIS AUTO VIP v3         \n");
+        sb.append("          FAKTUR PEMBELIAN - EEPIS AUTO VIP v3.1       \n");
         sb.append("=======================================================\n");
         sb.append("No. Faktur : ").append(transaction.getInvoiceId()).append("\n");
         sb.append("Tanggal    : ").append(transaction.getFormattedTimestamp()).append("\n");
@@ -45,6 +49,15 @@ public final class TransactionReceipt {
         sb.append("Kategori   : ").append(vehicle.getCategory().getDisplayName()).append("\n");
         sb.append("Warna      : ").append(vehicle.getColor()).append("\n");
         sb.append("Spesifikasi: ").append(vehicle.getSpecs()).append("\n");
+        if (vehicle instanceof IChargeable) {
+            sb.append("Pengisian  : ").append(((IChargeable) vehicle).getChargingInfo()).append("\n");
+        }
+        if (vehicle instanceof IRefuelable) {
+            sb.append("Bahan Bakar: ").append(((IRefuelable) vehicle).getRefuelInfo()).append("\n");
+        }
+        if (vehicle instanceof IZeroEmission) {
+            sb.append("Sertifikasi: ").append(((IZeroEmission) vehicle).getZeroEmissionBadge()).append("\n");
+        }
         sb.append("-------------------------------------------------------\n");
         sb.append("RINCIAN PEMBAYARAN\n");
         if (b != null) {

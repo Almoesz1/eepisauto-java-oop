@@ -24,8 +24,8 @@ public class BankAccount {
      * @throws IllegalArgumentException jika saldo awal bernilai negatif
      */
     public BankAccount(double initialBalance) {
-        if (initialBalance < 0) {
-            throw new IllegalArgumentException("Saldo awal tidak boleh negatif.");
+        if (!Double.isFinite(initialBalance) || initialBalance < 0) {
+            throw new IllegalArgumentException("Saldo awal harus berupa angka valid dan tidak negatif.");
         }
         this.balance = initialBalance;
     }
@@ -46,8 +46,8 @@ public class BankAccount {
      * @throws InvalidTransactionException jika nominal tidak positif
      */
     public void deposit(double amount) throws InvalidTransactionException {
-        if (amount <= 0) {
-            throw new InvalidTransactionException("Nominal deposit harus lebih besar dari Rp 0.");
+        if (!Double.isFinite(amount) || amount <= 0) {
+            throw new InvalidTransactionException("Nominal deposit harus berupa angka valid dan lebih besar dari Rp 0.");
         }
         this.balance += amount;
     }
@@ -60,8 +60,8 @@ public class BankAccount {
      *                             atau {@link InsufficientBalanceException} jika saldo kurang
      */
     public void withdraw(double amount) throws DealershipException {
-        if (amount <= 0) {
-            throw new InvalidTransactionException("Nominal penarikan harus lebih besar dari Rp 0.");
+        if (!Double.isFinite(amount) || amount <= 0) {
+            throw new InvalidTransactionException("Nominal penarikan harus berupa angka valid dan lebih besar dari Rp 0.");
         }
         if (this.balance < amount) {
             throw new InsufficientBalanceException(amount, this.balance);

@@ -49,18 +49,18 @@ public class Garage {
         return vehicles.get(index);
     }
 
-    public void addVehicle(Vehicle vehicle) {
+    void addVehicle(Vehicle vehicle) {
         vehicles.add(Objects.requireNonNull(vehicle, "Kendaraan tidak boleh null"));
     }
 
-    public Vehicle removeAt(int index) throws InvalidTransactionException {
+    Vehicle removeAt(int index) throws InvalidTransactionException {
         if (index < 0 || index >= vehicles.size()) {
             throw new InvalidTransactionException("Pilih kendaraan yang valid dari garasi.");
         }
         return vehicles.remove(index);
     }
 
-    public boolean removeVehicle(Vehicle vehicle) {
+    boolean removeVehicle(Vehicle vehicle) {
         return vehicles.remove(vehicle);
     }
 

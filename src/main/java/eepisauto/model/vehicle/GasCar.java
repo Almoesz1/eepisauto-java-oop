@@ -101,6 +101,11 @@ public class GasCar extends Vehicle implements IRefuelable {
         return engine;
     }
 
+    @Override
+    public String getRefuelInfo() {
+        return "Bensin RON 98 · " + engine.getDisplacementCc() + "cc (" + engine.getTransmission() + ")";
+    }
+
     public int getEngineCapacity() {
         return engine.getDisplacementCc();
     }

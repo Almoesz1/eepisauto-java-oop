@@ -43,8 +43,24 @@ public abstract class Customer extends User {
         return account.getBalance();
     }
 
-    public Garage getGarage() {
-        return garage;
+    public int getGarageSize() {
+        return garage.size();
+    }
+
+    public boolean isGarageEmpty() {
+        return garage.isEmpty();
+    }
+
+    public double getTotalAssetValue() {
+        return garage.getTotalAssetValue();
+    }
+
+    public double getTotalEstimatedTax() {
+        return garage.getTotalEstimatedTax();
+    }
+
+    public boolean ownsVehicle(Vehicle vehicle) {
+        return garage.contains(vehicle);
     }
 
     public List<Vehicle> getGarageVehicles() {
@@ -79,7 +95,17 @@ public abstract class Customer extends User {
 
     public abstract double calculateDiscount(double price);
 
-    public abstract String applyBonus(double finalPrice);
+    /**
+     * Menghitung nominal cashback saldo instan setelah transaksi pembelian (default 0 untuk tier non-cashback).
+     *
+     * @param finalPrice total akhir yang dibayarkan pelanggan
+     * @return nominal cashback dalam rupiah
+     */
+    public double calculateCashback(double finalPrice) {
+        return 0.0;
+    }
+
+    protected abstract String applyBonus(double finalPrice);
 
     /**
      * Mengembalikan besaran bonus harian VIP sesuai tier pelanggan (polimorfis, tanpa {@code instanceof}).
@@ -107,7 +133,7 @@ public abstract class Customer extends User {
         double promoDiscount = 0.0;
         if (rawPromoCode != null && !rawPromoCode.trim().isEmpty()) {
             PromoCode promo = PromoCode.parse(rawPromoCode);
-            promoDiscount = promo.calculateDiscount(basePrice, vehicle.getCategory());
+            promoDiscount = promo.calculateDiscount(vehicle);
             appliedPromoName = promo.name();
         }
 
@@ -190,7 +216,7 @@ public abstract class Customer extends User {
     /**
      * Method Overloading: melakukan servis berkala dengan paket default {@link ServicePackage#STANDARD}.
      */
-    public Transaction serviceVehicle(Vehicle vehicle) throws DealershipException {
+    public final Transaction serviceVehicle(Vehicle vehicle) throws DealershipException {
         return serviceVehicle(vehicle, ServicePackage.STANDARD);
     }
 
@@ -203,7 +229,7 @@ public abstract class Customer extends User {
      * @return rekaman {@link Transaction} servis
      * @throws DealershipException jika kendaraan tidak dimiliki atau saldo tidak mencukupi
      */
-    public Transaction serviceVehicle(Vehicle vehicle, ServicePackage servicePackage) throws DealershipException {
+    public final Transaction serviceVehicle(Vehicle vehicle, ServicePackage servicePackage) throws DealershipException {
         if (vehicle == null || !garage.contains(vehicle)) {
             throw new InvalidTransactionException("Kendaraan tidak ditemukan di garasi Anda.");
         }
@@ -220,7 +246,7 @@ public abstract class Customer extends User {
     /**
      * Menjual kembali (Trade-In) kendaraan berdasarkan indeks di garasi.
      */
-    public Transaction tradeInVehicle(int garageIndex) throws DealershipException {
+    public final Transaction tradeInVehicle(int garageIndex) throws DealershipException {
         Vehicle carToSell = garage.get(garageIndex);
         double resaleValue = carToSell.calculateTradeInValue();
         garage.removeAt(garageIndex);
@@ -235,7 +261,7 @@ public abstract class Customer extends User {
     /**
      * Method Overloading: menjual kembali (Trade-In) kendaraan berdasarkan referensi objeknya.
      */
-    public Transaction tradeInVehicle(Vehicle vehicle) throws DealershipException {
+    public final Transaction tradeInVehicle(Vehicle vehicle) throws DealershipException {
         if (vehicle == null || !garage.contains(vehicle)) {
             throw new InvalidTransactionException("Kendaraan tidak ditemukan di garasi Anda.");
         }
@@ -255,7 +281,7 @@ public abstract class Customer extends User {
      * @return rekaman {@link Transaction} klaim reward
      * @throws DealershipException jika bonus sudah pernah diklaim
      */
-    public Transaction claimDailyReward() throws DealershipException {
+    public final Transaction claimDailyReward() throws DealershipException {
         if (dailyRewardClaimed) {
             throw new InvalidTransactionException("Bonus harian VIP sudah diklaim pada sesi ini.");
         }
@@ -277,7 +303,7 @@ public abstract class Customer extends User {
      * @return rekaman {@link Transaction} bonus test drive
      * @throws DealershipException jika nominal tidak valid
      */
-    public Transaction creditTestDriveBonus(Vehicle vehicle, double bonusAmount) throws DealershipException {
+    public final Transaction creditTestDriveBonus(Vehicle vehicle, double bonusAmount) throws DealershipException {
         if (vehicle == null) {
             throw new InvalidTransactionException("Kendaraan uji coba tidak valid.");
         }

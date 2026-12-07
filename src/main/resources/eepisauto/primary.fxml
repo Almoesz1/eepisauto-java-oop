@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.chart.*?>
 
-<StackPane fx:controller="eepisauto.controller.PrimaryController" stylesheets="@../styles/main.css" prefHeight="680.0" prefWidth="1120.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1">
+<StackPane fx:controller="eepisauto.controller.PrimaryController" stylesheets="@../styles/main.css" prefHeight="680.0" prefWidth="1120.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
 
     <BorderPane fx:id="mainAppPane" opacity="0">
         <!-- SIDEBAR -->
@@ -17,7 +17,7 @@
                     <Label styleClass="brand-mark" text="E"/>
                     <VBox>
                         <Label styleClass="text-h2" text="EEPIS Motors"/>
-                        <Label styleClass="text-subtitle" style="-fx-font-size: 12px;" text="Dealer Terpadu v3"/>
+                        <Label styleClass="text-subtitle" style="-fx-font-size: 12px;" text="Dealer Terpadu v3.1"/>
                     </VBox>
                 </HBox>
 
@@ -59,7 +59,7 @@
                     <HBox alignment="CENTER_LEFT" spacing="10">
                         <VBox HBox.hgrow="ALWAYS" spacing="4">
                             <Label styleClass="text-title" text="Showroom"/>
-                            <Label styleClass="text-subtitle" text="30+ unit dari dataset CSV (EV, Bensin, Hybrid, Diesel, Hidrogen, Supercar)."/>
+                            <Label styleClass="text-subtitle" text="30 model kendaraan dari dataset CSV (EV, Bensin, Hybrid, Diesel, Hidrogen, Supercar)."/>
                         </VBox>
                         <TextField fx:id="txtSearch" prefWidth="180" promptText="Cari merek / model"/>
                         <ComboBox fx:id="comboFilter" prefWidth="165"/>
@@ -76,7 +76,7 @@
                 <VBox fx:id="pageGarasi" opacity="0" spacing="22.0" visible="false">
                     <VBox spacing="4">
                         <Label styleClass="text-title" text="Portofolio"/>
-                        <Label styleClass="text-subtitle" text="Ringkasan aset kendaraan yang Anda miliki di garasi terenkapsulasi."/>
+                        <Label styleClass="text-subtitle" text="Ringkasan aset kendaraan di garasi pribadi Anda."/>
                     </VBox>
 
                     <HBox spacing="16">
@@ -89,7 +89,7 @@
                             <Label fx:id="lblTotalAset" styleClass="stat-value, text-success" text="Rp 0"/>
                         </VBox>
                         <VBox HBox.hgrow="ALWAYS" spacing="6" styleClass="card">
-                            <Label styleClass="text-caption" text="BEBAN PAJAK (POLIMORFIS)"/>
+                            <Label styleClass="text-caption" text="ESTIMASI PAJAK"/>
                             <Label fx:id="lblSummaryPajak" styleClass="stat-value, text-danger" text="Rp 0"/>
                         </VBox>
                     </HBox>
@@ -117,7 +117,7 @@
                 <VBox fx:id="pageServis" opacity="0" spacing="22.0" visible="false">
                     <VBox spacing="4">
                         <Label styleClass="text-title" text="Servis Berkala"/>
-                        <Label styleClass="text-subtitle" text="Biaya dan checklist servis menyesuaikan tipe kendaraan (IServiceable) &amp; paket layanan."/>
+                        <Label styleClass="text-subtitle" text="Biaya dan daftar inspeksi menyesuaikan jenis mesin kendaraan serta paket layanan."/>
                     </VBox>
                     <HBox VBox.vgrow="ALWAYS" spacing="20">
                         <ListView HBox.hgrow="ALWAYS" fx:id="listServis"/>
@@ -137,14 +137,14 @@
                 <VBox fx:id="pagePajak" opacity="0" spacing="22.0" visible="false">
                     <VBox spacing="4">
                         <Label styleClass="text-title" text="Pajak &amp; Asuransi"/>
-                        <Label styleClass="text-subtitle" text="Tarif pajak polimorfis via ITaxable: FCEV 3%, EV 5%, Hybrid 8%, Bensin/Diesel 11%, Supercar 15%."/>
+                        <Label styleClass="text-subtitle" text="Tarif pajak sesuai kategori kendaraan: FCEV 3%, EV 5%, Hybrid 8%, Bensin/Diesel 11%, Supercar 15%."/>
                     </VBox>
                     <HBox VBox.vgrow="ALWAYS" spacing="20">
                         <ListView HBox.hgrow="ALWAYS" fx:id="listPajak" styleClass="mono"/>
                         <VBox prefWidth="340" spacing="14" styleClass="card" maxHeight="-Infinity">
                             <Label styleClass="text-caption" text="TOTAL BEBAN PAJAK"/>
                             <Label fx:id="lblTotalPajak" styleClass="big-value, text-danger" text="Rp 0"/>
-                            <Label styleClass="text-subtitle" wrapText="true" text="Dihitung secara polimorfis melalui kontrak interface ITaxable sesuai kategori masing-masing kendaraan."/>
+                            <Label styleClass="text-subtitle" wrapText="true" text="Dihitung otomatis berdasarkan tarif kategori masing-masing kendaraan di garasi Anda."/>
                         </VBox>
                     </HBox>
                 </VBox>
@@ -153,7 +153,7 @@
                 <VBox fx:id="pageTradeIn" opacity="0" spacing="22.0" visible="false">
                     <VBox spacing="4">
                         <Label styleClass="text-title" text="Trade-In"/>
-                        <Label styleClass="text-subtitle" text="Valuasi jual kembali polimorfis via ITradeable (Supercar 18%, Hybrid 22%, FCEV 24%, EV 25%, Diesel 26%, Bensin 30%)."/>
+                        <Label styleClass="text-subtitle" text="Estimasi nilai jual kembali sesuai kategori (Supercar 18%, Hybrid 22%, FCEV 24%, EV 25%, Diesel 26%, Bensin 30%)."/>
                     </VBox>
                     <HBox VBox.vgrow="ALWAYS" spacing="20">
                         <ListView HBox.hgrow="ALWAYS" fx:id="listTradeIn"/>
@@ -170,7 +170,7 @@
                 <VBox fx:id="pageRiwayat" opacity="0" spacing="22.0" visible="false">
                     <VBox spacing="4">
                         <Label styleClass="text-title" text="Riwayat Transaksi"/>
-                        <Label styleClass="text-subtitle" text="Audit trail otomatis berbasis Observer Pattern (AuditLogService) dengan nomor faktur unik."/>
+                        <Label styleClass="text-subtitle" text="Catatan audit otomatis seluruh transaksi lengkap dengan nomor faktur unik."/>
                     </VBox>
                     <ListView VBox.vgrow="ALWAYS" fx:id="listRiwayat" styleClass="mono"/>
                 </VBox>
@@ -192,7 +192,7 @@
                 <VBox fx:id="pageAdmin" opacity="0" spacing="20.0" visible="false">
                     <VBox spacing="4">
                         <Label styleClass="text-title" text="Manajemen Dealer"/>
-                        <Label styleClass="text-subtitle" text="Panel operasional khusus DealerAdmin (turunan kedua User) untuk restock dan tambah unit via VehicleFactory."/>
+                        <Label styleClass="text-subtitle" text="Panel operasional Staff Admin untuk manajemen stok dan penambahan unit katalog."/>
                     </VBox>
 
                     <HBox spacing="16">
@@ -268,7 +268,7 @@
             <VBox fx:id="saldoInputBox" spacing="6">
                 <Label styleClass="text-caption" text="SALDO REKENING (RP)"/>
                 <TextField fx:id="txtSaldo" promptText="Contoh: 3000000000" onAction="#handleVerifikasi"/>
-                <Label styleClass="text-subtitle" style="-fx-font-size: 12px;" text="≥ 1 M = Silver · ≥ 3 M = Gold (CustomerFactory)"/>
+                <Label styleClass="text-subtitle" style="-fx-font-size: 12px;" text="≥ 1 M = Silver (3%) · ≥ 3 M = Gold (8% + Cashback 2%)"/>
             </VBox>
 
             <VBox fx:id="adminDeptBox" spacing="6" visible="false" managed="false">
@@ -300,6 +300,7 @@
             <VBox spacing="6" style="-fx-background-color: #f8fafc; -fx-background-radius: 12; -fx-padding: 14;">
                 <HBox><Label styleClass="text-subtitle" text="Harga OTR" HBox.hgrow="ALWAYS" maxWidth="Infinity"/><Label fx:id="lblCheckoutOtr" style="-fx-font-weight: bold;" text="Rp 0"/></HBox>
                 <HBox><Label styleClass="text-subtitle" text="Diskon Tier" HBox.hgrow="ALWAYS" maxWidth="Infinity"/><Label fx:id="lblCheckoutTierDisc" styleClass="text-success" text="-Rp 0"/></HBox>
+                <HBox fx:id="checkoutPromoRow" visible="false" managed="false"><Label fx:id="lblCheckoutPromoLabel" styleClass="text-subtitle" text="Diskon Promo" HBox.hgrow="ALWAYS" maxWidth="Infinity"/><Label fx:id="lblCheckoutPromoDisc" styleClass="text-success" text="-Rp 0"/></HBox>
                 <HBox><Label fx:id="lblCheckoutTaxLabel" styleClass="text-subtitle" text="Pajak" HBox.hgrow="ALWAYS" maxWidth="Infinity"/><Label fx:id="lblCheckoutTax" styleClass="text-danger" text="+Rp 0"/></HBox>
                 <Separator/>
                 <HBox><Label styleClass="text-h2" text="Total Bayar" HBox.hgrow="ALWAYS" maxWidth="Infinity"/><Label fx:id="lblCheckoutTotal" styleClass="text-h2, text-accent" text="Rp 0"/></HBox>
@@ -310,7 +311,7 @@
                     <TextField fx:id="txtPromoCode" HBox.hgrow="ALWAYS" promptText="Kosongkan jika tanpa promo" onAction="#applyPromoPreview"/>
                     <Button onAction="#applyPromoPreview" styleClass="btn-secondary" text="Terapkan"/>
                 </HBox>
-                <Label fx:id="lblCheckoutPromoStatus" styleClass="text-subtitle" style="-fx-font-size: 12px;" wrapText="true" text="Kosong = buyVehicle(car) · Isi promo = buyVehicle(car, promoCode)"/>
+                <Label fx:id="lblCheckoutPromoStatus" styleClass="text-subtitle" style="-fx-font-size: 12px;" wrapText="true" text="Masukkan kode promo untuk mendapatkan potongan tambahan."/>
             </VBox>
             <HBox spacing="10">
                 <Button onAction="#closeModal" HBox.hgrow="ALWAYS" maxWidth="Infinity" styleClass="btn-secondary" text="Batal"/>

@@ -12,13 +12,14 @@ import eepisauto.model.vehicle.Vehicle;
 import eepisauto.model.vehicle.VehicleCategory;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 /**
- * Factory class untuk merakit seluruh 6 subtipe {@link Vehicle}
+ * Simple Factory / Static Factory class untuk merakit seluruh 6 subtipe {@link Vehicle}
  * (Electric, Gasoline, Hybrid, Diesel, Hydrogen, dan Supercar)
  * serta memuat katalog awal showroom dari dataset CSV {@code /data/vehicles.csv}.
  * <p>
- * Konsep OOP: <b>Factory Design Pattern</b> &amp; <b>Method Overloading</b>.
+ * Konsep OOP: <b>Simple Factory (Static Factory Methods)</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
  * @version 3.1
@@ -76,6 +77,7 @@ public final class VehicleFactory {
             int primarySpec,
             int secondarySpec,
             String transmission) {
+        Objects.requireNonNull(category, "Kategori kendaraan tidak boleh null");
         String safeTrans = (transmission == null || transmission.trim().isEmpty()) ? "8-Speed Auto" : transmission.trim();
         switch (category) {
             case ELECTRIC:
@@ -84,9 +86,9 @@ public final class VehicleFactory {
                         secondarySpec > 0 ? secondarySpec : 480);
             case HYBRID:
                 return createHybrid(brand, model, price, stock, color,
-                        secondarySpec > 0 ? secondarySpec : 25,
-                        80,
-                        primarySpec > 0 ? primarySpec : 3000,
+                        primarySpec > 0 ? primarySpec : 25,
+                        secondarySpec > 0 ? secondarySpec : 80,
+                        2500,
                         safeTrans);
             case DIESEL:
                 return createDiesel(brand, model, price, stock, color,

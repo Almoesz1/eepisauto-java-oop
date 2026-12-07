@@ -28,6 +28,14 @@ public final class PaymentBreakdown {
             double taxAmount,
             double finalTotal,
             String bonusDescription) {
+        if (!Double.isFinite(basePrice) || basePrice < 0
+                || !Double.isFinite(tierDiscount) || tierDiscount < 0
+                || !Double.isFinite(promoDiscount) || promoDiscount < 0
+                || !Double.isFinite(taxRate) || taxRate < 0 || taxRate > 1.0
+                || !Double.isFinite(taxAmount) || taxAmount < 0
+                || !Double.isFinite(finalTotal) || finalTotal < 0) {
+            throw new IllegalArgumentException("Nilai moneter dan tarif pajak pada PaymentBreakdown harus valid dan non-negatif.");
+        }
         this.basePrice = basePrice;
         this.tierDiscount = tierDiscount;
         this.promoCodeUsed = promoCodeUsed;

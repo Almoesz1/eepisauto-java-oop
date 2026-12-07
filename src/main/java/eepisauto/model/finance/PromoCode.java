@@ -1,26 +1,43 @@
 package eepisauto.model.finance;
 
+import eepisauto.contract.IChargeable;
+import eepisauto.contract.IZeroEmission;
 import eepisauto.exception.InvalidTransactionException;
+import eepisauto.model.vehicle.Vehicle;
 import eepisauto.model.vehicle.VehicleCategory;
 
 /**
  * Enum kode promo resmi EEPIS Auto dengan perilaku perhitungan diskon polimorfis per konstanta enum.
  * <p>
- * Konsep OOP: <b>Rich Enum Polymorphism</b> &amp; <b>Strategy Pattern</b>.
+ * Konsep OOP: <b>Rich Enum Polymorphism</b>, <b>Strategy Pattern</b>, &amp; <b>Interface Capability Check</b>.
  *
  * @author Kelompok 3 (Mustofa Barakbah &amp; Reza Ali Muhammad)
- * @version 3.0
+ * @version 3.1
  */
 public enum PromoCode {
 
-    EEPIS10("Diskon ekstra 5% untuk semua unit") {
+    EEPIS10("Diskon ekstra 10% untuk semua unit") {
+        @Override
+        public double calculateDiscount(Vehicle vehicle) {
+            return vehicle.getPrice() * 0.10;
+        }
+
         @Override
         public double calculateDiscount(double basePrice, VehicleCategory category) {
-            return basePrice * 0.05;
+            return basePrice * 0.10;
         }
     },
 
-    GREENEV("Insentif ramah lingkungan Rp 50 Juta (khusus EV, Hybrid, & Hidrogen)") {
+    GREENEV("Insentif ramah lingkungan Rp 50 Juta (khusus kendaraan IZeroEmission / IChargeable)") {
+        @Override
+        public double calculateDiscount(Vehicle vehicle) throws InvalidTransactionException {
+            if (!(vehicle instanceof IZeroEmission) && !(vehicle instanceof IChargeable)) {
+                throw new InvalidTransactionException(
+                        "Kode promo GREENEV hanya berlaku untuk kendaraan Listrik (EV), Hybrid, atau Hidrogen (FCEV)!");
+            }
+            return Math.min(50_000_000.0, vehicle.getPrice() * 0.25);
+        }
+
         @Override
         public double calculateDiscount(double basePrice, VehicleCategory category) throws InvalidTransactionException {
             if (category != VehicleCategory.ELECTRIC
@@ -34,6 +51,11 @@ public enum PromoCode {
     },
 
     VIP50JT("Potongan langsung Rp 50 Juta (min. OTR Rp 2 Miliar)") {
+        @Override
+        public double calculateDiscount(Vehicle vehicle) throws InvalidTransactionException {
+            return calculateDiscount(vehicle.getPrice(), vehicle.getCategory());
+        }
+
         @Override
         public double calculateDiscount(double basePrice, VehicleCategory category) throws InvalidTransactionException {
             if (basePrice < 2_000_000_000.0) {
@@ -55,7 +77,16 @@ public enum PromoCode {
     }
 
     /**
-     * Menghitung nominal diskon promo sesuai aturan masing-masing kode promo.
+     * Menghitung nominal diskon promo secara polimorfis terhadap kontrak kemampuan {@link Vehicle}.
+     *
+     * @param vehicle kendaraan target pembelian
+     * @return nominal potongan promo dalam rupiah
+     * @throws InvalidTransactionException jika syarat kode promo tidak terpenuhi
+     */
+    public abstract double calculateDiscount(Vehicle vehicle) throws InvalidTransactionException;
+
+    /**
+     * Overload: menghitung nominal diskon promo berdasarkan harga dasar dan kategori kendaraan.
      *
      * @param basePrice harga dasar kendaraan
      * @param category kategori kendaraan
