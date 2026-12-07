@@ -2,6 +2,19 @@
 
 Sistem manajemen showroom otomotif terpadu berbasis **Java 21** dan **JavaFX 21** untuk tugas akhir Pemrograman Berorientasi Objek (PBO) Politeknik Elektronika Negeri Surabaya (PENS), dikerjakan oleh **Kelompok 3** (Mustofa Barakbah dan Reza Ali Muhammad).
 
+## Tim Pengembang (Kelompok 3 — 1 D4 IT C, PENS Surabaya)
+
+| Nama Lengkap | NRP | Kelas |
+| :--- | :---: | :---: |
+| Mustofa Barakbah | `3125600065` | 1 D4 IT C |
+| Reza Ali Muhammad | `3125600061` | 1 D4 IT C |
+
+## Presentasi & Materi
+
+- **[Slide Presentasi PDF (22 Slide)](docs/presentation/PBO_Fitur_OOP_Deck.pdf)** — siap dibaca langsung di GitHub maupun proyektor.
+- **[Slide Presentasi HTML Interaktif (22 Slide)](docs/presentation/PBO_Fitur_OOP_Deck.html)** — buka di browser (`Arrow`/`Space` navigasi, `O` overview, `F` fullscreen).
+- **[Speaker Notes 22 Slide](docs/presentation/SPEAKER_NOTES_STORYTELLING_22_SLIDES.md)** — naskah pembagian presenter Mustofa & Reza.
+
 ## Ringkasan Metrik Proyek
 
 | Komponen | Jumlah | Keterangan |
@@ -45,6 +58,7 @@ eepisauto-java-oop/
 ├── docs/
 │   └── presentation/
 │       ├── PBO_Fitur_OOP_Deck.html
+│       ├── PBO_Fitur_OOP_Deck.pdf
 │       ├── SPEAKER_NOTES_STORYTELLING_22_SLIDES.md
 │       ├── EEPIS_Auto_UAS_Final.pdf
 │       ├── presentation_final.html
