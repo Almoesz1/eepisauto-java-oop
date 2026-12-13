@@ -15,7 +15,7 @@ Alur presentasi disusun sebagai **cerita yang mengalir dari awal hingga demo**:
   Ceritanya berawal dari empat masalah di dealer konvensional: aturan pajak dan servis enam jenis mobil memicu `if-else` bertumpuk, serta stok dan transaksi sering tak sinkron. Dari sisi pembeli, katalog teks terasa kaku dan rincian diskon maupun pajak kurang transparan.
 
 - **Slide 3 (Solusi & Metrik Utama):**
-  Untuk menjawabnya, kami membangun ekosistem dealer dengan 30 model CSV (82 unit stok), 6 tipe kendaraan, 8 modul terpadu, dan 2 peran aktif. Semua aturan bisnis dikemas rapi dalam hierarki objek.
+  Untuk menjawabnya, kami mengembangkan ekosistem dealer yang jauh lebih lengkap dibanding UTS: jika di UTS jumlah mobil dan tipe/jenisnya masih lebih sedikit tanpa panel staf, kini di UAS tersedia 30 model CSV (82 unit stok), 6 tipe kendaraan (`EV`, `Gas`, `Hybrid`, `Diesel`, `Hydrogen`, `Supercar`), 8 modul terpadu, serta 2 peran aktif termasuk akun baru `DealerAdmin`. Semua aturan bisnis dikemas rapi dalam hierarki objek.
 
 - **Slide 4 (Arsitektur 4 Lapis — Gedung Dealer 4 Lantai):**
   Bayangkan aplikasi kami seperti gedung dealer 4 lantai: lantai paling atas adalah Tampilan JavaFX yang mengurus tombol dan klik; di bawahnya lantai Simulasi Test Drive 60 FPS dan Pelayan yang mengambil data CSV; lalu lantai dasar adalah Otak Bisnis murni dalam Pure Java tanpa satu pun kode tampilan.
