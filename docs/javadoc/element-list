@@ -1,0 +1,10 @@
+module:eepisauto
+eepisauto
+eepisauto.contract
+eepisauto.controller
+eepisauto.exception
+eepisauto.game
+eepisauto.model.finance
+eepisauto.model.user
+eepisauto.model.vehicle
+eepisauto.service
